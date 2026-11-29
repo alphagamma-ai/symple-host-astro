@@ -197,6 +197,7 @@ Open the Booking.com Extranet and change the connectivity provider to **Channex.
 
 - [Adding a Listing Manually](/getting-started/adding-a-listing-manually/)
 - [How to Import or Connect Listings from an OTA](/getting-started/import-listings-from-ota/)
+- [Before You Connect Airbnb](/platform-guides/before-you-connect-airbnb/)
 - [How to Link Property Calendars](/platform-guides/link-property-calendars/)
 - [How to Set Up Your Pricing & Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/)
 - [How to Manage Bookings & Your Calendar](/platform-guides/manage-bookings-and-calendar/)
