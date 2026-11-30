@@ -119,9 +119,11 @@ Open **Calendars → Properties** and find the property. For a property with mor
 
 - a **×N** badge next to the property name (for example **×5**)
 - one row per unit (**Unit 1**, **Unit 2**, …), or one row per room name if you named your rooms, with an **Unassigned** row first
-- per-date availability, for example "2 of 5 units available"
+- how many units are still available on dates when some are taken
 
-![Calendar showing unit lanes and availability for a property with several units](/uploads/set-room-quantity-for-guesthouses-and-boutique-hotels/05-calendar-unit-lanes.png)
+![Calendar with 1 Bedroom Villa, marked ×5, expanded to show Unit 1 to Unit 5](/uploads/set-room-quantity-for-guesthouses-and-boutique-hotels/05-calendar-unit-lanes.png)
+
+In this example, **1 Bedroom Villa** has 5 units (**×5**) and is expanded to show **Unit 1** to **Unit 5**.
 
 From the calendar you can:
 
@@ -141,7 +143,7 @@ Once each property is saved, priced and has the right **Number of units**:
 
 1. Go to **Listings → Properties** and click **Channel Manager**.
 2. Click **+ Connect OTA** and choose the channel.
-3. **Connect account:** for Booking.com, Expedia, Agoda and Trip.com, approve **Channex.io** as your connectivity provider in the channel's extranet, then confirm your property ID in SympleHost and click **Fetch rooms**. For Airbnb, sign in to your Airbnb account.
+3. **Connect account:** for Booking.com, Expedia, Agoda and Trip.com, approve **Channex.io** as your connectivity provider in the channel's extranet, then follow the steps on screen in SympleHost. If SympleHost asks for your Booking.com or Agoda property ID before mapping, confirm it and click **Fetch rooms**. For Airbnb, sign in to your Airbnb account.
 4. Match your rooms:
    - **Booking.com, Agoda, Expedia, Trip.com, MakeMyTrip** (**Map rooms & rates**): for each room on the channel, choose **Map** and select the SympleHost property for that room type, then pair its rate. Choose **Skip** for rooms you do not want to sync.
    - **Airbnb** (**Choose what to do with each listing**): **Import** creates a new SympleHost property, **Map** links the listing to a property you already have, and **Skip** leaves it out.
