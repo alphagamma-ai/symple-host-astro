@@ -10,7 +10,7 @@ tags:
   - Rooms
   - Calendar
   - Channel Manager
-date: '2026-11-29'
+date: '2026-12-02'
 draft: false
 ---
 
@@ -26,7 +26,7 @@ In SympleHost, each group of **identical** rooms is one property with a **Number
 
 Set up a property with several room types and units in this order:
 
-1. **Create the properties in SympleHost first.** Add one manual property for each room type, and set its **Number of units**. Do not start by importing from an OTA.
+1. **Create the properties in SympleHost first.** Add one manual property for each room type, and set its **Number of units**. Don't import room types from an OTA: an imported property starts with **Number of units** set to 1. Importing is only fine for an Airbnb or VRBO listing that sells one room or a whole home and isn't in SympleHost yet (see [Connect your channels](#connect-bookingcom-expedia-agoda-tripcom-makemytrip-airbnb-or-vrbo)).
 2. **Connect your first OTA.** In **Channel Manager**, connect the channel and map each of its room types to the matching SympleHost property.
 3. **Connect the next OTA the same way.** Map its room types to the same SympleHost properties. Repeat for each channel, one at a time.
 
@@ -51,7 +51,7 @@ Airbnb and the hotel-style channels describe the same building in different ways
 | Channel | How the channel lists your rooms | How it connects to SympleHost |
 |---|---|---|
 | **Booking.com, Agoda, Expedia, Trip.com, MakeMyTrip** | One property with **room types**. Each room type has a number of rooms (for example "Deluxe Double × 5"). | Each channel room type is mapped to **one SympleHost property**. The channel's room count follows that property's **Number of units**. |
-| **Airbnb, VRBO** | Each listing is a separate listing. | Each Airbnb listing is linked to **one SympleHost property**. One SympleHost property can be linked to only **one** Airbnb listing. |
+| **Airbnb, VRBO** | Each listing is a separate listing. | Each Airbnb or VRBO listing is linked to **one SympleHost property**. One SympleHost property can be linked to only **one** listing on each of these channels. |
 
 ### Different room types
 
@@ -90,7 +90,7 @@ Before you connect a channel, check that:
 
 - each Booking.com, Agoda, Expedia, Trip.com or MakeMyTrip **room type** has its own SympleHost property
 - the number of rooms of that room type on the channel equals **Number of units** on the SympleHost property
-- each **Airbnb listing** has its own SympleHost property
+- each **Airbnb or VRBO listing** has its own SympleHost property
 - rooms with different capacity, beds or price are **separate** properties, not units of the same property
 - you know which SympleHost property each room type on each channel maps to
 
@@ -100,9 +100,9 @@ Before you connect a channel, check that:
 
 Make sure you have:
 
-- **Your company profile set up.** Currency and timezone affect pricing and booking times. See [Setting Up Your Company Profile](/getting-started/setting-up-company-profile/).
+- **Your company profile is set up.** Currency and timezone affect pricing and booking times. See [Setting Up Your Company Profile](/getting-started/setting-up-company-profile/).
 - **Your room types and counts.** How many identical rooms of each type guests can book.
-- **Room capacity and bed setup.** Maximum guests, bedrooms, beds and bathrooms for what **one** booking gets.
+- **Room capacity and bed setup.** Maximum guests, bedrooms, beds and bathrooms for what **one** booking gets. For Booking.com, also know the exact bed types in each room (for example "1 Queen bed").
 - **Photos** of the property, shared spaces and the rooms. Supported formats: JPEG, PNG or WebP, up to 10MB per image.
 
 ---
@@ -138,7 +138,13 @@ If a property has two or more units, you can give each unit a real room name, so
    - **Put it in the lowest free room** (you can change the room afterwards), or
    - **Leave it unassigned for me to place**. It shows in the **Unassigned** row on the calendar until you pick a room.
 
-⚠️ **Adding or deactivating rooms changes Number of units.** Connected channels get the new room count and availability, and your plan is billed for the new room count from the next invoice. To close a room for a few nights, block it on the calendar instead.
+⚠️ **Adding or deactivating rooms changes Number of units.** Connected channels get the new room count and availability, and your bill changes with it:
+
+- **Adding rooms** raises your bill. The extra cost for the rest of the current billing period is added to your next invoice.
+- **Removing rooms** lowers your bill. The unused part of the current period is credited on your next invoice.
+- If your account is on the older per-property plan, the room count doesn't change your bill.
+
+To close a room for a few nights, block it on the calendar instead. Blocking doesn't change your bill.
 
 ---
 
@@ -166,16 +172,17 @@ See [How to Manage Bookings & Your Calendar](/platform-guides/manage-bookings-an
 
 ---
 
-## Connect Booking.com, Expedia, Agoda, Trip.com or Airbnb
+## Connect Booking.com, Expedia, Agoda, Trip.com, MakeMyTrip, Airbnb or VRBO
 
 Once each property is saved, priced and has the right **Number of units**:
 
 1. Go to **Listings → Properties** and click **Channel Manager**.
 2. Click **+ Connect OTA** and choose the channel.
-3. **Connect account:** for Booking.com, Expedia, Agoda and Trip.com, approve **Channex.io** as your connectivity provider in the channel's extranet, then follow the steps on screen in SympleHost. If SympleHost asks for your Booking.com or Agoda property ID before mapping, confirm it and click **Fetch rooms**. For Airbnb, sign in to your Airbnb account.
+3. **Connect account:** for Booking.com, Expedia, Agoda and Trip.com, approve **Channex.io** as your connectivity provider in the channel's extranet, then follow the steps on screen in SympleHost. If SympleHost asks for your Booking.com or Agoda property ID before mapping, confirm it and click **Fetch rooms**. For Airbnb, sign in to your Airbnb account. For VRBO, sign in with your VRBO username and password, and enter the verification code VRBO sends you.
 4. Match your rooms:
    - **Booking.com, Agoda, Expedia, Trip.com, MakeMyTrip** (**Map rooms & rates**): for each room on the channel, choose **Map** and select the SympleHost property for that room type, then pair its rate. Choose **Skip** for rooms you do not want to sync.
-   - **Airbnb** (**Choose what to do with each listing**): **Import** creates a new SympleHost property, **Map** links the listing to a property you already have, and **Skip** leaves it out.
+   - **Airbnb** (**Choose what to do with each listing**): **Map** links the listing to a property you already have. Use it for the room types you created in SympleHost first. **Import** creates a new SympleHost property with **Number of units** set to 1. Use it only for a listing that sells one room or a whole home and isn't in SympleHost yet. **Skip** leaves the listing out.
+   - **VRBO** (**Choose listings**): pick each VRBO listing and link it to its SympleHost property. Create the property in SympleHost first, because VRBO doesn't import listings.
 5. Finish the setup and check the connection status.
 6. Connect your next channel the same way, mapping its room types to the same SympleHost properties. Connect one channel at a time, and check the first one is syncing correctly before you add the next.
 
@@ -187,8 +194,10 @@ Channel-specific steps:
 - [How to Connect Expedia to SympleHost](/getting-started/connect-expedia/)
 - [How to Connect Agoda to SympleHost](/getting-started/connect-agoda/)
 - [How to Connect Trip.com to SympleHost](/getting-started/connect-trip-com/)
+- [How to Connect MakeMyTrip to SympleHost](/getting-started/connect-makemytrip/)
+- [How to Connect VRBO to SympleHost](/getting-started/connect-vrbo/)
 
-⚠️ **Important for Booking.com:** Booking.com requires specific bed types (for example "1 Queen bed"), not just a bed count. Fill in the bed setup on the property before you connect.
+⚠️ **Important for Booking.com:** Booking.com requires specific bed types (for example "1 Queen bed"), not just a bed count. SympleHost doesn't send bed types to Booking.com, so set them for each room type in the **Booking.com Extranet** before you connect. The **Beds in each room** list on the property's **Stay & capacity** section is only sent to channels connected through NextPax.
 
 ---
 
@@ -207,7 +216,7 @@ Check the calendar for blocks on that date, including blocks from a channel sync
 Each SympleHost property can be linked to only one Airbnb listing, so properties already linked to Airbnb are hidden. [Contact support](mailto:support@symplehost.ai) if your identical rooms are listed as separate Airbnb listings.
 
 ### Booking.com sync failed with "Missing bed configuration"
-Open the property and select specific bed types. A generic "2 beds" count isn't enough: Booking.com requires exact bed types.
+Booking.com needs exact bed types for each room type. A generic "2 beds" count isn't enough. Set the bed types for that room type in the **Booking.com Extranet**, then retry the sync in SympleHost.
 
 ### Booking.com says another provider is connected
 Open the Booking.com Extranet and change the connectivity provider to **Channex.io**. If another channel manager is still connected, disconnect it in Booking.com before retrying in SympleHost.
@@ -218,7 +227,7 @@ Open the Booking.com Extranet and change the connectivity provider to **Channex.
 
 - Each group of **identical** rooms is one SympleHost property with a **Number of units**
 - On Booking.com, Agoda, Expedia, Trip.com and MakeMyTrip, map **each room type to its own SympleHost property**, with matching room counts
-- Each **Airbnb listing** links to its own SympleHost property; one property links to only one Airbnb listing
+- Each **Airbnb or VRBO listing** links to its own SympleHost property; one property links to only one listing on each of these channels
 - One property can be on Airbnb and Booking.com at the same time, and both get the same availability
 - Name your rooms on the **Rooms** tab if you want every booking in a specific room
 - Create, price and set **Number of units** first, then connect channels from **Channel Manager**, one at a time
