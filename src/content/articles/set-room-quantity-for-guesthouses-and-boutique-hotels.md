@@ -22,6 +22,18 @@ In SympleHost, each group of **identical** rooms is one property with a **Number
 
 ---
 
+## The Setup Order
+
+Set up a property with several room types and units in this order:
+
+1. **Create the properties in SympleHost first.** Add one manual property for each room type, and set its **Number of units**. Do not start by importing from an OTA.
+2. **Connect your first OTA.** In **Channel Manager**, connect the channel and map each of its room types to the matching SympleHost property.
+3. **Connect the next OTA the same way.** Map its room types to the same SympleHost properties. Repeat for each channel, one at a time.
+
+Every channel then reads from the same SympleHost properties, so a booking on one channel updates availability on all the others.
+
+---
+
 ## How Number of Units Works
 
 - **One property, one inventory.** The property holds the shared details: name, address, description, photos, amenities, house rules, cancellation policy and pricing.
@@ -50,6 +62,22 @@ If you sell different kinds of rooms, for example 3 Deluxe rooms and 2 Standard 
 
 Then map the Booking.com "Deluxe" room type to the Deluxe property and the "Standard" room type to the Standard property.
 
+### When your channels list different room types
+
+Mapping is simplest when every channel has the **same room types** with the **same number of units** in each. Then each SympleHost property maps to one room type on every channel.
+
+Your channels don't have to match exactly. For example, Booking.com may list three room types and Agoda only two:
+
+| SympleHost property | Booking.com | Agoda |
+|---|---|---|
+| **Deluxe Room** (Number of units **3**) | Deluxe Double | Deluxe Room |
+| **Superior Room** (Number of units **2**) | Superior Double | Not listed |
+| **Standard Room** (Number of units **4**) | Standard Twin | Standard Room |
+
+This works. Create a SympleHost property for every room type you sell on any channel. On each channel, map only the room types that channel lists. Here the Superior rooms sell on Booking.com only.
+
+💡 **Tip:** Before you connect anything, write down which room type on each channel goes to which SympleHost property, as in the table above. Each channel room type maps to **one** SympleHost property. The room count each channel shows comes from that property's **Number of units**.
+
 ### The same rooms on Airbnb and Booking.com
 
 One SympleHost property can be connected to Booking.com and Airbnb at the same time. Both channels then get the **same** number of available units each night, and a booking on either channel reduces availability on the other.
@@ -64,6 +92,7 @@ Before you connect a channel, check that:
 - the number of rooms of that room type on the channel equals **Number of units** on the SympleHost property
 - each **Airbnb listing** has its own SympleHost property
 - rooms with different capacity, beds or price are **separate** properties, not units of the same property
+- you know which SympleHost property each room type on each channel maps to
 
 ---
 
@@ -148,6 +177,7 @@ Once each property is saved, priced and has the right **Number of units**:
    - **Booking.com, Agoda, Expedia, Trip.com, MakeMyTrip** (**Map rooms & rates**): for each room on the channel, choose **Map** and select the SympleHost property for that room type, then pair its rate. Choose **Skip** for rooms you do not want to sync.
    - **Airbnb** (**Choose what to do with each listing**): **Import** creates a new SympleHost property, **Map** links the listing to a property you already have, and **Skip** leaves it out.
 5. Finish the setup and check the connection status.
+6. Connect your next channel the same way, mapping its room types to the same SympleHost properties. Connect one channel at a time, and check the first one is syncing correctly before you add the next.
 
 SympleHost then syncs availability, rates, restrictions and reservations through Channex.io.
 
@@ -191,7 +221,8 @@ Open the Booking.com Extranet and change the connectivity provider to **Channex.
 - Each **Airbnb listing** links to its own SympleHost property; one property links to only one Airbnb listing
 - One property can be on Airbnb and Booking.com at the same time, and both get the same availability
 - Name your rooms on the **Rooms** tab if you want every booking in a specific room
-- Create, price and set **Number of units** first, then connect channels from **Channel Manager**
+- Create, price and set **Number of units** first, then connect channels from **Channel Manager**, one at a time
+- Channels can list different room types (for example three on Booking.com and two on Agoda), as long as you know which SympleHost property each one maps to
 
 ---
 
