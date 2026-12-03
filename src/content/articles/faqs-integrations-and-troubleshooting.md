@@ -86,10 +86,10 @@ Instagram's API does not allow you to start a conversation with a user — they 
 ## Reviews
 
 ### Where do I see my guest reviews?
-Go to **Reviews** in the sidebar to see reviews from connected OTA channels. You can view individual reviews and respond from within SympleHost.
+Go to **Reviews** in the sidebar to see reviews from connected OTA channels. You can view individual reviews and respond from within SympleHost. See [Reviews: how reviews arrive, statuses and replying](/platform-guides/reviews-how-they-arrive-statuses-and-replying/).
 
 ### Can I respond to reviews from SympleHost?
-Yes. Open a review and write your response directly — it'll be posted back to the OTA platform where the review was left.
+Yes, while the channel's reply window is open. Open a review and click **Respond**, and your reply is posted to the channel where the review was left. Once a reply is published, it can only be edited on the channel. See [Reviews: how reviews arrive, statuses and replying](/platform-guides/reviews-how-they-arrive-statuses-and-replying/).
 
 ---
 

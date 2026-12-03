@@ -142,6 +142,23 @@ await check("Partner API spec copies agree (run `pnpm run sync:spec` to refresh)
   }
 });
 
+const REVIEWS_GUIDE = "platform-guides/reviews-how-they-arrive-statuses-and-replying";
+
+await check("reviews guide is built, indexed, localized and has a markdown twin", async () => {
+  const en = await readFile(resolve(DIST, `${REVIEWS_GUIDE}/index.html`), "utf8");
+  if (!en.includes("data-pagefind-body")) throw new Error("guide is not search-indexed");
+  for (const needle of ["reply_status", "ota_is_replied", "double-blind"]) {
+    if (!en.includes(needle)) throw new Error(`guide is missing "${needle}"`);
+  }
+  const jp = await readFile(resolve(DIST, `jp/${REVIEWS_GUIDE}/index.html`), "utf8");
+  if (!jp.includes("レビュー")) throw new Error("jp guide has no localized title");
+  const id = await readFile(resolve(DIST, `id/${REVIEWS_GUIDE}/index.html`), "utf8");
+  if (!id.includes("Ulasan")) throw new Error("id guide has no localized title");
+  const md = await readFile(resolve(DIST, `${REVIEWS_GUIDE}.md`), "utf8");
+  const first = md.split("\n").find((l) => l.trim().length > 0) ?? "";
+  if (!first.startsWith("# ")) throw new Error(`markdown twin must open with an H1; got: ${first.slice(0, 60)}`);
+});
+
 if (failures.length > 0) {
   console.error(`\n${failures.length} check(s) failed`);
   process.exit(1);

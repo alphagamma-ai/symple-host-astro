@@ -313,6 +313,10 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
       title: 'SympleHostから送ったAirbnbの返信がリスティング所有者の名前で表示される理由',
       description: 'SympleHostから送ったメッセージは、書いた共同ホストではなく、リスティングを所有するAirbnbアカウントの名前で表示されます。理由と、返信に署名を入れる回避策を説明します。',
     },
+    'reviews-how-they-arrive-statuses-and-replying': {
+      title: 'レビュー：届くまでの流れ、ステータス、返信',
+      description: 'ゲストレビューがSympleHostに届く仕組み、各ステータスの意味、返信できる場所と期限、Partner APIの返信フィールドを説明します。',
+    },
     'handle-multi-day-multi-service-requests': {
       title: '複数日・複数サービスのリクエストを受けて一度で請求する',
       description: 'ゲストからの複数日・複数サービスのリクエストを受け、スタッフの空きを確認してから、1つの見積もりと1回の支払い（オンラインまたは銀行振込）で確定します。',
@@ -526,6 +530,10 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
     'airbnb-replies-show-listing-owner-name': {
       title: 'Mengapa Airbnb Menampilkan Nama Pemilik Listing pada Balasan dari SympleHost',
       description: 'Airbnb menampilkan pesan dari SympleHost atas nama akun pemilik listing, bukan co-host yang menulisnya. Pelajari alasannya dan cara menandatangani balasan.',
+    },
+    'reviews-how-they-arrive-statuses-and-replying': {
+      title: 'Ulasan: Cara Ulasan Masuk, Status, dan Membalas',
+      description: 'Cara ulasan tamu masuk ke SympleHost, arti setiap status, di mana dan sampai kapan Anda bisa membalas, serta arti field balasan untuk pengguna Partner API.',
     },
     'handle-multi-day-multi-service-requests': {
       title: 'Menerima Permintaan Beberapa Layanan untuk Beberapa Hari dan Menagih Sekali',
