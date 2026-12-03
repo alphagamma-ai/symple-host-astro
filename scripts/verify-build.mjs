@@ -159,6 +159,19 @@ await check("reviews guide is built, indexed, localized and has a markdown twin"
   if (!first.startsWith("# ")) throw new Error(`markdown twin must open with an H1; got: ${first.slice(0, 60)}`);
 });
 
+await check("Reviews video page shows a caption, not the recording script", async () => {
+  const VOICEOVER = "Customers and Reviews help teams understand the relationship";
+  const detail = await readFile(resolve(DIST, "videos/customers-and-reviews/index.html"), "utf8");
+  for (const needle of ["Recording Flow", "Voiceover", VOICEOVER]) {
+    if (detail.includes(needle)) throw new Error(`detail page still shows "${needle}"`);
+  }
+  if (!detail.includes(`href="/${REVIEWS_GUIDE}/"`)) throw new Error("detail page does not link to the Reviews guide");
+  for (const page of ["videos/walkthroughs/index.html", "webinars-and-videos/walkthroughs/index.html"]) {
+    const html = await readFile(resolve(DIST, page), "utf8");
+    if (html.includes(VOICEOVER)) throw new Error(`${page} still shows the Reviews voiceover`);
+  }
+});
+
 if (failures.length > 0) {
   console.error(`\n${failures.length} check(s) failed`);
   process.exit(1);
