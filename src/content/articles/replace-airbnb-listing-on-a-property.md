@@ -50,13 +50,19 @@ Open the property's calendar in SympleHost and look for upcoming Airbnb bookings
 3. Click **Disconnect** next to that property only.
 4. Read the confirmation and click **Disconnect** again.
 
+![The Airbnb connection in Channel Manager, with Disconnect highlighted on one property's row in Mapped listings.](/screenshots/replace-airbnb-listing-on-a-property/01-disconnect-old-listing.png)
+
+![The "Disconnect this listing?" confirmation, with the Disconnect button highlighted.](/screenshots/replace-airbnb-listing-on-a-property/02-confirm-disconnect.png)
+
 This only unlinks that one property from Airbnb. Don't use **Disconnect** on the whole Airbnb channel. That removes every listing on it, and you'd have to map them all again.
 
 ## How Do I Map the New Airbnb Listing?
 
-1. In the same **Airbnb** connection in **Channel Manager**, look for the note that says a listing on Airbnb isn't mapped yet, and click **Review**.
-2. Find your new listing in the **Not mapped** list.
+1. In the same **Airbnb** connection in **Channel Manager**, click **Not mapped** at the top.
+2. Find your new listing in the list.
 3. Click **Map to…** and choose your existing property.
+
+![The Not mapped tab of the Airbnb connection, showing a new Airbnb listing with Map to… highlighted.](/screenshots/replace-airbnb-listing-on-a-property/03-map-new-listing.png)
 
 Once it's mapped, SympleHost sends that property's prices and availability to the new listing, and new Airbnb bookings come into SympleHost as usual.
 
