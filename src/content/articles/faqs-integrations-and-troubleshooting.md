@@ -30,6 +30,9 @@ Yes. Once an OTA is connected, new bookings sync into SympleHost automatically. 
 ### Can SympleHost prevent double bookings across platforms?
 Yes. When your calendar is synced across connected OTAs, SympleHost updates availability in real time. If a guest books on Airbnb, those dates are blocked on Booking.com and vice versa.
 
+### Why won't my new Airbnb listing connect or map to my property?
+Your property is most likely still linked to your old Airbnb listing. This often happens after you delete, deactivate or recreate a listing on Airbnb. Each property can only be linked to one Airbnb listing at a time, so disconnect the old listing from that property first, then map the new one. See [Can't Connect, Map or Link a New Airbnb Listing? How to Replace the Old One](/getting-started/replace-airbnb-listing-on-a-property/).
+
 ### How do I disconnect an integration?
 Open **Channel Manager**, find the OTA connection, and click **Disconnect**. For OTA channels such as Airbnb and Booking.com, also check the OTA-side disconnect steps below.
 
