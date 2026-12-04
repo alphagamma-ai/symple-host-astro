@@ -50,7 +50,7 @@ Open the property's calendar in SympleHost and look for upcoming Airbnb bookings
 3. Click **Disconnect** next to that property only.
 4. Read the confirmation and click **Disconnect** again.
 
-![The Airbnb connection in Channel Manager, with Disconnect highlighted on one property's row in Mapped listings.](/screenshots/replace-airbnb-listing-on-a-property/01-disconnect-old-listing.png)
+![The Airbnb connection in Channel Manager, with Mapped listings searched by property code and Disconnect on one property's row.](/screenshots/replace-airbnb-listing-on-a-property/01-disconnect-old-listing.png)
 
 ![The "Disconnect this listing?" confirmation, with the Disconnect button highlighted.](/screenshots/replace-airbnb-listing-on-a-property/02-confirm-disconnect.png)
 
@@ -59,12 +59,20 @@ This only unlinks that one property from Airbnb. Don't use **Disconnect** on the
 ## How Do I Map the New Airbnb Listing?
 
 1. In the same **Airbnb** connection in **Channel Manager**, click **Not mapped** at the top.
-2. Find your new listing in the list.
-3. Click **Map to…** and choose your existing property.
+2. Find your new listing and click **Map to…**. The **Map from Airbnb** window opens.
+3. Next to your new listing, make sure **Map** is selected (not **Import**, which would create a second copy of the property).
+4. Click **Select property** and choose your existing property. You can type its name or property code to search.
 
-![The Not mapped tab of the Airbnb connection, showing a new Airbnb listing with Map to… highlighted.](/screenshots/replace-airbnb-listing-on-a-property/03-map-new-listing.png)
+![The Map from Airbnb window, with Map selected for the new Airbnb listing and the property list open to choose the existing property.](/screenshots/replace-airbnb-listing-on-a-property/03-map-new-listing.png)
+
+5. Read the box below the listing. It confirms that from now on this Airbnb listing takes its prices and availability from SympleHost, so you change them in SympleHost, not on Airbnb. Leave it ticked.
+6. Click **Map 1**.
+
+![The prices and availability confirmation ticked, with the Map 1 button.](/screenshots/replace-airbnb-listing-on-a-property/04-confirm-map.png)
 
 Once it's mapped, SympleHost sends that property's prices and availability to the new listing, and new Airbnb bookings come into SympleHost as usual.
+
+**Can't find your property in the list?** Properties already linked to an Airbnb listing are hidden, and the window shows how many (for example, "40 properties hidden — already linked to Airbnb"). If your property is missing, it's still linked to the old listing. Go back and disconnect the old listing first (see above).
 
 ## My New Listing Doesn't Show Up. What Now?
 
