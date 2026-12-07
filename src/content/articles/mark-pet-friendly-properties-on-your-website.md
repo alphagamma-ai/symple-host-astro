@@ -54,7 +54,7 @@ Under **Card labels**:
 
 1. Click **Add label**.
 2. Click **Choose icon** and search for "paw". Pick **Paw**. **Dog** and **Cat** icons are also available.
-3. Type the label text, for example "Pet friendly". Keep it to a few words.
+3. Type the label text, for example "Pet friendly". Labels can be up to 24 characters.
 
 Check **Card preview** to see how the label looks. On your website it appears in the website's accent colour.
 
@@ -68,8 +68,6 @@ Check **Card preview** to see how the label looks. On your website it appears in
 4. Click **Create collection**.
 
 ⚠️ **Important:** You can't change the collection type after you create the collection.
-
-💡 **Tip:** If you already tag your properties, choose **Dynamic** instead. A dynamic collection adds every property with the tags you pick, for example "pet-friendly", so new pet-friendly properties join it automatically once you tag them.
 
 ---
 

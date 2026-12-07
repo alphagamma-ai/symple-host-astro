@@ -12,11 +12,11 @@ date: '2026-12-07'
 draft: false
 ---
 
-Sometimes you need to tell every upcoming guest the same thing, like renovation work next door, a new pool rule, or a welcome flyer with photos. SympleHost doesn't have a "message all guests" button, and AI Co-Host can't send one message to many guests. You can do it with a **scheduled message** instead.
+Sometimes you need to tell every upcoming guest the same thing, like renovation work next door, a new pool rule, or a welcome flyer with photos. There's no one-click button to message all upcoming guests, and AI Co-Host can't send one message to many guests. You can do it with a **scheduled message** instead.
 
 ---
 
-> **TL;DR:** Create a scheduled message timed to **Check-in**, choose the properties, and switch it on. SympleHost queues a copy for every upcoming booking whose send time is still ahead. Check the list in **Outgoing messages**, cancel any guest who shouldn't get it, and switch the automation off once the last message has gone out. For photos, share a PDF link from Google Drive.
+> **TL;DR:** Create a scheduled message timed to **Check-in**, choose the properties, and click **Turn on**. SympleHost queues a copy for every upcoming booking whose send time hasn't passed. Check the list in **Outgoing messages → Upcoming**, cancel any guest who shouldn't get it, and switch the automation off once the last message has gone out. For photos, share a PDF link from Google Drive.
 
 ---
 
@@ -26,7 +26,7 @@ When you switch on a scheduled message timed to **Check-in** or **Checkout**, Sy
 
 A few things to know before you start:
 
-- **Only messages still in the future are created.** If you choose "2 days before check-in", a guest arriving tomorrow doesn't get one, because that time has passed.
+- **Guests whose send time has passed don't get it.** If you choose "2 days before check-in", a guest arriving tomorrow doesn't get one. One exception: if a guest's send time passed less than an hour ago, their copy is still created and goes out within minutes. To keep control over who gets it, choose a send time comfortably ahead of your soonest guest's check-in.
 - **Guests who are already staying** don't get a check-in message. To reach them too, create a second message timed to **Checkout**, or message them from the Inbox.
 - **New Reservation messages don't work for this.** They only go out when a new booking is confirmed, so guests who booked earlier never get them.
 - **New bookings get it too** while the message is switched on.
@@ -37,22 +37,22 @@ A few things to know before you start:
 
 1. Go to **Messages** in the sidebar and click the **Scheduled messages** tab.
 2. In **Automation templates**, click **+ Create New**.
-3. **When**: choose **Check-in**, then how long before. Pick a time that is still ahead for the guests you want to reach. For example, "1 day before check-in" reaches every guest whose check-in is more than a day away.
+3. **When**: choose **Check-in**, then how long before. For example, "1 day before check-in" reaches every guest whose check-in is more than a day away. Leave a margin of a few hours before your soonest guest's send time, so you have time to check the list in Step 3 before anything goes out.
 4. **Where**: choose **Email** or **OTA** (the booking site's own messages, such as Airbnb or Booking.com).
-5. **What**: write the message. Use **Insert variables** for the guest's name or the property name. For email, add a **Subject**.
+5. **What**: write the message. Use **Insert variables** for the guest's name or the property name.
 6. **Which properties**: choose **All properties**, or **Only some** to limit it to the properties the news is about.
 
-💡 **Tip:** Switch on **Review before sending** if you want to choose guest by guest. Each message then waits in **Outgoing messages → Awaiting approval** until you click **Approve**.
+💡 **If you see a Review before sending switch:** some accounts have a **Review before sending** switch on check-in and checkout automations. If yours does, switch it on before you turn the message on. Every copy then waits in **Outgoing messages → Awaiting approval**, and nothing goes out until you click **Approve** on it. Cancel the ones you don't want.
 
 There's no condition for "check-in between these dates". **Send only when** only offers conditions such as **Stay length (nights)** and **Booking lead time (days)**, which counts from when the guest booked. To limit the message to one date range, cancel the messages for guests outside it in Step 3.
 
 ---
 
-## Step 2: Switch It On
+## Step 2: Turn It On
 
-Save the message, then switch it on. Nothing is sent until you do.
+Click **Turn on**. This saves the message and switches it on in one step. Nothing is sent before you do.
 
-Shortly after, a copy is queued for every upcoming booking that matches.
+Shortly after, a copy is queued for every upcoming booking that matches. Go straight to Step 3 to check the list.
 
 ---
 
