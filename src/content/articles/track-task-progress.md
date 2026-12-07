@@ -1,152 +1,167 @@
 ---
-title: 'How to Track Task Progress & Completion'
-description: "See what's done, what's overdue, and what's still in progress — filter by team member or date to stay on top of operations."
+title: 'Track Task Progress and Completions'
+description: 'Use Operations to monitor active, overdue, and completed tasks, review team progress, check completion proof, and follow up on reported issues.'
 category: platform-guides
 section: Tasks & operations
-sectionOrder: 3
+sectionOrder: 4
 tags:
   - Tasks
   - Operations
   - Tracking
-date: '2026-04-09'
+  - Reports
+date: '2026-08-17'
 draft: false
 ---
 
-## What Is Task Tracking?
+Use **Operations → Tasks** to see what is active, what is overdue, and what has been completed. This is the daily control view for cleaners, maintenance, inspections, service follow-up, and operational handoffs.
 
-Task tracking gives you a real-time view of everything your team is working on. You can see which tasks are active, which are overdue, and which have been completed — all from one screen. It's your operations dashboard for keeping everything on schedule.
+![Operations Command Center showing task filters, active tasks, due dates, assignees, and team avatars](/screenshots/operations-owner-portal/operations-command-center.png)
 
----
+## What to Check First
 
-## How to View Tasks
+When you open the Tasks page, check in this order:
 
-1. Click **Operations** in the sidebar to expand it.
+1. **Expired** tasks first.
+2. Today's **Active** tasks.
+3. Unassigned or overloaded team members.
+4. Recently **Completed** tasks that need review.
+5. **Reports** for flagged issues.
 
-2. Click **Tasks**.
+This keeps urgent operational problems visible before they affect a guest arrival.
 
-You'll see a task list organized by three tabs:
+## Use the Task Tabs
 
-- **Active** — tasks that are not yet completed and not overdue
-- **Expired** — tasks that are past their due date and haven't been completed
-- **Completed** — tasks that have been marked as done
+The task tabs separate work by status:
 
-Each tab shows a count badge with the number of tasks in that category.
+| Tab | What It Shows | When to Use It |
+| --- | --- | --- |
+| **Active** | Work still open and not completed. | Daily planning and team follow-up. |
+| **Expired** | Work past its due date. | Urgent review before arrivals or deadlines. |
+| **Completed** | Finished work. | Proof checks, manager review, and records. |
 
----
+If something looks missing, clear filters first. The task may be hidden by date, status, assignee, or search filters.
 
-## Filtering Tasks
+## Search and Filter Tasks
 
-### By Team Member
+Use filters when the list is busy.
 
-The left side of the task page shows a list of your team members with task counts (open, total, done). Click a name to see only their tasks.
+Common filters include:
 
-This is especially useful during check-ins or standups — quickly pull up each person's workload.
+- task title
+- property or listing
+- assignee
+- date
+- status
+- priority
+- linked booking, customer, quote, or service
 
-### By Search
+For same-day operations, combine the date filter with **Active** or **Expired**.
 
-Use the **search bar** at the top (**"Search tasks..."**) to find tasks by keyword — task title, listing name, or any text in the description.
+## Use List View and Map View
 
-### By Date
+Use **List** view for most operational planning. It is best for checking due dates, priorities, task titles, and assignees.
 
-Use the **Calendar View** section to filter tasks by specific dates. Click **"Go to Today"** to snap back to the current date.
+Use **Map** view when location matters, such as:
 
-### Clearing Filters
+- multiple villas across an area
+- provider route planning
+- same-day maintenance visits
+- cleaners moving between properties
 
-Active filters are shown below the search bar. Click **"Clear all"** to remove all filters at once.
+## Review Team Progress
 
----
+The team panel helps managers understand workload at a glance.
 
-## Switching Between List and Map Views
+Use it to check:
 
-SympleHost offers two ways to view your tasks:
+- who has open work
+- who has completed work
+- who may be overloaded
+- which tasks are unassigned
+- whether the team is on track for the day
 
-- **List** view (default) — tasks shown in a scrollable list
-- **Map** view — tasks plotted on a map by their associated listing's location
+If one person has too much open work, reassign tasks before they become expired.
 
-Toggle between views using the **List** and **Map** icons in the top area of the task page.
+## Open a Task Detail
 
-Map view is particularly helpful if you manage listings across different neighborhoods or cities — you can see at a glance where work is needed and plan routes for your team.
+Open a task to review:
 
----
+- title and description
+- assignee or provider
+- priority
+- due date and start time
+- linked listing, booking, customer, quote, or service
+- checklist progress
+- notes and comments
+- photos, videos, or other completion proof
+- created and updated timestamps
 
-## Viewing Task Details
+If the task came from a job template, the checklist should be completed before the task is marked done.
 
-Click any task to open its detail panel on the right side. You'll see:
+## Mark a Task Complete
 
-- **Title** and **Description** (or "No description" if none was added)
-- **Due Date** (or "No due date")
-- **Start Time** (or "Not set")
-- **Priority** — Low, Medium, or High
-- **Requested By** — who created the task
-- **Assigned To** — the responsible team member (or "Unassigned")
-- **Related To** — linked listing, booking, or customer
-- **Created** and **Updated** timestamps
-- **Checklist** — if a job template was attached, with items to check off
+1. Open the task.
+2. Review any checklist items.
+3. Add required notes, photos, videos, or counts.
+4. Flag any issues that need manager review.
+5. Click **Mark Complete**.
 
----
+Completed tasks remain available for records and reporting.
 
-## Task Statuses
+## Review Issues in Reports
 
-Tasks in the calendar and list views show these status labels:
+Go to **Operations → Reports** when a completed checklist flags something that still needs attention.
 
-- **Urgent** — high-priority task needing immediate attention
-- **Needs Action** — task is waiting for someone to act on it
-- **Assigned** — task has been assigned to a team member
-- **Completed** — task is finished
-- **Declined** — task was declined by the assignee
+Reports are useful for:
 
----
+- damage found during cleaning
+- missing towels, keys, or amenities
+- failed inspection checks
+- maintenance issues
+- unexpected costs
+- provider follow-up
 
-## Marking a Task as Complete
+The goal is to separate **task completed** from **nothing else needs action**. A cleaner may complete the turnover but still report a broken appliance that needs a follow-up task.
 
-1. Open the task by clicking on it to show the detail panel.
+## Completion Review Checklist
 
-2. Click **Mark Complete**.
+Before considering a task fully closed, check:
 
-The task moves to the **Completed** tab. It stays there for your records so you can always look back and see when tasks were finished and by whom.
-
-💡 **Tip:** If the task was created from a job template with a checklist, make sure all checklist items are checked off before marking the task as done — this ensures nothing gets missed.
-
----
-
-## Editing and Managing Tasks
-
-From the task detail panel, you can:
-
-- **Edit task** — update the title, description, due date, assignee, or priority, then click **Save Changes**
-- **Archive** — remove the task from active views without deleting it
-- **Delete** — permanently remove the task
-
----
-
-## Spotting Overdue Tasks
-
-The **Expired** tab shows all tasks that are past their due date. Check this tab regularly to catch anything that slipped:
-
-1. Click the **Expired** tab.
-
-2. Review the overdue tasks — check who's assigned and how far past due they are.
-
-3. Either follow up with the assignee, reassign the task, or update the due date if circumstances changed.
-
-⚠️ **Important:** Expired tasks don't disappear or auto-cancel — they stay in the Expired tab until someone completes them or you manually close them.
-
----
+- Was the right booking or listing linked?
+- Did the assignee complete all required checklist items?
+- Were required photos or videos uploaded?
+- Were any issues flagged?
+- Does a follow-up task need to be created?
+- Did the work create an expense?
+- Does an owner need to approve a cost?
 
 ## Troubleshooting
 
-### I can't see all tasks
-If you have a team member filter active, you'll only see that person's tasks. Click **"Clear all"** to remove filters. Also check that you're on the right tab — tasks may be in **Completed** or **Expired** instead of **Active**.
+### I cannot see all tasks
 
-### Tasks aren't updating in real time
-Refresh the page to pull the latest data. If you're working with a large team, there may be a short delay before status changes from team members appear.
+Clear filters and check whether you are viewing only your assigned tasks. Your role may also limit what you can see.
 
-### I need a task report
-Use the **Operations** → **Reports** section to get a broader operations overview including task completion data.
+### A task is overdue but already handled
 
----
+Open it and mark it complete, or update the due date if the deadline changed and the work is still valid.
 
-Related Articles
-- How to Create & Assign Tasks to Your Team
-- How to Set Up Recurring Task Reminders
-- How to Add Team Members & Assign Roles
+### A completed task still has an issue
+
+Review the linked report in **Operations → Reports** and create a follow-up task if someone needs to take action.
+
+### A task has the wrong assignee
+
+Open the task and reassign it if editing is available. If the task came from an automation, update the automation too so future tasks go to the right person.
+
+### The map view is not useful
+
+Use List view if tasks do not have property locations or if you are managing work by due date rather than geography.
+
+## Related Articles
+
+- [Operations Module Overview](/platform-guides/operations-module-overview/)
+- [Create and Assign Tasks in Operations](/platform-guides/create-and-assign-tasks/)
+- [Create Task Templates and Operational Checklists](/platform-guides/create-task-templates-and-checklists/)
+- [Set Up Operations Automations and Task Reminders](/platform-guides/set-up-recurring-task-reminders/)
+- [Manage Operations Expenses and Owner Approvals](/platform-guides/manage-operations-expenses-and-owner-approvals/)
+- [Add Workforce Members and Share the Cleaner Portal](/platform-guides/add-workforce-members-and-share-cleaner-portal/)

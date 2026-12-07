@@ -8,7 +8,7 @@ tags:
   - Reservations
   - Bookings
   - Guest
-date: '2026-04-13'
+date: '2026-08-08'
 draft: false
 ---
 
@@ -25,8 +25,8 @@ This article walks you through opening your first reservation and reading every 
 There are three places a new reservation will show up:
 
 - **Reservations** (sidebar) — the full list of every reservation, across all properties and channels. Start here.
-- **Overview dashboard** — upcoming check-ins appear in the **Check-In / Check-Out Timeline**.
-- **Properties → Calendar** — the reservation appears as a colored block on the calendar for the booked dates.
+- **Overview dashboard** — upcoming check-ins appear in **Today's schedule** and **Upcoming arrivals**.
+- **Calendars** — the reservation appears as a colored block on the calendar for the booked dates.
 
 💡 **Tip:** If you just received a booking notification, click the notification to jump straight to the reservation.
 
@@ -55,7 +55,7 @@ When you open a reservation, you'll see several sections. Here's what each one m
 
 At the top of the reservation you'll see:
 
-- **Guest name** and contact info
+- **Guest name** and available contact info
 - **Property** the booking is for
 - **Check-in and check-out dates** plus the total number of nights
 - **Status badge** — the current stage of the booking (see statuses below)
@@ -76,7 +76,7 @@ Full contact details for the guest:
 - **Guest count** — how many adults, children, and infants are staying
 - **Special requests** — any notes the guest provided during booking (e.g., "late check-in", "allergic to feathers")
 
-If the guest has booked with you before, you'll also see a link to their **guest profile** with their full history.
+If the guest has booked with you before, you'll also see a link to their **customer profile** with their booking history and available contact details.
 
 ---
 
@@ -103,8 +103,6 @@ How much the guest paid and what's still owed:
 - **Balance due** — what's still outstanding (if anything)
 - **Payment status** — Paid, Partially Paid, Pending, or Failed
 - **Breakdown** — nightly rate × nights, plus cleaning fees, taxes, service fees, and any discounts
-
-[Screenshot: The Payment Summary section showing total, paid amount, balance due, and the itemized breakdown]
 
 ⚠️ **Important:** If the payment status is **Failed**, reach out to the guest promptly. A failed payment means the reservation is at risk until it's resolved.
 
@@ -142,10 +140,6 @@ From the detail view, you can:
 - **Collect payment** — if there's a balance due, send a payment link to the guest
 - **Create a task** — assign a related task to your team (e.g., "prepare welcome basket")
 
-[Screenshot: The action buttons at the top of the reservation detail view]
-
----
-
 ## A Typical First-Reservation Workflow
 
 Here's what to do the first time a booking lands:
@@ -162,8 +156,8 @@ Here's what to do the first time a booking lands:
 
 ## Troubleshooting
 
-### The reservation shows no guest email or phone
-This can happen with OTA bookings where the channel masks the guest's contact info (Airbnb, for example, uses relay emails). Use the **Message the guest** button inside SympleHost — it routes through the correct channel automatically.
+### The reservation shows limited guest email or phone details
+This can happen with OTA bookings where the channel masks guest contact information. Use the **Message the guest** button inside SympleHost when available — it routes through the correct connected channel automatically.
 
 ### The payment shows as "Failed" but the guest says they paid
 Check the **Timeline & Activity** section for the exact error. Most often this is a card decline — ask the guest to retry with a different card via the payment link. If the guest paid outside SympleHost (e.g., bank transfer), you can manually mark the reservation as paid.
@@ -172,7 +166,7 @@ Check the **Timeline & Activity** section for the exact error. Most often this i
 Click **Edit** at the top of the reservation, update the check-in and check-out dates, and save. SympleHost will warn you if the new dates conflict with another booking.
 
 ### I want to cancel but I'm worried about the cancellation policy
-Before cancelling, check the listing's **Cancellation Policy** in **Properties → [Your Listing]**. The policy determines whether the guest is entitled to a refund. If the reservation came from an OTA, the OTA's cancellation rules also apply.
+Before cancelling, check the listing's **Cancellation Policy** from **Listings → [Your Listing]**. The policy determines whether the guest is entitled to a refund. If the reservation came from an OTA, the OTA's cancellation rules also apply.
 
 ---
 
@@ -187,7 +181,8 @@ Before cancelling, check the listing's **Cancellation Policy** in **Properties �
 
 ## Related Articles
 
-- Creating a Reservation Manually
-- How to Manage Bookings & Your Calendar
-- Understanding the Overview Dashboard
-- How to Set Up Payments (Stripe Integration)
+- [Creating a Reservation Manually](/platform-guides/creating-a-reservation-manually/)
+- [How to Manage Bookings & Your Calendar](/platform-guides/manage-bookings-and-calendar/)
+- [Understanding the Overview Dashboard](/getting-started/understanding-the-overview-dashboard/)
+- [How to Set Up Payments](/getting-started/set-up-payments-stripe/)
+- [Managing Partial Payments and Deposits](/platform-guides/partial-payments-and-deposits/)

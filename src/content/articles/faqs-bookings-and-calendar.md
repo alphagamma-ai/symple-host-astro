@@ -1,7 +1,8 @@
 ---
 title: Bookings & Calendar FAQs
 description: Creating bookings, confirming or cancelling reservations, understanding statuses, and managing your calendar across properties.
-category: faqs
+category: platform-guides
+section: FAQs
 tags:
   - Bookings
   - Reservations
@@ -45,7 +46,7 @@ Create a manual booking for those dates. This blocks the calendar and prevents d
 ## Calendar & Availability
 
 ### How do I see my calendar for all properties?
-Go to **Properties → Calendar** for a combined view showing availability across all your listings.
+Go to **Calendars** for a combined view showing availability across all your listings.
 
 ### What do the calendar colors mean?
 **Purple** = available dates. **Green** = booked dates. **Gray** = blocked dates.

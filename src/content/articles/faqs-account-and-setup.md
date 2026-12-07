@@ -1,7 +1,8 @@
 ---
 title: Account & Setup FAQs
 description: Signing up, login issues, profile and company settings, and account security — the questions hosts ask most when getting started.
-category: faqs
+category: platform-guides
+section: FAQs
 tags:
   - Account
   - Onboarding
@@ -15,7 +16,7 @@ draft: false
 
 ### How do I sign up for SympleHost?
 Go to the SympleHost signup page, enter your name, email, and password, accept the terms, and click **Sign Up**. You'll receive a verification email — click the link to activate your account. Then follow the onboarding steps to set up your profile and company details.
-→ See: *Creating Your Account & Completing Onboarding*
+→ See: *Creating Your Account & Workspace*
 
 ### I didn't receive my verification email. What do I do?
 Check your spam or junk folder first. If it's not there, go back to the verification screen and click **Resend** (there's a 60-second cooldown between sends). If the email address shown is wrong, click **Change email** to correct it.
@@ -65,7 +66,7 @@ When enabled, the SympleHost support team can view your account to help troubles
 Check **Settings → Security** for available security options.
 
 ### Can someone on my team access my account without permission?
-No. Only people you've invited can access your workspace, and their access is limited by the role you assign them. You control permissions in **Settings → Team → Members**.
+No. Only people you've invited can access your workspace, and their access is limited by the role you assign them. You control permissions in **Settings → Team Members**.
 
 ### How do I delete my account?
 Contact SympleHost support to request account deletion. Make sure to cancel any active subscriptions and download any data you need before requesting deletion.

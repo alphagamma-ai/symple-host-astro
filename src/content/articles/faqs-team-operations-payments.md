@@ -1,7 +1,8 @@
 ---
 title: Team, Operations, Payments & Websites FAQs
 description: Team roles and permissions, tasks and automations, Stripe payments, direct booking websites, quotes, customers, and notifications.
-category: faqs
+category: platform-guides
+section: FAQs
 tags:
   - Team
   - Operations
@@ -15,20 +16,20 @@ draft: false
 ## Team Management
 
 ### How do I invite a team member?
-Go to **Settings → Team → Members** and click **Invite Member**. Enter their name, email, phone, and select a role. They'll receive an invitation email.
+Go to **Settings → Team Members** and click **Invite Member**. Enter their name, email, phone, and select a role. They'll receive an invitation email.
 → See: *How to Add Team Members & Assign Roles*
 
 ### What roles are available?
-SympleHost has four roles: **Account Admin** (full access), **Account Manager** (manages listings, bookings, guests), **Booking Coordinator** (handles reservations and guest communication), and **Staff** (limited access for tasks like cleaning).
+People with platform access get one of four roles: **Account Admin** (full access to all features including team management), **Account Manager** (manages listings, bookings, and guest communications), **Booking Coordinator** (handles bookings and guest inquiries), and **Property Owner** (full visibility on their listings, no platform admin). For cleaners and other shift workers, turn on the separate **Workforce portal** option instead — they get a link to their own schedule with no sign-in needed. See [How to Add Team Members & Assign Roles](/getting-started/add-team-members-and-roles/).
 
 ### Can I change someone's role after inviting them?
-Yes. Go to **Settings → Team → Members**, click the team member, and update their role and permissions.
+Yes. Go to **Settings → Team Members**, click the **Edit** (pencil) icon next to the member, and update their role and permissions.
 
 ### How do I remove a team member?
-Go to **Settings → Team → Members**, find the person, and remove them from the account.
+Go to **Settings → Team Members**, find the person, and remove them from the account.
 
 ### Why can't my team member see certain menu items?
-SympleHost uses role-based access. What each person sees depends on their role and permissions. For example, Staff members see a focused view with just their tasks, while Account Admins see everything.
+SympleHost uses role-based access. What each person sees depends on their role and permissions. For example, workforce members see only their own schedule through their portal link, while Account Admins see everything.
 
 ### What are external resources?
 External resources are contractors or third-party workers (like freelance cleaners) who aren't part of your core team. Manage them in **Settings → Team → External Resources**.
@@ -67,7 +68,7 @@ Yes. Go to **Operations → Automations**, click **New Automation**, and set up 
 
 ### How do I connect Stripe for payments?
 Go to **Settings → Payment Gateway**, find the Stripe card, and click **Connect with Stripe**. Follow the Stripe authorization process. Once connected, you'll see your account status, charges enabled, and payouts enabled.
-→ See: *How to Set Up Payments (Stripe Integration)*
+→ See: *How to Set Up Payments*
 
 ### Can I accept payments directly from guests?
 Yes, once Stripe is connected. Guests can pay through your direct booking website, or you can send them a payment link via a quotation.
@@ -86,16 +87,27 @@ Go to **Settings → Billing** to view your current plan, upgrade, or manage you
 ## Direct Bookings & Websites
 
 ### Can I build a booking website with SympleHost?
-Yes. Go to **Websites** in the sidebar and click **Create** to build a direct booking website. Guests can browse your listings and book directly — no OTA commission.
+Yes. Go to **Websites** in the sidebar and click **Create Website** to build a branded direct booking website. Guests can browse your listings and services, then book directly when those offerings are published and direct booking is enabled.
+
+→ See: *Create and Publish a Direct Booking Website*
 
 ### Can I customize my website's look and feel?
-Yes. Go to **Settings → Style Guide** to configure your brand colors, typography, logo, and component styles. These apply to your direct booking website and guest-facing pages.
+Yes. Open **Websites**, select your site, then use **Website Settings** or **Edit site** to update business details, images, contact details, SEO, selected listings and services, templates, colours, and fonts.
+
+→ See: *Customize Website Branding and Content*
 
 ### How do guests pay on my direct booking website?
 Through Stripe. You need to connect Stripe in **Settings → Payment Gateway** before guests can pay on your website.
 
+→ See: *Set Up Checkout Pages and Direct Booking Links*
+
+### Can I add SympleHost booking tools to my existing website?
+Yes. Use the **Widgets** tab in **Websites** to copy search or calendar embed code for your existing website. Widgets are useful if you already have a public website and want SympleHost to power availability and checkout.
+
+→ See: *Embed Booking Widgets on Your Existing Website*
+
 ### Can I use my own domain name?
-SympleHost supports custom subdomains (e.g. yourname.symplehost.ai). For custom domain setup, check with SympleHost support.
+SympleHost supports self-serve website subdomains. For custom domain setup, check with SympleHost support so the team can confirm what is available for your account.
 
 ### What are direct booking settings?
 Go to **Settings → Direct Bookings** to configure booking behavior — things like booking confirmation flow, minimum notice period, and other rules for direct reservations.

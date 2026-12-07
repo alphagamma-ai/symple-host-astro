@@ -1,7 +1,9 @@
 ---
-title: 'How to Import Listings from an OTA (Airbnb, Booking.com)'
-description: Pull in your existing rental listings from Airbnb or Booking.com so you don't have to recreate them from scratch in SympleHost.
+title: 'How to Import Airbnb and Connect OTA Channels'
+description: 'Start with Airbnb, then connect Booking.com, VRBO, Expedia, Agoda, MakeMyTrip, and Trip.com through SympleHost Channel Manager.'
 category: getting-started
+section: Connect your listings
+sectionOrder: 2
 tags:
   - Listings
   - Airbnb
@@ -9,128 +11,246 @@ tags:
   - Import
   - OTA
   - Channel Manager
-date: '2026-04-09'
+date: '2026-09-17'
 draft: false
 ---
 
-## What Is OTA Import?
+SympleHost brings your booking channels into one Channel Manager so you can manage inventory mappings, availability, rates, and connection health from one place.
 
-OTA stands for Online Travel Agency — platforms like Airbnb and Booking.com where your listings are already published. SympleHost's import feature connects to these platforms and pulls in your listing details (name, description, photos, capacity) automatically, saving you from re-entering everything by hand.
+For most hosts, **Airbnb should be the first connection**. Airbnb can import an existing listing as a new SympleHost property. After the property exists, connect Booking.com, VRBO, Expedia, Agoda, MakeMyTrip, Trip.com, and other supported platforms by mapping their rooms and rates to that property.
 
----
+## Step-by-Step OTA Connection Guides
 
-## When to Use This
+For these channels, approve **Channex.io** as the connectivity provider in the OTA account, then copy the hotel's or property's identifier into the SympleHost connection flow:
 
-- You already have listings on Airbnb or Booking.com and want to manage them from SympleHost
-- You're setting up SympleHost for the first time and want to bring over your existing portfolio
-- You've added a new listing on an OTA and want to sync it into SympleHost
+- [Connect Booking.com](/getting-started/connect-booking-com/)
+- [Connect Expedia](/getting-started/connect-expedia/)
+- [Connect Agoda](/getting-started/connect-agoda/)
+- [Connect Trip.com](/getting-started/connect-trip-com/)
+- [Connect MakeMyTrip](/getting-started/connect-makemytrip/)
 
----
+For VRBO, see [How to Connect VRBO to SympleHost](/getting-started/connect-vrbo/) — it uses your VRBO login and a verification code.
 
-## How to Import from Airbnb
+After connecting, use [How to Set Markups for All OTAs](/platform-guides/set-channel-markups/) to adjust each channel's prices.
 
-1. Click **Properties** in the sidebar to expand it, then click **Listings**.
+## Choose the Right Starting Point
 
-2. Click **+ New Property** in the top right.
+| Your current setup | Best path |
+| --- | --- |
+| You already list on Airbnb | Connect Airbnb first and import the listing into SympleHost. |
+| The property already exists in SympleHost and Airbnb | Connect Airbnb, then choose **Map** instead of creating a duplicate property. |
+| You start with Booking.com | Create the property in SympleHost, approve Channex.io in the Booking.com Extranet, then connect the Hotel ID and map rooms. |
+| You run a direct-booking-only business | Add the property manually, then set up pricing, payments, and direct booking. |
 
-3. Select **Import**.
+## Open Channel Manager
 
-   ![New Property screen showing Manual and Import from Airbnb options](/uploads/import-listings-from-ota/01-new-property-options.png)
+1. Click **Listings** in the sidebar.
+2. Open **Channel Managers** above the property list.
+3. Review existing channel accounts, the properties and rooms they cover, and their sync status.
+4. Click **Connect OTA**.
 
-4. On the **Import Property** screen, click the **Airbnb** card.
+![Channel Manager showing connected OTA accounts, covered properties and rooms, and sync status](/screenshots/connect-otas/channel-manager-v2.png)
 
-5. Click **Authorize with Airbnb**. This opens a pop-up where you log in to your Airbnb account and grant SympleHost permission to access your listings.
+The connection wizard shows each supported platform and the type of information it needs.
 
-   ![Airbnb authorization popup](/uploads/import-listings-from-ota/02-airbnb-authorization.png)
+![Connect OTA screen showing Airbnb, Booking.com, VRBO, Expedia, Agoda, MakeMyTrip, and Trip.com](/screenshots/connect-otas/choose-ota.png)
 
-6. Once authorized, you'll see a list of your Airbnb listings. Tick the ones you want to import.
+| Platform | Connection method | What happens next |
+| --- | --- | --- |
+| **Airbnb** | One-click sign-in | Import or map Airbnb listings. |
+| **Booking.com** | Hotel ID from the Extranet | Request the connection, then map rooms. |
+| **VRBO** | Login and verification code | Connect the account, then map listings. |
+| **Expedia** | Extranet ID | Connect the property, then map rooms and rates. |
+| **Agoda** | Extranet ID | Connect the property, then map rooms and rates. |
+| **MakeMyTrip** | API credentials | Authorize the account, then map inventory. |
+| **Trip.com** | Extranet ID | Connect the property, then map rooms and rates. |
 
-7. Click **Import**.
+## Connect Airbnb First
 
-   SympleHost will pull in the listing details, photos, and settings. You'll see a summary showing how many were imported, how many were skipped (if already in SympleHost), and if any failed.
+### Step 1: Choose Airbnb
 
----
+1. Open **Listings → Channel Managers**.
+2. Click **Connect OTA**.
+3. Select **Airbnb**.
 
-## How to Connect Booking.com
+Airbnb is the recommended first connection because SympleHost can use it to create the initial property record rather than making you enter the same listing information again.
 
-Booking.com connects through **Channex** (a connectivity partner that syncs your reservations and availability between SympleHost and Booking.com). The setup is a simple 3-step wizard.
+### Step 2: Connect or Choose an Airbnb Account
 
-### Step 1: Set up Channex as your connectivity partner
+SympleHost shows Airbnb accounts already connected to the workspace.
 
-Before connecting in SympleHost, you need to add Channex as your connectivity partner in Booking.com:
+- Choose **Use this account** when the correct Airbnb account is already present.
+- Choose **Connect another account** to sign in to a different Airbnb account.
+- Choose **Invite the owner** when you manage the property but do not own the Airbnb account.
 
-1. Log in to your **Booking.com Extranet** at admin.booking.com.
-2. Follow the Booking.com setup guide to authorize Channex as your channel manager.
+![Airbnb connection step showing an existing account, Connect another account, and Invite the owner](/screenshots/connect-otas/airbnb-connect-account.png)
 
-**Tip:** If you're not sure how to do this, SympleHost has a built-in setup guide — you'll see it when you start the connection process.
+If you connect another account, complete Airbnb's authorization screen in the popup. Sign in with the Airbnb account that owns or manages the listings and approve the requested access.
 
-### Step 2: Connect in SympleHost
+### Step 3: Choose What to Do With Each Listing
 
-1. Go to **Settings** → **Integrations** → **OTA Connections**.
+SympleHost fetches the listings available in the connected Airbnb account. This can take up to a minute.
 
-2. Find the **Booking.com** card and toggle it on (or click connect). A wizard modal will open.
+| Choice | Use it when |
+| --- | --- |
+| **Import** | The Airbnb listing does not exist in SympleHost. A new SympleHost property will be created. |
+| **Map** | The same property already exists in SympleHost. Link Airbnb to the existing property instead of creating a duplicate. |
+| **Skip** | You do not want to connect this Airbnb listing now, or it is already linked. |
 
-3. On **Step 1 of 3**, enter your **Hotel ID**.
+![Airbnb listing selection showing Import, Map, Skip, and an already-linked property](/screenshots/connect-otas/airbnb-choose-listings.png)
 
-   You can find your Hotel ID in the Booking.com Extranet — it's displayed next to your property name at the top of the screen. Click **"Where to find your Hotel ID"** in the wizard if you need help locating it.
+Review the totals for **Import**, **Map**, and **Skip**, then click **Continue**. Keep the tab open while SympleHost completes the setup.
 
-4. Click **Next**.
+### Step 4: Follow the Import Progress
 
-### Step 3: Verify and sync
+After you continue, SympleHost sets up each selected listing in the background. You can leave the import screen and continue using the platform.
 
-5. On **Step 2 of 3**, SympleHost will verify the connection with Booking.com. You'll see the status progress:
-   - "Creating connection..."
-   - "Verifying with Booking.com..."
-   - **"Connected!"** (with a green checkmark)
+During setup, progress can appear in several places:
 
-6. Click **Continue**.
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Importing X/Y** in the top bar | SympleHost is still creating or linking listings. | Let the import continue. Click the indicator to open the affected properties. |
+| **Setting up** on a property | That listing is moving through its setup steps. | Open the property to see its current step and progress. |
+| **Setting up X listings** in Channel Manager | One or more listings under that channel connection are still being prepared. | You can continue working elsewhere and return later. |
+| **Import finished** | Every listing in that import completed successfully. | Review the new properties, then dismiss the message when ready. |
+| **Needs attention** or a red count | One or more listings stopped before setup completed. | Open the indicator or channel connection, select the affected listing, and review the failed step. |
 
-7. On **Step 3 of 3**, you'll see a mapping preview showing your property name and Hotel ID. Click **Start Sync** to sync your Booking.com listing data with SympleHost.
+These messages are temporary and only appear while a real import is running or needs attention, so your screen may move directly to the completed connection view.
 
-8. Wait for the sync to complete — you'll see **"Sync complete!"** with a green checkmark.
+Do not start the same import again just because setup is still in progress. Larger listings, or properties with several rooms, can take several minutes while SympleHost creates rooms, rate plans, availability, pricing, and channel mappings.
 
-9. Click **Done**.
+> **Give the first sync time to finish.** SympleHost shows the setup status while it sends availability, rates, reservations, and restrictions between systems. During this initial sync, an OTA calendar may temporarily appear blocked or not yet show the latest availability. This is a protective state while the calendars reconcile, not necessarily a problem with the connection. Owner blocks can also take a little time to reach every connected channel. Wait until the listing changes from **Setting up** to **Live / In sync**, then refresh the OTA calendar and check again before changing mappings or reconnecting the account.
 
-   Your Booking.com listing is now connected. You'll see the connection status on the OTA Platform Integration page showing how many properties are connected.
+### Step 5: Verify the Airbnb Connection
 
----
+Return to **Channel Manager** and confirm:
 
-## Verifying Your Import
+- the Airbnb account shows **Connected**
+- the expected property is covered
+- the channel is **Live**
+- the sync status is **In sync**
 
-After importing, it's a good idea to check that everything came over correctly:
+If a listing still shows **Setting up**, wait for it to finish before checking the final connection state. If it shows **Needs attention**, open that listing to identify the failed step before reconnecting the entire Airbnb account.
 
-1. Go to **Properties** → **Listings** and open each imported listing.
-2. Review the **name, description, and photos** — make sure they match what's on the OTA.
-3. Check **capacity** (bedrooms, beds, bathrooms, max guests) — these sometimes need adjusting.
-4. Set up **pricing** — imported listings won't have SympleHost pricing configured yet. See: How to Set Up Your Pricing & Rate Rules.
+If you manage several owners, you can connect more than one Airbnb account. Keep each listing mapped to the correct SympleHost property.
 
-**Important:** Importing a listing does not automatically sync future changes between the OTA and SympleHost. If you update a listing on Airbnb, you'll need to update it in SympleHost too (or vice versa).
+## Connect Booking.com
 
----
+Booking.com connects differently from Airbnb. It does not create the SympleHost property through this flow. The property should already exist so Booking.com rooms can be mapped to it.
+
+### Step 1: Choose Channex.io in the Booking.com Extranet
+
+Booking.com allows one connectivity provider at a time.
+
+1. Sign in to the **Booking.com Extranet**.
+2. Open the account menu and choose **Connectivity provider**.
+
+![Booking.com Extranet account menu with Connectivity provider highlighted](/screenshots/import-listings-from-ota/booking-extranet-account-menu.png)
+
+3. Disconnect the previous PMS or channel manager if required.
+4. Search for **Channex.io**.
+
+![Booking.com Extranet connectivity-provider search showing Channex.io](/screenshots/import-listings-from-ota/booking-extranet-search-channex.png)
+
+5. Select Channex.io and complete the approval steps.
+
+![Booking.com Extranet connection request waiting for Channex.io confirmation](/screenshots/import-listings-from-ota/booking-extranet-provider-confirmation.png)
+
+### Step 2: Request the Connection in SympleHost
+
+1. Open **Listings → Channel Managers**.
+2. Click **Connect OTA**.
+3. Choose **Booking.com**.
+4. Enter the numeric **Hotel ID** from the Booking.com Extranet.
+5. Click **Request connection**.
+
+![Booking.com connection screen in SympleHost requesting the Hotel ID from the Extranet](/screenshots/connect-otas/booking-com-connect-account.png)
+
+SympleHost will notify you when the connection is approved.
+
+### Step 3: Map Rooms and Rates
+
+After approval:
+
+1. Open the Booking.com connection in Channel Manager.
+2. Match each Booking.com room or room type to the correct SympleHost listing.
+3. Match the correct rate plans.
+4. Review availability and pricing before starting sync.
+5. Save the mappings and complete the sync step.
+
+Do not map different room types to the same SympleHost listing unless they genuinely share the same rooms and **Number of units**.
+
+## Connect Other Booking Platforms
+
+For VRBO, Expedia, Agoda, MakeMyTrip, and Trip.com:
+
+1. Create or import the property in SympleHost first.
+2. Open **Listings → Channel Managers → Connect OTA**.
+3. Choose the platform.
+4. Enter the requested login, verification code, Extranet ID, Hotel ID, hotel code, or API credentials.
+5. Complete any connectivity-provider approval required in the OTA portal.
+6. Map the OTA listing, rooms, and rate plans to the correct SympleHost listing.
+7. Start the sync and confirm the connection becomes live.
+
+The screens vary by platform, but the operating rule is the same: **connect the account, map the correct inventory, then verify sync health**.
+
+## Review Channel Health
+
+Use Channel Manager after setup to check:
+
+- whether the account is connected
+- how many properties, rooms, and rate plans it covers
+- whether the connection is live
+- whether it is in sync
+- when it last synced
+
+Return here before troubleshooting rates or availability on the OTA. A disconnected or unhealthy channel cannot reliably receive updates.
+
+## Important Checks After Connecting
+
+1. Open **Listings** and confirm there are no duplicate properties.
+2. Check property details, photos, capacity, and address.
+3. Review the **Pricing Calendar** and minimum-stay rules.
+4. Open **Calendars** and compare availability with the OTA.
+5. Confirm that a future availability or rate update reaches the connected channel.
+6. Review any channel markup or pricing adjustment before going live.
+
+Importing a property and connecting a channel are related but different actions. Import creates or maps the property. Channel sync keeps supported availability, rates, restrictions, and reservations moving between systems.
 
 ## Troubleshooting
 
-### I don't see the "Import" option
-The **+ New Property** button (and the **Import** option inside it) is only visible to roles that can manage listings — typically **Account Owner**, **Account Admin**, or **Account Manager**. If your role is **Booking Coordinator** or **Staff**, ask your account owner to update your role under **Settings** → **Team** → **Members**.
+### Airbnb shows the property as already linked
 
-### Authorization failed for Airbnb
-Make sure you're logging in with the correct Airbnb account — the one that owns the listings. If you manage listings on behalf of someone else, the account owner needs to authorize the connection.
+Choose **Skip** unless you intentionally need to change the existing mapping. Do not import it again, because that can create a duplicate property.
 
-### Some listings show as "skipped"
-This means those listings were already imported into SympleHost. You won't have duplicate listings — SympleHost recognizes them and skips the re-import.
+### The correct Airbnb account is not listed
 
-### Booking.com connection failed
-Check that your Hotel ID is correct — it should be a numeric ID (up to 10 digits) found in your Booking.com Extranet. Also make sure you've added Channex as your connectivity partner in Booking.com first. If the connection still fails, click **Try Again** in the wizard.
+Choose **Connect another account**. If the Airbnb account belongs to the property owner, use **Invite the owner** so they can authorize it directly.
 
-### Booking.com sync failed
-If the sync step fails, you can retry it later from the **Channels** tab on your listing. Click **Try Again** in the wizard, or close and re-open the connection.
+### Airbnb listings are still loading
 
-### My photos didn't come through
-This can happen if the OTA's image links have expired or if there's a temporary connection issue. Try re-importing the listing. If photos still don't appear, upload them manually from the listing's edit page.
+Keep the tab open for up to a minute. If the list does not appear, return to Channel Manager, confirm the Airbnb account is connected, and restart the flow.
 
----
+### Booking.com will not connect
 
-Related Articles
-- Adding a Listing Manually
-- How to Set Up Your Pricing & Rate Rules
-- How to Manage Bookings & Your Calendar
+Confirm that the Hotel ID is correct and that **Channex.io** is approved as the connectivity provider in the Booking.com Extranet. Booking.com cannot use two connectivity providers at the same time.
+
+### A room is connected to the wrong property
+
+Stop before syncing more changes. Open the channel connection, review the room mapping, and match it to the correct SympleHost listing.
+
+### Availability or rates are not updating
+
+Open Channel Manager and check whether the connection is live and in sync. Then review room mapping, rate-plan mapping, property pricing, availability restrictions, and any channel markup.
+
+### I cannot see Connect OTA
+
+Your role may not have permission to manage listings or channel connections. Ask the account owner or administrator to review your role under **Settings → Team Members**.
+
+## Related Articles
+
+- [How to Link Property Calendars](/platform-guides/link-property-calendars/)
+- [Adding a Listing Manually](/getting-started/adding-a-listing-manually/)
+- [Setting Up a Guesthouse or Boutique Hotel with Several Rooms](/platform-guides/set-room-quantity-for-guesthouses-and-boutique-hotels/)
+- [How to Set Up Your Pricing & Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/)
+- [How to Manage Bookings & Your Calendar](/platform-guides/manage-bookings-and-calendar/)

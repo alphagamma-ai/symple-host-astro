@@ -22,7 +22,7 @@ Your company profile controls how dates, times, currencies, and prices appear ac
 
 ### Setting Your Workspace Name & Logo
 
-1. Go to **Settings** in the sidebar.
+1. Click your **profile photo or name** in the top right, then choose **Settings**.
 2. Click **General**.
 3. In the **Workspace Branding** section, you'll see your **Workspace Name** — this is the name your team sees when they log in.
 4. Click **Edit** (top right) to make changes.
@@ -54,8 +54,6 @@ These settings affect how dates, times, and currency are displayed everywhere in
 | **Week Starts On** | How calendars display the first day of the week | Sunday or Monday |
 
 4. Click **Save** when you're done.
-
-[Screenshot: The Regional Settings section showing Country, Currency, Timezone, Date Format, Time Format, and Week Starts On dropdowns]
 
 ⚠️ **Important:** Changing your country will change your currency. If you've already set up pricing for your listings, double-check that the new currency is correct before saving.
 
@@ -96,6 +94,6 @@ Go to **Settings → General** and check your **Timezone** setting. If you're in
 
 ## Related Articles
 
-- Creating Your Account & Completing Onboarding
-- Welcome to SympleHost — Your First 15 Minutes
-- How to Set Up Your Pricing & Rate Rules
+- [Creating Your Account & Workspace](/getting-started/creating-your-account/)
+- [Welcome to SympleHost](/getting-started/welcome-to-symplehost/)
+- [How to Set Up Your Pricing & Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/)

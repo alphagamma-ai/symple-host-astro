@@ -1,6 +1,6 @@
 ---
-title: 'How to Create & Assign Tasks to Your Team'
-description: 'Create cleaning, maintenance, or custom tasks, assign them to team members, and set due dates to keep your operations running smoothly.'
+title: 'Create and Assign Tasks from the Operations Command Center'
+description: 'Create manual operational tasks from the Command Center, assign them to a team member or external provider, attach templates, link related records, and track progress.'
 category: platform-guides
 section: Tasks & operations
 sectionOrder: 1
@@ -8,126 +8,244 @@ tags:
   - Tasks
   - Operations
   - Team
-date: '2026-04-09'
+  - Providers
+date: '2026-08-18'
 draft: false
 ---
 
-## What Are Tasks?
+Use **Operations → Command Center** when operational work needs a clear owner, due date, related record, and status. This is where cleaning, maintenance, inspections, guest requests, restocking, provider jobs, and service follow-up move out of chat and into a trackable workflow.
 
-Tasks are to-do items you create and assign to your team. Whether it's a cleaning job after checkout, a maintenance fix, or a restocking run, tasks help you keep track of what needs doing, who's responsible, and when it's due.
+![Operations Command Center showing active, expired, completed, and team task counts](/screenshots/operations-owner-portal/operations-command-center.png)
 
-Think of it like a shared checklist that everyone on your team can see — but each person only sees the items assigned to them.
+## When to Create a Task
 
----
+Create a task when someone needs to do something operational, such as:
 
-## How to Create a Task
+- clean after checkout
+- inspect before check-in
+- replace a broken item
+- restock amenities
+- follow up on a guest issue
+- check damage or maintenance
+- assign a provider job
+- prepare for an owner stay
 
-1. Click **Operations** in the sidebar to expand it.
+If the same work repeats often, create a [task template](/platform-guides/create-task-templates-and-checklists/) first, then attach that template when creating the task.
 
-   ![Sidebar with Operations expanded and Tasks highlighted](/uploads/create-and-assign-tasks/01-sidebar-operations.png)
+## Open the Command Center
 
-2. Click **Tasks**.
+1. Click **Operations** in the left sidebar.
+2. Open **Command Center**.
+3. Use the search bar to find tasks or service bookings.
+4. Use the date filter when you are planning a specific operating day.
+5. Use **All**, **Tasks**, and **Services** to switch between normal tasks and service-booking work.
+6. Use **List** view for daily work or **Map** view when location matters.
+7. Use **Active**, **Expired**, and **Completed** to understand status.
+8. Click **New Task**.
 
-   ![Tasks page with calendar view and team members](/uploads/create-and-assign-tasks/02-tasks-page.png)
+The right-side Team rail helps managers quickly see who has open work and who may need follow-up. On smaller screens, the team view appears as a collapsible section.
 
-3. Click **New Task** in the top area.
+Use **Map** view for geographically spread work, such as provider visits or multiple same-day turnovers.
 
-4. The **Create New Task** modal opens. Fill in:
+## Create a Task
 
-   ![Create New Task modal with fields](/uploads/create-and-assign-tasks/03-create-task-modal.png)
-   - **Title** (required) — a clear description of what needs to be done (placeholder: "e.g., Review guest inquiry for Villa Rosa")
-   - **Description** (required) — more details about the task (placeholder: "Provide details about what needs to be done...")
-   - **Assign To** (required) — select a team member from the dropdown
-   - **Priority** (required) — choose **Low**, **Medium**, or **High**
-   - **Due Date** (required)
-   - **Start Time** (optional)
-   - **Entity Type** (optional) — link the task to a Listing, Booking, Customer, Quote, or Service
-   - **Tags** (optional) — add comma-separated tags like "urgent, follow-up"
-   - **Job Template** (optional) — attach a pre-built checklist from your job templates
+In the **Create New Task** modal, add the operational context before assigning the work.
 
-5. Click **Create Task**.
+![Create New Task modal showing job template, title, description, assignee, priority, related entity, due date, start time, and tags](/screenshots/operations-owner-portal/create-new-task-modal.png)
 
-The task appears in the **Active** tab and the assigned team member can see it in their task list.
+Complete the main fields:
 
----
+| Field | What to Add |
+| --- | --- |
+| **Job Template** | Optional. Use this when the task should include a saved checklist. |
+| **Title** | A short action-based title, such as **Prepare Villa Luna for 3 PM check-in**. |
+| **Description** | The details the assignee needs before starting. |
+| **Assign To** | A team member responsible for the work. |
+| **Provider** | Optional. Use this when the work is handled by an external vendor instead of a team member. |
+| **Budget** | Optional provider budget, with currency, when you want the expected cost visible on the job. |
+| **Invoice Review** | Turn on when a provider invoice should be reviewed before the task is closed financially. |
+| **Priority** | Use **Urgent** only when it changes the order of work. |
+| **Due Date** | The deadline for completion. |
+| **Start Time** | Optional, useful for cleaning windows, inspections, and provider visits. |
+| **Related To** | Link the task to a listing, booking, customer, quotation, or service when relevant. |
+| **Reference Photos or Videos** | Optional visual instructions, before examples, damage photos, or expected setup proof. |
+| **Tags** | Optional labels such as urgent, follow-up, linen, pool, or maintenance. |
 
-## How to Assign a Task to a Team Member
+SympleHost requires either a team member assignee or an external provider. This keeps every task accountable before it is created.
 
-When creating a task, the **Assign To** dropdown shows all team members on your account. Select the person you want to handle the task.
+Click **Create Task** once the work is clear enough for someone else to complete without extra messages.
 
-💡 **Tip:** If the person you want to assign isn't in the dropdown, they may not have been added to your team yet. See: How to Add Team Members & Assign Roles.
+## Link Tasks to the Right Record
 
-You can also reassign a task after it's been created:
+Linking a task helps the team understand why the work exists.
 
-1. Click on the task to open its detail panel.
-2. Use the **Assign to** dropdown (with **"Select team member"** placeholder) to change the assignee.
-3. Click **Save Changes**.
+Use:
 
----
+- **Listing** for property-level work, such as maintenance or inventory.
+- **Booking** for stay-specific work, such as checkout cleaning or guest arrival prep.
+- **Customer** for guest follow-up that is not tied to one booking.
+- **Quotation** when work is connected to a quoted direct booking or service.
+- **Service** when the work supports a service booking or tour.
 
-## Using Job Templates for Recurring Work
+This makes task history easier to review later and keeps the operational trail connected to the customer or reservation.
 
-For tasks you create often (like checkout cleanings), SympleHost has **Job Templates** that save you from typing the same details every time.
+## Use a Task Template
 
-1. Go to **Operations** → **Jobs**.
+Use a **Job Template** when the work should follow a repeatable checklist.
 
-2. You'll see job categories: **All**, **Cleaning**, **Maintenance**, **Inspection**, and **Custom**.
+![Task Templates screen showing reusable checkout cleaning templates and template filters](/screenshots/operations-owner-portal/job-templates.png)
 
-3. Click **Create Job** to build a new template, or use one of the **Quick start** templates:
-   - **Checkout Cleaning** — "Standard turnover clean between guests"
-   - **Checkout Turnover** — "Full inspection, cleaning, and restocking checklist"
+Templates are useful for:
 
-4. Each job template includes:
-   - **Job Name** (e.g., "Checkout Cleaning")
-   - **Description**
-   - **Category** dropdown
-   - **Default Priority** (Low, Medium, High, or Urgent)
-   - **Estimated Duration** (in minutes)
-   - A **Checklist Template** with different item types:
-     - **Text Item** — a text instruction
-     - **Photo Required** — before photo, after photo, or before & after
-     - **Count Item** — a numeric count
-     - **Section Divider** — a heading to organize the checklist
-     - **Yes / No** — a binary check
-     - **Score (1-10)** — a rating scale
-     - **Video** — a video capture
-     - **Checkbox** — a simple tick-off item
+- checkout turnovers
+- pre-arrival inspections
+- maintenance checks
+- deep cleans
+- inventory and amenity counts
+- photo-proof workflows
+- standard operating procedures
 
-When you create a task and select a Job Template, the checklist is automatically attached so the team member knows exactly what to do and can check off each item as they go.
+When a template is attached, its checklist is copied into the task. If the task has not started yet, managers can still change the template from the task detail page; changing it replaces the checklist with the new template.
 
----
+## Assign to a Team Member
 
-## Task Detail Panel
+Assign normal internal work to a team member or workforce member.
 
-Click any task to open its detail panel on the right side. You'll see:
+Use a team member assignment for:
 
-- **Title** and **Description**
-- **Due Date** and **Start Time**
-- **Priority** (Low, Medium, or High)
-- **Requested By** — who created the task
-- **Assigned To** — who's responsible (or "Unassigned")
-- **Related To** — linked listing, booking, or customer
-- **Created** and **Updated** timestamps
-- **Checklist** — if a job template was attached, with checkable items
+- cleaners
+- inspectors
+- maintenance staff
+- operations coordinators
+- team members who update work from SympleHost or the staff portal
 
-Action buttons: **Edit task**, **Mark Complete**, **Archive**, and **Delete**.
+If cleaners need a simpler mobile view, set them up through [Workforce and the cleaner portal](/platform-guides/add-workforce-members-and-share-cleaner-portal/).
 
----
+## Assign to an External Provider
+
+Use provider assignment when the work is handled externally, such as:
+
+- specialist repairs
+- pool, garden, or pest control
+- appliance servicing
+- contractor jobs
+- transport or service partners
+
+For provider work, choose the provider, add the expected budget when known, select the currency, and turn on invoice review if the final invoice should be checked.
+
+If a cost needs to be tracked formally, record or review it in [Operations Expenses](/platform-guides/manage-operations-expenses-and-owner-approvals/).
+
+![Operations Expenses screen showing expense rows, source, approval status, and owner approval workflow](/screenshots/operations-owner-portal/operations-expenses.png)
+
+## Add Reference Media
+
+Reference photos and videos help the assignee understand the expected standard.
+
+Use reference media for:
+
+- room setup examples
+- damage that needs inspection
+- appliance issues
+- before-condition photos
+- where to find equipment
+- how a completed setup should look
+
+Reference media is different from completion proof. Reference media tells the worker what to do; completion proof is what they upload while completing the task.
+
+## Track the Task After Creating It
+
+After the task is created, track it from **Operations → Command Center**.
+
+Use:
+
+- **Active** for open work
+- **Expired** for overdue work
+- **Completed** for finished work
+- **All / Tasks / Services** to separate normal tasks from service-booking work
+- **Date** to focus on a specific operating day
+- **Team rail** to filter by person and spot overloaded team members
+- **Map** view when task location matters
+
+Open the task detail page to edit the description, schedule, assignee, provider details, related record, or template where editing is still allowed.
+
+Completed tasks can still feed into **Reports** and **Expenses** when checklist issues, proof, or costs need review.
+
+## Good Task Titles
+
+Good titles are specific and action-based.
+
+| Weak Title | Better Title |
+| --- | --- |
+| Pool issue | Replace pool pump filter before Friday check-in |
+| Clean villa | Checkout turnover for Villa Luna, booking #2041 |
+| Guest request | Deliver baby cot to Villa Sari before 2 PM |
+| Maintenance | Inspect AC leak in master bedroom and upload photo |
+| Provider | Send plumber to inspect downstairs bathroom leak |
+
+The goal is simple: the assignee should know what success looks like before opening the task.
+
+## Best Practice Flow
+
+1. Create reusable templates for repeatable work.
+2. Open **Operations → Command Center**.
+3. Create or automate the task.
+4. Attach the right job template.
+5. Link it to the booking, listing, customer, quotation, or service.
+6. Assign a team member or provider.
+7. Add due date, start time, priority, and reference media.
+8. Track it from **Active**, **Expired**, and **Completed**.
+9. Review any issues in **Operations → Reports**.
+10. Add expenses or owner approvals where needed.
+
+## Common Examples
+
+| Scenario | Recommended Setup |
+| --- | --- |
+| Checkout turnover | Booking-related task, cleaning template, cleaner assignee, due date before next check-in. |
+| AC repair | Listing-related task, maintenance priority, provider assignment, budget, invoice review. |
+| Guest request | Booking or customer-related task, team member assignee, due date before guest arrival. |
+| Inventory check | Listing-related task, checklist template with count items. |
+| Service booking support | Service-related task or service booking assignment, visible in the Services filter. |
 
 ## Troubleshooting
 
-### I can't create tasks
-Make sure you have access to the **Operations** section. Account Admins and Account Managers can create tasks by default. If you're a Staff member, you may only be able to view tasks assigned to you.
+### I cannot see Operations or Command Center
 
-### My team member says they can't see the task
-Check that the task is assigned to them specifically. Also confirm they have an active account — members with an **Invited** status may not be able to log in yet.
+Your role may not have access. Workforce members see only their own schedule through their portal link, while account admins and managers can usually see broader Operations tools.
 
-### I need to delete a task
-Open the task detail panel and click **Delete**. Completed tasks remain in the **Completed** tab for your records.
+### I cannot create the task
 
----
+Make sure the task has a title, description, due date, and either a team member assignee or an external provider.
 
-Related Articles
-- How to Set Up Recurring Task Reminders
-- How to Track Task Progress & Completion
-- How to Add Team Members & Assign Roles
+### The assignee is missing
+
+Check that the person is active in your team. If they are a cleaner or workforce member, confirm they are set up under **Operations → Workforce**.
+
+### The provider is missing
+
+Add or check the provider under **Operations → Providers**, then return to the task.
+
+### The task template is missing
+
+Make sure the template is active and saved under **Operations → Job Templates**.
+
+### The related record search does not show the right item
+
+Select the related type first: listing, booking, customer, quotation, or service. Then search for the specific record.
+
+### The task is linked to the wrong booking or listing
+
+Open the task detail and update the related record if editing is still available. If the work has already been completed and reported, create a follow-up task with the correct link.
+
+### The cost is missing from Expenses
+
+Check whether the cost was submitted as part of task completion or added manually in **Operations → Expenses**. Link the expense to the task when you want the financial trail to stay connected.
+
+## Related Articles
+
+- [Create Task Templates and Operational Checklists](/platform-guides/create-task-templates-and-checklists/)
+- [Track Task Progress and Completions](/platform-guides/track-task-progress/)
+- [Set Up Operations Automations and Task Reminders](/platform-guides/set-up-recurring-task-reminders/)
+- [Manage Operations Expenses and Owner Approvals](/platform-guides/manage-operations-expenses-and-owner-approvals/)
+- [Add Workforce Members and Share the Cleaner Portal](/platform-guides/add-workforce-members-and-share-cleaner-portal/)
+- [Add Team Members and Roles](/getting-started/add-team-members-and-roles/)

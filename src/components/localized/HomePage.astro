@@ -34,14 +34,7 @@ for (const article of articles) {
 const categoryById = new Map(categories.map((c) => [c.id, c]));
 const gettingStarted = categoryById.get('getting-started');
 const platformGuides = categoryById.get('platform-guides');
-const aiAndApi = categoryById.get('ai-and-api');
-const faqs = categoryById.get('faqs');
-const integrations = categoryById.get('integrations');
-
-const articlesHubCount =
-  (articleCounts.get('str-market-trends') || 0) +
-  (articleCounts.get('marketing-for-hosts') || 0);
-
+const articlesCategory = categoryById.get('articles');
 const webinarEvents = events.filter((e) => e.data.eventType !== 'tutorial');
 const videoEvents = events.filter((e) => e.data.eventType === 'tutorial');
 const { past: pastWebinars } = partitionEvents(webinarEvents);
@@ -49,7 +42,7 @@ const upcomingWebinarsCount = webinarEvents.filter((e) => isUpcoming(e)).length;
 const videoCount = videoEvents.length;
 const walkthroughCount = walkthroughs.length;
 
-const coreCategories = [gettingStarted, platformGuides, aiAndApi].filter(Boolean) as NonNullable<
+const coreCategories = [gettingStarted, platformGuides, articlesCategory].filter(Boolean) as NonNullable<
   typeof gettingStarted
 >[];
 ---
@@ -104,32 +97,6 @@ const coreCategories = [gettingStarted, platformGuides, aiAndApi].filter(Boolean
           : `${videoCount} ${copy.videos.toLowerCase()} · ${walkthroughCount} ${copy.walkthroughs}`}
       </span>
     </a>
-    <a href={localizePath('/articles/', locale)} class="category-card">
-      <span class="category-emoji">💡</span>
-      <h2 class="category-title">{copy.articles}</h2>
-      <p class="category-desc">{copy.articlesHubDescription}</p>
-      <span class="category-count">{countLabel(articlesHubCount, copy.article, `${copy.article}s`, locale)}</span>
-    </a>
-    {[integrations, faqs].filter(Boolean).map((category) => {
-      const count = articleCounts.get(category!.id) || 0;
-      return (
-        <a href={localizePath(`/${category!.id}`, locale)} class="category-card">
-          {category!.data.emoji && <span class="category-emoji">{category!.data.emoji}</span>}
-          <h2 class="category-title">{getCategoryTitle(category!, locale)}</h2>
-          {getCategoryDescription(category!, locale) && (
-            <p class="category-desc">{getCategoryDescription(category!, locale)}</p>
-          )}
-          <span class="category-count">
-            {countLabel(
-              count,
-              category!.id === 'integrations' ? copy.integrations : copy.article,
-              category!.id === 'integrations' ? copy.integrations : `${copy.article}s`,
-              locale,
-            )}
-          </span>
-        </a>
-      );
-    })}
   </section>
 
   <style>
@@ -158,7 +125,7 @@ const coreCategories = [gettingStarted, platformGuides, aiAndApi].filter(Boolean
       margin: 0 auto 1.25rem;
       padding: 0.85rem 1rem;
       color: var(--foreground);
-      background: #ffffff;
+      background: var(--color-white);
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.9rem;
@@ -180,17 +147,15 @@ const coreCategories = [gettingStarted, platformGuides, aiAndApi].filter(Boolean
       display: flex;
       flex-direction: column;
       padding: 1.5rem;
-      background: #ffffff;
+      background: var(--color-white);
       border: 1px solid var(--border);
       border-radius: 12px;
       color: var(--foreground);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s;
       min-height: 140px;
     }
     .category-card:hover {
-      border-color: var(--primary-300);
-      box-shadow: 0 2px 8px rgba(127, 86, 217, 0.1);
+      border-color: var(--color-violet);
     }
 
     .category-emoji {

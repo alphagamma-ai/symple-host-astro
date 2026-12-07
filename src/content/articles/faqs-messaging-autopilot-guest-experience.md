@@ -1,7 +1,8 @@
 ---
-title: Messaging, Autopilot & Guest Experience FAQs
-description: Answers about the Messages inbox, connected channels, Autopilot modes, translation, assignment, escalation, and guest-facing experience tools.
-category: faqs
+title: "Guest Messaging, Unified Inbox, Autopilot and AI Co-Host FAQs"
+description: "Answers to common questions about SympleHost guest messaging, unified inbox channels, WhatsApp replies, Autopilot, AI Co-Host, translation, and escalation."
+category: platform-guides
+section: FAQs
 tags:
   - Messaging
   - Autopilot
@@ -31,6 +32,10 @@ You can read and reply, translate guest messages, auto-translate your replies, a
 
 Yes. Once WhatsApp is connected, replies sent from the WhatsApp conversation in **Messages** go back to the guest through WhatsApp.
 
+### Why does Airbnb show a different name on replies I send from SympleHost?
+
+Airbnb shows every message sent through connected hosting software under the Airbnb account that owns the listing, even if a co-host wrote it. SympleHost can't change the sender name, and the message still reaches the guest normally. Sign your replies by name and add a sign-off to your automated messages. See [Why Airbnb Shows the Listing Owner's Name on Replies Sent from SympleHost](/platform-guides/airbnb-replies-show-listing-owner-name/).
+
 ### Can I reply to Instagram DMs from SympleHost?
 
 Yes, after Instagram is connected and the guest has messaged your business or creator account first. Meta does not allow a business to initiate a new Instagram DM to a user who has never messaged it.
@@ -41,7 +46,7 @@ No. SympleHost combines supported channels into **Messages**. You can still see 
 
 ### Why does one guest have more than one thread?
 
-The same guest can contact you through more than one channel, such as WhatsApp and email. Messages can show a channel strip so you can switch between sibling conversations without mixing channel histories.
+The same guest can contact you through more than one channel, such as WhatsApp and email, and each OTA stay has its own conversation. Messages can show a channel strip so you can switch between sibling conversations without mixing channel histories.
 
 ### Can I search old email conversations?
 
@@ -92,9 +97,9 @@ It appears only when SympleHost can detect a guest language that differs from yo
 
 ### What is Autopilot?
 
-Autopilot is SympleHost's AI guest messaging layer. It can be off, suggest replies for review, or send replies automatically after a delay.
+Autopilot is the account-level control for AI guest replies. It can be off, suggest replies for review, or allow AI to send replies automatically after a delay.
 
-→ See: *Setting Up Autopilot for Guest Messaging*
+→ See: [Autopilot, Automated Messages, and AI Co-Host](/platform-guides/setting-up-autopilot/)
 
 ### How do I turn on Autopilot?
 
@@ -114,10 +119,19 @@ Yes. Individual guest/conversation Autopilot controls can override the account d
 
 ### What are message automation rules?
 
-Message automation rules are repeatable workflows under **Messages → Message automation**. They include:
+Message automation rules are repeatable workflows under **Messages → Message Automation**. They are best for scheduled SOP-style messages that you already know should go out.
 
-- **Time-based** rules, such as pre-arrival or checkout messages
-- **Response-based** rules, where AI responds based on guest message context or guidance
+Examples include booking confirmations, check-in instructions, checkout reminders, and review requests.
+
+→ See: [Set Up Automated Messages](/platform-guides/set-up-automated-messages/)
+
+### What is AI Co-Host?
+
+AI Co-Host is the AI guest assistant that answers live guest questions using your property data, reservation context, notes, uploaded documents, past chats, rules, brand voice, and upsell settings.
+
+Use AI Co-Host for questions guests ask in real time. Use Automated Messages for planned messages that should go out at a specific point in the stay.
+
+→ See: [Set Up AI Co-Host for Guest Questions](/platform-guides/set-up-ai-co-host-for-guest-questions/)
 
 ### Autopilot is not responding. What should I check?
 

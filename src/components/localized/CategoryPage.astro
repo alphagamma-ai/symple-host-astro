@@ -22,6 +22,10 @@ const { category, locale = DEFAULT_LOCALE } = Astro.props;
 const copy = uiCopy[locale];
 const categoryTitle = getCategoryTitle(category, locale);
 const categoryDescription = getCategoryDescription(category, locale);
+const isArticles = category.id === 'articles';
+const hasSectionGrid = category.id === 'platform-guides' || isArticles;
+const sectionUnit = isArticles ? 'articles' : 'guides';
+const otherSectionLabel = isArticles ? 'Other articles' : 'Other guides';
 const articles = await getCollection('articles', ({ data }) =>
   !data.draft && data.category === category.id
 );
@@ -29,17 +33,28 @@ const articles = await getCollection('articles', ({ data }) =>
 const SECTION_ORDER: Record<string, string[]> = {
   'getting-started': [
     'Start here',
-    'Set up your account',
-    'Know your workspace',
+    'Connect your listings',
     'Your first reservations',
+    'Set up your account',
+    'Set up payments',
+    'Know your workspace',
   ],
   'platform-guides': [
     'Messaging & guest communication',
     'Bookings & reservations',
     'Listings & pricing',
     'Services',
+    'Websites & direct booking',
+    'Integrations',
     'Quotes & payments',
     'Tasks & operations',
+    'Property management',
+    'AI & API',
+    'FAQs',
+  ],
+  articles: [
+    'Marketing for hosts',
+    'STR market trends',
   ],
   'ai-and-api': [
     'AI assistants',
@@ -77,6 +92,18 @@ const orderedSectionKeys = [
   ...remaining,
 ];
 const hasUngrouped = groups.has(UNGROUPED);
+const platformColumns = [
+  orderedSectionKeys.filter((_, index) => index % 2 === 0),
+  orderedSectionKeys.filter((_, index) => index % 2 === 1),
+];
+if (hasUngrouped) {
+  platformColumns[0].push(UNGROUPED);
+}
+
+const getSectionAnchor = (sectionKey: string) =>
+  sectionKey === UNGROUPED
+    ? 'section-other'
+    : `section-${sectionKey.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 function faqAnswerHtml(md: string): string {
   let html = md
@@ -197,6 +224,61 @@ const faqMeta = {
 
   {articles.length === 0 ? (
     <p class="empty">{copy.noArticles}</p>
+  ) : hasSectionGrid ? (
+    <>
+      <nav class="section-jump" aria-label={`${categoryTitle} topics`}>
+        {orderedSectionKeys.map((sectionKey) => {
+          const sectionArticles = groups.get(sectionKey)!;
+          return (
+            <a href={`#${getSectionAnchor(sectionKey)}`} class="section-chip">
+              <span>{getSectionTitle(sectionKey, locale)}</span>
+              <strong>{sectionArticles.length}</strong>
+            </a>
+          );
+        })}
+        {hasUngrouped && (
+          <a href="#section-other" class="section-chip">
+            <span>{otherSectionLabel}</span>
+            <strong>{groups.get(UNGROUPED)!.length}</strong>
+          </a>
+        )}
+      </nav>
+
+      <div class="platform-sections">
+        {platformColumns.map((column) => (
+          <div class="platform-column">
+            {column.map((sectionKey) => {
+              const sectionArticles = groups.get(sectionKey)!;
+              const sectionId = getSectionAnchor(sectionKey);
+              const sectionTitle = sectionKey === UNGROUPED ? otherSectionLabel : getSectionTitle(sectionKey, locale);
+              return (
+                <section class="section-group platform-section" id={sectionId}>
+                  <div class="platform-section-head">
+                    <h2 class="section-heading">
+                      <a href={`#${sectionId}`} class="section-anchor" aria-label={`Link to ${sectionTitle}`}>
+                        <span>{sectionTitle}</span>
+                        <span class="section-anchor-mark" aria-hidden="true">#</span>
+                      </a>
+                    </h2>
+                    <span class="section-count">{sectionArticles.length} {sectionUnit}</span>
+                  </div>
+                  <div class="articles">
+                    {sectionArticles.map((article) => (
+                      <a href={localizePath(`/${category.id}/${article.id}`, locale)} class="article-row">
+                        <h3 class="article-title">{getArticleTitle(article, locale)}</h3>
+                        {getArticleDescription(article, locale) && (
+                          <p class="article-desc">{getArticleDescription(article, locale)}</p>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </>
   ) : (
     <>
       {orderedSectionKeys.map((sectionKey) => (
@@ -263,6 +345,123 @@ const faqMeta = {
       font-size: 1rem;
     }
 
+    .section-jump {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: -0.75rem 0 2rem;
+    }
+    .section-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--color-white);
+      color: var(--foreground);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .section-chip:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .section-chip strong {
+      flex: 0 0 auto;
+      min-width: 1.85rem;
+      height: 1.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      color: var(--primary);
+      background: var(--primary-50);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .platform-sections {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+    .platform-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .platform-section {
+      margin: 0;
+      padding: 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--color-white);
+    }
+    .platform-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.15rem;
+    }
+    .platform-section .section-heading {
+      margin-bottom: 0;
+      color: var(--heading-color);
+      font-size: 0.92rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .section-anchor {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      color: inherit;
+      text-decoration: none;
+    }
+    .section-anchor-mark {
+      color: var(--muted-foreground);
+      font-size: 0.82em;
+      opacity: 0;
+      transition: opacity 0.15s, color 0.15s;
+    }
+    .section-anchor:hover,
+    .section-anchor:focus-visible {
+      color: var(--primary);
+    }
+    .section-anchor:hover .section-anchor-mark,
+    .section-anchor:focus-visible .section-anchor-mark {
+      opacity: 1;
+      color: var(--primary);
+    }
+    .section-count {
+      color: var(--muted-foreground);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .platform-section .article-row {
+      padding: 0.9rem 0;
+    }
+    .platform-section .article-row:first-child {
+      border-top: 0;
+    }
+    .platform-section .article-row:last-child {
+      border-bottom: 0;
+    }
+    .platform-section .article-title {
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+    .platform-section .article-desc {
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
     .section-group {
       margin-bottom: 2.5rem;
     }
@@ -273,6 +472,13 @@ const faqMeta = {
       text-transform: uppercase;
       color: var(--muted-foreground);
       margin-bottom: 0.75rem;
+    }
+    /* Uppercase kicker variant (the platform-section heading above overrides
+       it back to a normal heading). */
+    .section-group > .section-heading {
+      font-family: 'Inter', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+      font-weight: 500;
+      color: var(--color-dark-gray);
     }
     .articles {
       display: flex;
@@ -322,15 +528,15 @@ const faqMeta = {
       font-size: 1rem;
       font-family: inherit;
       color: var(--foreground);
-      background: white;
+      background: var(--color-white);
       border: 1px solid var(--border);
       border-radius: 8px;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s;
     }
     #faq-search-input:focus {
-      outline: none;
+      outline: 2px solid var(--color-dark-gray);
+      outline-offset: 2px;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-50);
     }
     .faq-search-meta {
       margin: 0.5rem 0 0;
@@ -406,13 +612,38 @@ const faqMeta = {
       font-size: 0.9rem;
     }
     .browse-heading {
+      font-family: 'Inter', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted-foreground);
+      color: var(--color-dark-gray);
       margin: 0 0 1rem;
     }
+
+    @media (max-width: 820px) {
+      .section-jump {
+        grid-template-columns: 1fr;
+      }
+      .platform-sections {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .section-chip {
+        padding: 0.75rem 0.8rem;
+      }
+      .platform-section {
+        padding: 0.95rem;
+      }
+      .platform-section-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+    }
+
   </style>
 
   <script is:inline define:vars={{ faqMeta }}>

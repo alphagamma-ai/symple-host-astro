@@ -1,9 +1,9 @@
 ---
-title: Creating Your Account & Completing Onboarding
-description: Sign up for SympleHost and set up your profile, company details, and team in a few minutes.
+title: Creating Your Account & Workspace
+description: Sign up for SympleHost and set up your profile, workspace, company details, and team in a few minutes.
 category: getting-started
-section: Set up your account
-sectionOrder: 1
+section: Start here
+sectionOrder: 2
 tags:
   - Onboarding
   - Account
@@ -20,6 +20,15 @@ draft: false
 
 ---
 
+## Before You Start
+
+You need two things to start your 14-day trial:
+
+- **A business email address.** Personal email providers such as Gmail, Yahoo or Outlook can't be used for a host account. If you run your business from a personal address, email [support@symplehost.ai](mailto:support@symplehost.ai) and we'll set you up.
+- **A payment card.** You add it when you start your trial. It isn't charged during the trial, and you can cancel anytime before the trial ends. Accounts billed in Indian rupees (INR) can start the trial without a card.
+
+---
+
 ## What Is the Onboarding Flow?
 
 When you first sign up for SympleHost, you'll walk through a short setup wizard — six steps that get your account ready to use. You only do this once, and you can skip optional steps and come back to them later.
@@ -31,7 +40,7 @@ When you first sign up for SympleHost, you'll walk through a short setup wizard 
 ### Step 1: Sign Up
 
 1. Go to the SympleHost signup page.
-2. Enter your **Email address**, **First name**, **Last name**, **Password**, and **Confirm password**.
+2. Enter your **Email address** (use your business email), **First name**, **Last name**, **Password**, and **Confirm password**.
 3. Check the box to accept the **Terms & Conditions**.
 4. Click **Sign Up**.
 
@@ -61,8 +70,6 @@ This step sets up your workspace — the account where you and your team will ma
 3. Select your **Country** from the dropdown. This automatically sets your **Currency** (you'll see it fill in once you pick a country).
 4. Your **Timezone** is detected automatically from your browser, but you can change it if needed.
 5. Click **Continue**.
-
-[Screenshot: The company information step with Legal Name, Country dropdown, and the auto-populated Currency field]
 
 ⚠️ **Important:** Your currency is tied to your country selection. Make sure you choose the right country, as this affects how prices are displayed across your account.
 
@@ -97,11 +104,7 @@ If you work with co-hosts, cleaners, or managers, you can invite them now.
 4. Repeat for additional team members.
 5. Click **Finish onboarding** when done — or skip this step entirely.
 
-💡 **Tip:** You can always invite team members later from **Settings → Team → Members**.
-
-[Screenshot: The team invitation step showing the email field, role dropdown, and the list of invited members below]
-
----
+💡 **Tip:** You can always invite team members later from **Settings → Team Members**.
 
 ### Step 6: Verify Your Email
 
@@ -110,10 +113,6 @@ If you work with co-hosts, cleaners, or managers, you can invite them now.
 3. You'll be redirected to a confirmation page — your account is now active.
 
 If you don't see the email, check your spam folder. You can also click **Resend** on the verification page (there's a 60-second cooldown between sends). If you entered the wrong email, click **Change email** to go back and correct it.
-
-[Screenshot: The email verification page showing the "Resend" button and the masked email address]
-
----
 
 ## Make SympleHost Feel Like Yours
 
@@ -150,6 +149,9 @@ While you're there, you can also update your **Workspace Name** — it's what sh
 ### I didn't receive the verification email
 Check your spam or junk folder first. If it's not there, go back to the verification page and click **Resend**. Make sure the email address shown (partially masked for privacy) is correct. If it's wrong, click **Change email** to fix it.
 
+### It says my email is a personal email provider
+Sign up with your company email address instead. If you run your business from a personal address, email [support@symplehost.ai](mailto:support@symplehost.ai) and we'll set you up.
+
 ### I accidentally skipped a step during onboarding
 No problem. You can update your profile anytime from **Settings → Profile**, and your company details from **Settings → General** and **Settings → Company**.
 
@@ -160,6 +162,6 @@ Currency is automatically set based on your country selection. To change it, go 
 
 ## Related Articles
 
-- Setting Up Your Company Profile
-- Welcome to SympleHost — Your First 15 Minutes
-- How to Add Team Members & Assign Roles
+- [Setting Up Your Company Profile](/getting-started/setting-up-company-profile/)
+- [Welcome to SympleHost](/getting-started/welcome-to-symplehost/)
+- [How to Add Team Members & Assign Roles](/getting-started/add-team-members-and-roles/)

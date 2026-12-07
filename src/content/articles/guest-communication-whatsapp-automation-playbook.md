@@ -1,7 +1,8 @@
 ---
-title: "Guest Communication at Scale: The Complete WhatsApp Automation Playbook"
-description: "A practical WhatsApp automation playbook for short-term rental hosts who want faster replies, fewer repetitive messages, and a better guest experience."
-category: marketing-for-hosts
+title: "Vacation Rental Guest Communication: WhatsApp Automation Playbook"
+description: "How short-term rental hosts can automate WhatsApp guest communication, answer FAQs faster, reduce repeat messages, and protect hospitality as they scale."
+category: articles
+section: Marketing for hosts
 sectionOrder: 6
 tags:
   - WhatsApp
@@ -249,4 +250,4 @@ The point is not "AI for the sake of AI." The point is fewer missed messages, fa
 
 ---
 
-*Sources: [WhatsApp Business overview](https://en.wikipedia.org/wiki/WhatsApp#WhatsApp_Business) · [Asia-Pacific vacation rental market overview](/str-market-trends/asia-pacific-str-overview)*
+*Sources: [WhatsApp Business overview](https://en.wikipedia.org/wiki/WhatsApp#WhatsApp_Business) · [Asia-Pacific vacation rental market overview](/articles/asia-pacific-str-overview/)*
