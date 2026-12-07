@@ -466,8 +466,8 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
       description: 'PriceLabsとSympleHostを接続し、料金、空室、制限、予約、ブロック、収益管理設定を同期します。',
     },
     'set-up-payments-stripe': {
-      title: 'Stripe決済を設定する',
-      description: 'StripeをSympleHostアカウントに接続し、直接予約、サービス、ストア商品の支払いを受け付けます。',
+      title: '決済を設定する',
+      description: 'お住まいの国で利用できる決済ゲートウェイを接続し、直接予約、サービス、ストア商品、支払いリンクの支払いを受け付けます。',
     },
     'set-up-pricing-and-rate-rules': {
       title: '料金とレートルールを設定する',
@@ -680,8 +680,8 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
       description: 'Sinkronkan harga, ketersediaan, batasan, reservasi, blokir tanggal, dan revenue management.',
     },
     'set-up-payments-stripe': {
-      title: 'Menyiapkan Pembayaran Stripe',
-      description: 'Hubungkan Stripe untuk menerima pembayaran direct booking, layanan, dan produk toko.',
+      title: 'Menyiapkan Pembayaran',
+      description: 'Hubungkan payment gateway yang tersedia di negara Anda untuk menerima pembayaran direct booking, layanan, produk toko, dan payment link.',
     },
     'set-up-pricing-and-rate-rules': {
       title: 'Menyiapkan Harga dan Rate Rules',
