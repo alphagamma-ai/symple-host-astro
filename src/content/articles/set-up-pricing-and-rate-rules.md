@@ -171,7 +171,7 @@ Use the Pricing Calendar to:
 - Block or unblock dates
 - Add restrictions such as no check-in or no check-out when available
 
-For multi-unit properties, review the correct unit before applying pricing changes. Some calendar actions can apply to multiple units if that option is available.
+For a guesthouse or boutique hotel with **Number of units** above one, pricing changes apply to the listing as a whole. Use **Block day** to take individual units out of the available count.
 
 ---
 
@@ -206,7 +206,7 @@ If a PriceLabs or other revenue management integration owns OTA rates, do not us
 ## Troubleshooting
 
 ### I don't see the Price Settings tab on my listing
-Make sure you've saved the listing first — Price Settings only appears on listings that have been fully created, not drafts. Pricing is also only visible to roles that can manage listings, typically **Account Owner**, **Account Admin**, or **Account Manager**. If your role is **Booking Coordinator** or **Staff**, ask your account owner to open the top-right profile menu and update your role under **Settings → Team**.
+Make sure you've saved the listing first — Price Settings only appears on listings that have been fully created, not drafts. Pricing is also only visible to roles that can manage listings, typically **Account Owner**, **Account Admin**, or **Account Manager**. If your role is **Booking Coordinator**, ask your account owner to open the top-right profile menu and update your role under **Settings → Team**.
 
 ### I can't delete the Standard Rate
 The Base Rate / Standard Rate is your default rate plan and can't be removed. It ensures there is always a fallback price. You can edit its price and name, but not delete it.
@@ -230,4 +230,4 @@ Check that every rate plan has a valid name and nightly price. In per-person mod
 - [Adding a Listing Manually](/getting-started/adding-a-listing-manually/)
 - [How to Import or Connect Listings from an OTA](/getting-started/import-listings-from-ota/)
 - [How to Manage Bookings & Your Calendar](/platform-guides/manage-bookings-and-calendar/)
-- [PriceLabs Integration](/integrations/pricelabs-integration/)
+- [PriceLabs Integration](/platform-guides/pricelabs-integration/)

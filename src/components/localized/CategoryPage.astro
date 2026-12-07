@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import GettingStartedPath from '../GettingStartedPath.astro';
 import {
   DEFAULT_LOCALE,
   getArticleDescription,
@@ -23,7 +22,10 @@ const { category, locale = DEFAULT_LOCALE } = Astro.props;
 const copy = uiCopy[locale];
 const categoryTitle = getCategoryTitle(category, locale);
 const categoryDescription = getCategoryDescription(category, locale);
-const isPlatformGuides = category.id === 'platform-guides';
+const isArticles = category.id === 'articles';
+const hasSectionGrid = category.id === 'platform-guides' || isArticles;
+const sectionUnit = isArticles ? 'articles' : 'guides';
+const otherSectionLabel = isArticles ? 'Other articles' : 'Other guides';
 const articles = await getCollection('articles', ({ data }) =>
   !data.draft && data.category === category.id
 );
@@ -31,10 +33,11 @@ const articles = await getCollection('articles', ({ data }) =>
 const SECTION_ORDER: Record<string, string[]> = {
   'getting-started': [
     'Start here',
-    'Set up your account',
-    'Know your workspace',
     'Connect your listings',
     'Your first reservations',
+    'Set up your account',
+    'Set up payments',
+    'Know your workspace',
   ],
   'platform-guides': [
     'Messaging & guest communication',
@@ -45,6 +48,13 @@ const SECTION_ORDER: Record<string, string[]> = {
     'Integrations',
     'Quotes & payments',
     'Tasks & operations',
+    'Property management',
+    'AI & API',
+    'FAQs',
+  ],
+  articles: [
+    'Marketing for hosts',
+    'STR market trends',
   ],
   'ai-and-api': [
     'AI assistants',
@@ -212,15 +222,11 @@ const faqMeta = {
     <h2 class="browse-heading">{copy.browseByTopic}</h2>
   )}
 
-  {category.id === 'getting-started' && locale === 'en' && (
-    <GettingStartedPath locale={locale} />
-  )}
-
   {articles.length === 0 ? (
     <p class="empty">{copy.noArticles}</p>
-  ) : isPlatformGuides ? (
+  ) : hasSectionGrid ? (
     <>
-      <nav class="section-jump" aria-label="Platform guide categories">
+      <nav class="section-jump" aria-label={`${categoryTitle} topics`}>
         {orderedSectionKeys.map((sectionKey) => {
           const sectionArticles = groups.get(sectionKey)!;
           return (
@@ -232,7 +238,7 @@ const faqMeta = {
         })}
         {hasUngrouped && (
           <a href="#section-other" class="section-chip">
-            <span>Other guides</span>
+            <span>{otherSectionLabel}</span>
             <strong>{groups.get(UNGROUPED)!.length}</strong>
           </a>
         )}
@@ -244,7 +250,7 @@ const faqMeta = {
             {column.map((sectionKey) => {
               const sectionArticles = groups.get(sectionKey)!;
               const sectionId = getSectionAnchor(sectionKey);
-              const sectionTitle = sectionKey === UNGROUPED ? 'Other guides' : getSectionTitle(sectionKey, locale);
+              const sectionTitle = sectionKey === UNGROUPED ? otherSectionLabel : getSectionTitle(sectionKey, locale);
               return (
                 <section class="section-group platform-section" id={sectionId}>
                   <div class="platform-section-head">
@@ -254,7 +260,7 @@ const faqMeta = {
                         <span class="section-anchor-mark" aria-hidden="true">#</span>
                       </a>
                     </h2>
-                    <span class="section-count">{sectionArticles.length} guides</span>
+                    <span class="section-count">{sectionArticles.length} {sectionUnit}</span>
                   </div>
                   <div class="articles">
                     {sectionArticles.map((article) => (
@@ -353,15 +359,14 @@ const faqMeta = {
       padding: 0.85rem 0.95rem;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: #fff;
+      background: var(--color-white);
       color: var(--foreground);
       font-size: 0.88rem;
       font-weight: 600;
-      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+      transition: border-color 0.15s, transform 0.15s;
     }
     .section-chip:hover {
       border-color: var(--primary);
-      box-shadow: 0 10px 24px rgba(39, 17, 63, 0.08);
       transform: translateY(-1px);
     }
     .section-chip strong {
@@ -394,8 +399,7 @@ const faqMeta = {
       padding: 1.15rem;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: #fff;
-      box-shadow: 0 14px 34px rgba(39, 17, 63, 0.04);
+      background: var(--color-white);
     }
     .platform-section-head {
       display: flex;
@@ -469,6 +473,13 @@ const faqMeta = {
       color: var(--muted-foreground);
       margin-bottom: 0.75rem;
     }
+    /* Uppercase kicker variant (the platform-section heading above overrides
+       it back to a normal heading). */
+    .section-group > .section-heading {
+      font-family: 'Inter', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+      font-weight: 500;
+      color: var(--color-dark-gray);
+    }
     .articles {
       display: flex;
       flex-direction: column;
@@ -517,15 +528,15 @@ const faqMeta = {
       font-size: 1rem;
       font-family: inherit;
       color: var(--foreground);
-      background: white;
+      background: var(--color-white);
       border: 1px solid var(--border);
       border-radius: 8px;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s;
     }
     #faq-search-input:focus {
-      outline: none;
+      outline: 2px solid var(--color-dark-gray);
+      outline-offset: 2px;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-50);
     }
     .faq-search-meta {
       margin: 0.5rem 0 0;
@@ -601,11 +612,12 @@ const faqMeta = {
       font-size: 0.9rem;
     }
     .browse-heading {
+      font-family: 'Inter', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted-foreground);
+      color: var(--color-dark-gray);
       margin: 0 0 1rem;
     }
 

@@ -79,6 +79,7 @@ function collectContentLastmod() {
 }
 
 const CONTENT_LASTMOD = collectContentLastmod();
+const categoryRedirects = JSON.parse(readFileSync(new URL('./src/lib/category-redirects.json', import.meta.url), 'utf8'));
 
 function pagefindDevServer() {
   const root = fileURLToPath(new URL('./dist/pagefind', import.meta.url));
@@ -114,6 +115,7 @@ function pagefindDevServer() {
 // https://astro.build/config
 export default defineConfig({
   site: 'https://help.symplehost.ai',
+  redirects: categoryRedirects,
   integrations: [
     react(),
     markdoc(),
@@ -125,7 +127,7 @@ export default defineConfig({
         const lastmod = CONTENT_LASTMOD.get(path);
         if (lastmod) item.lastmod = lastmod;
 
-        if (/\/(getting-started|platform-guides|faqs|integrations|marketing-for-hosts|str-market-trends)\//.test(path)) {
+        if (/\/(getting-started|platform-guides|articles|faqs|integrations|marketing-for-hosts|str-market-trends)\//.test(path)) {
           item.changefreq = ChangeFreqEnum.WEEKLY;
           item.priority = 0.8;
         }

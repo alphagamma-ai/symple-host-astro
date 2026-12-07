@@ -1,7 +1,8 @@
 ---
 title: Integrations, Channels, Reviews & Troubleshooting FAQs
 description: Connecting Airbnb and Booking.com, managing reviews, and common troubleshooting — empty dashboards, missing menu items, sync issues, and more.
-category: faqs
+category: platform-guides
+section: FAQs
 tags:
   - Integrations
   - Channels
@@ -21,13 +22,16 @@ SympleHost connects to major OTAs including **Airbnb**, **Booking.com**, **Exped
 Use **Airbnb Import** from **Listings → + New Property → Import** if you are bringing in an existing Airbnb listing. If the property already exists in SympleHost, open **Channel Manager**, choose **Airbnb**, and authorize the connection. Once linked, Airbnb bookings sync into SympleHost automatically.
 
 ### How do I connect my Booking.com account?
-Open **Channel Manager**, choose **Booking.com**, and follow the Booking.com connection flow. In the Booking.com Extranet, change the connectivity provider to **Channex.io** first, then return to SympleHost to enter the Hotel ID and map Booking.com rooms to the right listing or units. For multi-unit properties, make sure your listing is set up as multi-unit in SympleHost first.
+Open **Channel Manager**, choose **Booking.com**, and follow the Booking.com connection flow. In the Booking.com Extranet, change the connectivity provider to **Channex.io** first, then return to SympleHost to enter the Hotel ID and map Booking.com rooms to the right listing. For a guesthouse or boutique hotel with several rooms, set the Number of units on the listing first — the calendar handles that inventory.
 
 ### Will bookings from Airbnb and Booking.com show up automatically?
 Yes. Once an OTA is connected, new bookings sync into SympleHost automatically. They'll appear in your **Reservations** and on your calendar.
 
 ### Can SympleHost prevent double bookings across platforms?
 Yes. When your calendar is synced across connected OTAs, SympleHost updates availability in real time. If a guest books on Airbnb, those dates are blocked on Booking.com and vice versa.
+
+### Why won't my new Airbnb listing connect or map to my property?
+Your property is most likely still linked to your old Airbnb listing. This often happens after you delete, deactivate or recreate a listing on Airbnb. Each property can only be linked to one Airbnb listing at a time, so disconnect the old listing from that property first, then map the new one. See [Can't Connect, Map or Link a New Airbnb Listing? How to Replace the Old One](/getting-started/replace-airbnb-listing-on-a-property/).
 
 ### How do I disconnect an integration?
 Open **Channel Manager**, find the OTA connection, and click **Disconnect**. For OTA channels such as Airbnb and Booking.com, also check the OTA-side disconnect steps below.
@@ -101,7 +105,7 @@ Your visibility depends on your **role and permissions**. If you're not an Accou
 Contact SympleHost support. To help the team diagnose faster, go to **Settings → General** and enable **Support Access** — this lets the team view your account to troubleshoot.
 
 ### My bookings from [OTA] aren't syncing.
-Check that the OTA is still connected in **Channel Manager**. If it shows as disconnected, reconnect it from there. If it's connected but bookings aren't appearing, there may be a mapping issue — verify your listing, unit, room type, and rate plan mappings.
+Check that the OTA is still connected in **Channel Manager**. If it shows as disconnected, reconnect it from there. If it's connected but bookings aren't appearing, there may be a mapping issue — verify your listing, room type, and rate plan mappings.
 
 ### I'm seeing an error I don't understand.
 Take a screenshot of the error and contact support. Most errors include a message that helps the team identify the issue quickly.

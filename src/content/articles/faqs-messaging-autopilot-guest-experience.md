@@ -1,7 +1,8 @@
 ---
-title: "Guest Messaging, Unified Inbox, Autopilot and Concierge FAQs"
-description: "Answers to common questions about SympleHost guest messaging, unified inbox channels, WhatsApp replies, Autopilot, Concierge, translation, and escalation."
-category: faqs
+title: "Guest Messaging, Unified Inbox, Autopilot and AI Co-Host FAQs"
+description: "Answers to common questions about SympleHost guest messaging, unified inbox channels, WhatsApp replies, Autopilot, AI Co-Host, translation, and escalation."
+category: platform-guides
+section: FAQs
 tags:
   - Messaging
   - Autopilot
@@ -31,6 +32,10 @@ You can read and reply, translate guest messages, auto-translate your replies, a
 
 Yes. Once WhatsApp is connected, replies sent from the WhatsApp conversation in **Messages** go back to the guest through WhatsApp.
 
+### Why does Airbnb show a different name on replies I send from SympleHost?
+
+Airbnb shows every message sent through connected hosting software under the Airbnb account that owns the listing, even if a co-host wrote it. SympleHost can't change the sender name, and the message still reaches the guest normally. Sign your replies by name and add a sign-off to your automated messages. See [Why Airbnb Shows the Listing Owner's Name on Replies Sent from SympleHost](/platform-guides/airbnb-replies-show-listing-owner-name/).
+
 ### Can I reply to Instagram DMs from SympleHost?
 
 Yes, after Instagram is connected and the guest has messaged your business or creator account first. Meta does not allow a business to initiate a new Instagram DM to a user who has never messaged it.
@@ -41,7 +46,7 @@ No. SympleHost combines supported channels into **Messages**. You can still see 
 
 ### Why does one guest have more than one thread?
 
-The same guest can contact you through more than one channel, such as WhatsApp and email. Messages can show a channel strip so you can switch between sibling conversations without mixing channel histories.
+The same guest can contact you through more than one channel, such as WhatsApp and email, and each OTA stay has its own conversation. Messages can show a channel strip so you can switch between sibling conversations without mixing channel histories.
 
 ### Can I search old email conversations?
 
@@ -94,7 +99,7 @@ It appears only when SympleHost can detect a guest language that differs from yo
 
 Autopilot is the account-level control for AI guest replies. It can be off, suggest replies for review, or allow AI to send replies automatically after a delay.
 
-→ See: [Autopilot, Automated Messages, and Concierge](/platform-guides/setting-up-autopilot/)
+→ See: [Autopilot, Automated Messages, and AI Co-Host](/platform-guides/setting-up-autopilot/)
 
 ### How do I turn on Autopilot?
 
@@ -120,13 +125,13 @@ Examples include booking confirmations, check-in instructions, checkout reminder
 
 → See: [Set Up Automated Messages](/platform-guides/set-up-automated-messages/)
 
-### What is Concierge?
+### What is AI Co-Host?
 
-Concierge is the AI guest assistant that answers live guest questions using your property data, reservation context, notes, uploaded documents, past chats, rules, brand voice, and upsell settings.
+AI Co-Host is the AI guest assistant that answers live guest questions using your property data, reservation context, notes, uploaded documents, past chats, rules, brand voice, and upsell settings.
 
-Use Concierge for questions guests ask in real time. Use Automated Messages for planned messages that should go out at a specific point in the stay.
+Use AI Co-Host for questions guests ask in real time. Use Automated Messages for planned messages that should go out at a specific point in the stay.
 
-→ See: [Set Up Concierge for Guest Questions](/platform-guides/set-up-concierge-for-guest-questions/)
+→ See: [Set Up AI Co-Host for Guest Questions](/platform-guides/set-up-ai-co-host-for-guest-questions/)
 
 ### Autopilot is not responding. What should I check?
 

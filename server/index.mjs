@@ -16,6 +16,7 @@ import express from 'express';
 import compression from 'compression';
 
 const MARKDOWN_TYPE = 'text/markdown; charset=utf-8';
+const ENGLISH_ONLY_LOCALIZED = /^\/(?:jp|id)\/((?:videos|webinars|webinars-and-videos|about|contact|privacy|developers)(?:\/.*)?)$/;
 const FALLBACK_404_MD = '# Page not found\n\nSee https://help.symplehost.ai/llms.txt\n';
 
 /** Mirror of the worker's Accept test: an explicit text/markdown wins, but a
@@ -52,6 +53,24 @@ function resolveInside(root, pathname) {
 export function createApp(dist = fileURLToPath(new URL('../dist', import.meta.url))) {
   const app = express();
   app.disable('x-powered-by');
+
+  const categoryRedirects = JSON.parse(readFileSync(new URL('../src/lib/category-redirects.json', import.meta.url), 'utf8'));
+  app.use((req, res, next) => {
+    const pathname = req.path.replace(/\/$/, '').replace(/\.md$/, '');
+    const target = categoryRedirects[pathname];
+    if (target) return res.redirect(301, req.path.endsWith('.md') && !target.includes('#') ? target.replace(/\/$/, '') + '.md' : target);
+    next();
+  });
+
+  // English-only sections have no /id or /jp route (ALP-6149). Older builds of
+  // the language switcher linked to them anyway, so Google crawls URLs like
+  // /jp/about/ and /id/videos/messages/ — send those to the English page.
+  app.use((req, res, next) => {
+    const match = req.path.match(ENGLISH_ONLY_LOCALIZED);
+    if (!match) return next();
+    const query = req.originalUrl.slice(req.path.length);
+    return res.redirect(301, `/${match[1]}${query}`);
+  });
 
   const notFoundMd = existsSync(path.join(dist, '404.md'))
     ? readFileSync(path.join(dist, '404.md'), 'utf8')

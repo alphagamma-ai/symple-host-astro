@@ -32,6 +32,35 @@ export function localizePath(path: string, locale: Locale): string {
   return `${prefix}${withoutLocale}`;
 }
 
+/**
+ * Top-level sections that exist only in English: there is no /id or /jp
+ * route behind them. Linking the language switcher to `/jp/about/` etc. sent
+ * Google to ~40 404s (ALP-6149). The server 301s any such URL back to English.
+ */
+export const ENGLISH_ONLY_SECTIONS = [
+  'videos',
+  'webinars',
+  'webinars-and-videos',
+  'about',
+  'contact',
+  'privacy',
+  'developers',
+] as const;
+
+const ENGLISH_ONLY_PATTERN = new RegExp(
+  `^/(?:(?:jp|id)/)?(?:${ENGLISH_ONLY_SECTIONS.join('|')})(?:/|$)`,
+);
+
+export function isEnglishOnlyPath(path: string): boolean {
+  return ENGLISH_ONLY_PATTERN.test(path);
+}
+
+/** Language-switcher target: the localized page, or the locale home when the page is English-only. */
+export function localeSwitchHref(path: string, locale: Locale): string {
+  if (locale !== DEFAULT_LOCALE && isEnglishOnlyPath(path)) return localizePath('/', locale);
+  return localizePath(path, locale);
+}
+
 export const uiCopy = {
   en: {
     siteTitle: 'SympleHost Knowledge Base',
@@ -55,7 +84,6 @@ export const uiCopy = {
     recordings: 'recordings',
     upcoming: 'upcoming',
     walkthroughs: 'walkthroughs',
-    articlesHubDescription: 'STR market trends and marketing playbooks for short-term rental hosts.',
     updated: 'Updated',
     noArticles: 'No articles in this category yet.',
     searchFaqs: 'Search frequently asked questions...',
@@ -94,7 +122,6 @@ export const uiCopy = {
     recordings: '録画',
     upcoming: '開催予定',
     walkthroughs: 'ウォークスルー',
-    articlesHubDescription: '民泊・短期賃貸運営者向けの市場トレンドとマーケティング実践ガイド。',
     updated: '更新日',
     noArticles: 'このカテゴリーの記事はまだありません。',
     searchFaqs: 'よくある質問を検索...',
@@ -133,7 +160,6 @@ export const uiCopy = {
     recordings: 'rekaman',
     upcoming: 'mendatang',
     walkthroughs: 'walkthrough',
-    articlesHubDescription: 'Tren pasar STR dan playbook pemasaran untuk host sewa jangka pendek.',
     updated: 'Diperbarui',
     noArticles: 'Belum ada artikel di kategori ini.',
     searchFaqs: 'Cari pertanyaan umum...',
@@ -184,6 +210,10 @@ export const categoryCopy: Record<Locale, Record<string, CategoryText>> = {
       title: '宿泊運営者向けマーケティング',
       description: '予約数を伸ばすための実践的なマーケティングプレイブックです。',
     },
+    articles: {
+      title: '記事',
+      description: '民泊・短期賃貸運営者向けの市場トレンドとマーケティング実践ガイド。',
+    },
     'str-market-trends': {
       title: '短期賃貸市場トレンド',
       description: 'アジア太平洋地域の民泊・短期賃貸市場データ、トレンド、見通しです。',
@@ -214,6 +244,10 @@ export const categoryCopy: Record<Locale, Record<string, CategoryText>> = {
       title: 'Pemasaran untuk Host',
       description: 'Playbook pemasaran praktis untuk membantu host mendapatkan lebih banyak booking.',
     },
+    articles: {
+      title: 'Artikel',
+      description: 'Tren pasar STR dan playbook pemasaran untuk host sewa jangka pendek.',
+    },
     'str-market-trends': {
       title: 'Tren Pasar STR',
       description: 'Data, tren, dan outlook pasar rental liburan untuk host di Asia-Pasifik.',
@@ -228,6 +262,7 @@ export const sectionCopy: Record<Locale, Record<string, string>> = {
     'Set up your account': 'アカウント設定',
     'Know your workspace': 'ワークスペースを理解する',
     'Connect your listings': 'リスティング接続',
+    'Set up payments': '決済の設定',
     'Your first reservations': '最初の予約',
     'Messaging & guest communication': 'メッセージ・ゲスト対応',
     'Bookings & reservations': '予約管理',
@@ -237,6 +272,8 @@ export const sectionCopy: Record<Locale, Record<string, string>> = {
     'Tasks & operations': 'タスク・運営',
     'AI assistants': 'AIアシスタント',
     'Developer API': '開発者API',
+    'Marketing for hosts': '宿泊運営者向けマーケティング',
+    'STR market trends': '短期賃貸市場トレンド',
     'Revenue management': '収益管理',
   },
   id: {
@@ -244,6 +281,7 @@ export const sectionCopy: Record<Locale, Record<string, string>> = {
     'Set up your account': 'Siapkan akun',
     'Know your workspace': 'Kenali workspace Anda',
     'Connect your listings': 'Hubungkan listing Anda',
+    'Set up payments': 'Siapkan pembayaran',
     'Your first reservations': 'Reservasi pertama',
     'Messaging & guest communication': 'Pesan & komunikasi tamu',
     'Bookings & reservations': 'Booking & reservasi',
@@ -253,6 +291,8 @@ export const sectionCopy: Record<Locale, Record<string, string>> = {
     'Tasks & operations': 'Tugas & operasional',
     'AI assistants': 'Asisten AI',
     'Developer API': 'API Developer',
+    'Marketing for hosts': 'Pemasaran untuk Host',
+    'STR market trends': 'Tren Pasar STR',
     'Revenue management': 'Revenue management',
   },
 };
@@ -265,9 +305,21 @@ type ArticleText = {
 export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
   en: {},
   jp: {
-    'add-multi-unit-listing-for-bookingcom': {
-      title: '複数ユニットのリスティングを手動で追加する',
-      description: 'ゲストハウス、小規模ホテル、アパートなど、複数の予約可能な部屋やユニットを持つ物件を設定します。',
+    'get-ical-link-add-to-google-calendar': {
+      title: 'リスティングのiCalリンクを取得してGoogleカレンダーに追加する',
+      description: 'SympleHostのCalendar syncタブでリスティングのiCal exportリンクを生成・コピーし、Googleカレンダーに追加してブロック済みの日付を確認します。',
+    },
+    'airbnb-replies-show-listing-owner-name': {
+      title: 'SympleHostから送ったAirbnbの返信がリスティング所有者の名前で表示される理由',
+      description: 'SympleHostから送ったメッセージは、書いた共同ホストではなく、リスティングを所有するAirbnbアカウントの名前で表示されます。理由と、返信に署名を入れる回避策を説明します。',
+    },
+    'handle-multi-day-multi-service-requests': {
+      title: '複数日・複数サービスのリクエストを受けて一度で請求する',
+      description: 'ゲストからの複数日・複数サービスのリクエストを受け、スタッフの空きを確認してから、1つの見積もりと1回の支払い（オンラインまたは銀行振込）で確定します。',
+    },
+    'set-room-quantity-for-guesthouses-and-boutique-hotels': {
+      title: '複数の客室があるゲストハウス・ブティックホテルを設定する',
+      description: '1つの独立した物件として作成し、Number of units（ユニット数）を設定すると、SympleHostのカレンダーが在庫を管理します。',
     },
     'add-team-members-and-roles': {
       title: 'チームメンバーを追加し、権限を割り当てる',
@@ -345,9 +397,9 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
       title: '連携・チャネル・レビュー・トラブルシューティングFAQ',
       description: 'AirbnbやBooking.com連携、レビュー管理、同期や表示に関するよくある問題をまとめました。',
     },
-    'faqs-listings-pricing-multi-unit': {
-      title: 'リスティング・料金・複数ユニットFAQ',
-      description: 'リスティングの追加・編集・価格設定と、Booking.com向け複数ユニット物件の扱いを説明します。',
+    'faqs-listings-and-pricing': {
+      title: 'リスティング・料金・Number of units FAQ',
+      description: 'リスティングの追加・編集・価格設定と、ゲストハウスやブティックホテルの Number of units の設定方法を説明します。',
     },
     'faqs-messaging-autopilot-guest-experience': {
       title: 'メッセージ・Autopilot・ゲスト体験FAQ',
@@ -414,8 +466,8 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
       description: 'PriceLabsとSympleHostを接続し、料金、空室、制限、予約、ブロック、収益管理設定を同期します。',
     },
     'set-up-payments-stripe': {
-      title: 'Stripe決済を設定する',
-      description: 'StripeをSympleHostアカウントに接続し、直接予約、サービス、ストア商品の支払いを受け付けます。',
+      title: '決済を設定する',
+      description: 'お住まいの国で利用できる決済ゲートウェイを接続し、直接予約、サービス、ストア商品、支払いリンクの支払いを受け付けます。',
     },
     'set-up-pricing-and-rate-rules': {
       title: '料金とレートルールを設定する',
@@ -467,9 +519,21 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
     },
   },
   id: {
-    'add-multi-unit-listing-for-bookingcom': {
-      title: 'Menambahkan Listing Multi-Unit untuk Booking.com',
-      description: 'Siapkan properti dengan beberapa kamar atau unit yang dapat dipesan, seperti guesthouse, apartemen, atau hotel kecil.',
+    'get-ical-link-add-to-google-calendar': {
+      title: 'Cara Mendapatkan Link iCal Listing dan Menambahkannya ke Google Calendar',
+      description: 'Buat dan salin link iCal export listing dari tab Calendar sync di SympleHost, lalu tambahkan ke Google Calendar untuk melihat tanggal yang diblokir.',
+    },
+    'airbnb-replies-show-listing-owner-name': {
+      title: 'Mengapa Airbnb Menampilkan Nama Pemilik Listing pada Balasan dari SympleHost',
+      description: 'Airbnb menampilkan pesan dari SympleHost atas nama akun pemilik listing, bukan co-host yang menulisnya. Pelajari alasannya dan cara menandatangani balasan.',
+    },
+    'handle-multi-day-multi-service-requests': {
+      title: 'Menerima Permintaan Beberapa Layanan untuk Beberapa Hari dan Menagih Sekali',
+      description: 'Terima permintaan beberapa layanan untuk beberapa hari, pastikan tim Anda tersedia, lalu kirim satu penawaran dan terima satu pembayaran, online atau transfer bank.',
+    },
+    'set-room-quantity-for-guesthouses-and-boutique-hotels': {
+      title: 'Menyiapkan Guesthouse atau Hotel Butik dengan Beberapa Kamar',
+      description: 'Buat satu properti mandiri (Standalone), atur Number of units, dan biarkan kalender SympleHost mengelola inventaris tersebut.',
     },
     'add-team-members-and-roles': {
       title: 'Menambahkan Anggota Tim dan Mengatur Peran',
@@ -547,9 +611,9 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
       title: 'FAQ Integrasi, Channel, Review, dan Troubleshooting',
       description: 'Masalah umum seputar Airbnb, Booking.com, review, sinkronisasi, dan tampilan data.',
     },
-    'faqs-listings-pricing-multi-unit': {
-      title: 'FAQ Listing, Harga, dan Multi-Unit',
-      description: 'Panduan cepat untuk listing, pricing, dan properti multi-unit untuk Booking.com.',
+    'faqs-listings-and-pricing': {
+      title: 'FAQ Listing, Harga, dan Number of units',
+      description: 'Panduan cepat untuk listing, pricing, dan cara mengatur Number of units untuk guesthouse atau hotel butik.',
     },
     'faqs-messaging-autopilot-guest-experience': {
       title: 'FAQ Pesan, Autopilot, dan Pengalaman Tamu',
@@ -616,8 +680,8 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
       description: 'Sinkronkan harga, ketersediaan, batasan, reservasi, blokir tanggal, dan revenue management.',
     },
     'set-up-payments-stripe': {
-      title: 'Menyiapkan Pembayaran Stripe',
-      description: 'Hubungkan Stripe untuk menerima pembayaran direct booking, layanan, dan produk toko.',
+      title: 'Menyiapkan Pembayaran',
+      description: 'Hubungkan payment gateway yang tersedia di negara Anda untuk menerima pembayaran direct booking, layanan, produk toko, dan payment link.',
     },
     'set-up-pricing-and-rate-rules': {
       title: 'Menyiapkan Harga dan Rate Rules',
