@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SympleHost Partner API",
-    "version": "2026-09-22",
-    "description": "The **Partner API** lets an approved third-party PMS run alongside SympleHost — pull\nreservations, transactions and unified-inbox messages, and link properties.\n\n## Authentication\nPer-account, scoped API keys. Two modes:\n\n- **HTTP Basic** — only for a key whose scopes are **all** non-sensitive (read-only).\n  `Authorization: Basic base64(key_id:secret)`.\n- **HMAC-SHA256** — **mandatory on every request, GETs included,** for any key holding a\n  *sensitive* scope (`guest_name:read`, `guest_contact:read`, `message_content:read`,\n  `transactions:read`, `customers:read`, `reservations:write`, `pricing:write`,\n  `availability:write`, `properties:link`, `messaging:send`, `webhooks:manage`, `reviews:write`).\n  The check is per key, not per endpoint: `availability:read`, `pricing:read` and\n  `reviews:read` are non-sensitive, but a key that also holds any sensitive scope gets\n  `401 signature_required` on Basic even for those reads.\n  Sign with the key's `signing_secret`:\n\n  ```\n  X-SH-Signature = hex( HMAC-SHA256( signing_secret,\n    \"<METHOD>\\n<fullpath>\\n<unix_ts>\\n<sha256_hex(raw_body)>\" ) )\n  ```\n\n  `<fullpath>` is the request path **including the query string**, exactly as sent\n  (e.g. `/api/v1/partner/reservations?status=confirmed`).\n  Send `X-SH-Key-Id`, `X-SH-Timestamp`, `X-SH-Signature`, plus a fresh `X-SH-Nonce` (UUID)\n  on writes **and on every `webhooks:manage` call, GETs included**. Sending a nonce on\n  every request is always safe. The timestamp window is **120s**. Empty body signs `sha256(\"\")`.\n\n## Conventions\n- **Media type:** request `Accept: application/vnd.symplehost.partner.v1+json`.\n- **Pagination:** opaque keyset cursor — seed with `updated_since`, then follow `meta.next_cursor`.\n  Feed is at-least-once; dedupe by `id`.\n- **PII gating:** fields you lack scope for return `\"***\"`, listed in `meta.masked_fields` / `masked_fields`.\n- **Errors:** single JSON:API `errors` envelope with stable machine `code`s — always\n  `application/vnd.api+json`, even on endpoints whose success response is `application/json`.\n- **Versioning:** `meta.payload_version` echoed on every response.\n",
+    "version": "2026-12-04",
+    "description": "The **Partner API** lets an approved third-party PMS run alongside SympleHost — pull\nreservations, transactions and unified-inbox messages, and link properties.\n\n## Authentication\nPer-account, scoped API keys. Two modes:\n\n- **HTTP Basic** — only for a key whose scopes are **all** non-sensitive (read-only).\n  `Authorization: Basic base64(key_id:secret)`.\n- **HMAC-SHA256** — **mandatory on every request, GETs included,** for any key holding a\n  *sensitive* scope (`guest_name:read`, `guest_contact:read`, `message_content:read`,\n  `transactions:read`, `customers:read`, `reservations:write`, `pricing:write`,\n  `availability:write`, `properties:link`, `messaging:send`, `webhooks:manage`, `reviews:write`,\n  `tasks:write`, `compliance:write`, `guest_verification:write`, `guest_identity:read`).\n  The check is per key, not per endpoint: `availability:read`, `pricing:read` and\n  `reviews:read` are non-sensitive, but a key that also holds any sensitive scope gets\n  `401 signature_required` on Basic even for those reads.\n  Sign with the key's `signing_secret`:\n\n  ```\n  X-SH-Signature = hex( HMAC-SHA256( signing_secret,\n    \"<METHOD>\\n<fullpath>\\n<unix_ts>\\n<sha256_hex(raw_body)>\" ) )\n  ```\n\n  `<fullpath>` is the request path **including the query string**, exactly as sent\n  (e.g. `/api/v1/partner/reservations?status=confirmed`).\n  Send `X-SH-Key-Id`, `X-SH-Timestamp`, `X-SH-Signature`, plus a fresh `X-SH-Nonce` (UUID)\n  on writes **and on every `webhooks:manage`, `tasks:write`, `compliance:write` or `guest_verification:write`, `guest_verification:write` call, GETs included**. Sending a nonce on\n  every request is always safe. The timestamp window is **120s**. Empty body signs `sha256(\"\")`.\n\n## Conventions\n- **Media type:** request `Accept: application/vnd.symplehost.partner.v1+json`.\n- **Pagination:** opaque keyset cursor — seed with `updated_since`, then follow `meta.next_cursor`.\n  Feed is at-least-once; dedupe by `id`.\n- **PII gating:** fields you lack scope for return `\"***\"`, listed in `meta.masked_fields` / `masked_fields`.\n- **Errors:** single JSON:API `errors` envelope with stable machine `code`s — always\n  `application/vnd.api+json`, even on endpoints whose success response is `application/json`.\n- **Versioning:** `meta.payload_version` echoed on every response.\n",
     "contact": {
       "name": "SympleHost Partner Support",
       "email": "partners@symplehost.ai"
@@ -46,7 +46,7 @@
     },
     {
       "name": "Attachments",
-      "description": "Upload outbound files and download inbound message attachments (OTA threads only)."
+      "description": "Upload outbound files (OTA threads only) and download inbound message attachments (OTA and WhatsApp threads)."
     },
     {
       "name": "Blocks",
@@ -66,7 +66,7 @@
     },
     {
       "name": "Webhooks",
-      "description": "Manage this key's own webhook endpoints and their deliveries (`webhooks:manage`, sensitive → HMAC)."
+      "description": "Manage this key's own webhook endpoints and their deliveries (`webhooks:manage`, sensitive → HMAC).\n\n## Receiving webhooks\nEach event is an HTTPS `POST` of a JSON envelope to your endpoint, with these headers:\n\n| Header | Value |\n|---|---|\n| `User-Agent` | `SympleHost-Webhooks/1.0 (+https://symplehost.ai)` on every delivery. |\n| `X-SH-Signature` | `v1=` + lowercase hex HMAC-SHA256 of `\"<X-SH-Timestamp>.<raw body>\"`, keyed with the **endpoint's** `signing_secret` (returned once when you create the endpoint, not your API key's secret). |\n| `X-SH-Timestamp` | Unix seconds for this attempt. Every retry is re-signed with a new timestamp. |\n| `X-SH-Event-Id` | Stable event ID, identical across retries and replays. **Deduplicate on this.** |\n| `X-SH-Event-Type` | e.g. `reservation.created`. |\n\n**Allowlisting.** If a firewall, CDN or bot check sits in front of your endpoint, allowlist\nthe webhook path or the `User-Agent` above. Otherwise its challenge page (often a `403`)\nstops deliveries. The `User-Agent` is not proof of origin: authenticate every request by\nverifying `X-SH-Signature` over the raw bytes with a constant-time compare, and reject stale\ntimestamps (for example more than 5 minutes old).\nTo trace a refused delivery with your CDN's support, list the endpoint's deliveries: each\none carries `last_attempt_at`, `response_status` and `last_response_request_id` (the CDN's\nrequest id, e.g. Hostinger's `x-hcdn-request-id` or Cloudflare's `cf-ray`).\n\n**Delivery rules:**\n- **2xx** marks the delivery `delivered`. Acknowledge fast and process asynchronously:\n  SympleHost waits 3 s to connect and 8 s for your response.\n- **`400`, `410`, `413` and `422`** mean \"this payload is rejected\". The delivery is marked\n  `dead` on the first try, is not retried, and does not count toward the breaker. Return\n  them only for a payload you will never accept.\n- **Every other response is retried:** any other 4xx (including `401`, `403`, `404`, `408`,\n  `409`, `425` and `429`), 5xx, redirects (never followed), timeouts and connection errors.\n  A delivery gets **8 attempts in total**, spaced about 10 s, 30 s, 2 min, 10 min, 30 min,\n  2 h and 6 h apart, so the last one lands about 8.7 h after the first. If that fails too,\n  the delivery is marked `dead` and is not sent again.\n- **Breaker.** Every retried failure adds 1 to the endpoint's `consecutive_failures`, and\n  any 2xx resets it to 0. At **8 consecutive failures** the endpoint is disabled\n  (`active: false`) and the host is notified. While it is off, `reservation.*` and\n  `message.created` events keep queuing (up to 1,000 per endpoint) and are delivered once\n  it recovers. `availability.updated` and `pricing.updated` are not queued, so re-read ARI\n  with the GET endpoints after recovery. SympleHost re-sends the oldest queued delivery as\n  a test, first 5 to 10 minutes after the disable and then at doubling intervals up to\n  every 6 hours, and re-enables the endpoint when it answers 2xx. You can also call\n  `POST /api/v1/partner/webhook_endpoints/{id}/reactivate` once you have fixed the cause.\n  If nothing is queued (for example an endpoint subscribed only to ARI events), the\n  automatic test cannot run, so reactivate is required.\n- **Replay.** `POST /api/v1/partner/webhook_endpoints/{webhook_endpoint_id}/deliveries/{id}/replay`\n  re-sends a `dead`, `failed` or `delivered` delivery with its original payload and\n  `X-SH-Event-Id`. The endpoint must be active. The payload is the snapshot taken when the\n  event fired, so for prices and availability prefer re-reading the GET endpoints.\n- **Ordering.** Up to 5 deliveries per endpoint are in flight at once, and a retried event\n  can arrive after a newer one. Compare the envelope's `sequence` (milliseconds) per\n  reservation or property and drop any event older than the last one you applied, or\n  re-fetch the resource.\n"
     },
     {
       "name": "Reviews",
@@ -75,6 +75,18 @@
     {
       "name": "Customers",
       "description": "Account customers with contact PII (`customers:read`, sensitive → HMAC; fields gated per scope)."
+    },
+    {
+      "name": "Tasks",
+      "description": "Host-visible tasks your program opens and closes, addressed by your own `external_ref` (`tasks:write`, sensitive → HMAC)."
+    },
+    {
+      "name": "Compliance",
+      "description": "Guest registration providers (Go Minpaku): which properties you cover and each stay's registration status (`compliance:write`, sensitive → HMAC)."
+    },
+    {
+      "name": "Guest verification",
+      "description": "Per-booking guest check-in status snapshot a compliance partner pushes (`guest_verification:write`, sensitive → HMAC). Counts and links only; never guest personal data."
     }
   ],
   "security": [
@@ -176,6 +188,15 @@
                         "start_date": "2026-06-22",
                         "end_date": "2026-06-23",
                         "guest_count": 2,
+                        "adults": 2,
+                        "kids": 0,
+                        "infants": 0,
+                        "ota_reservation_code": null,
+                        "check_in_time": "14:00",
+                        "check_out_time": "11:00",
+                        "check_in_at": "2026-06-22T14:00:00+05:30",
+                        "check_out_at": "2026-06-23T11:00:00+05:30",
+                        "expected_arrival_at": null,
                         "currency": "INR",
                         "source_platform": "direct",
                         "created_at": "2026-06-19T10:00:00.000Z",
@@ -186,6 +207,9 @@
                         "amount_paid": "0.0",
                         "amount_due": "4500.0",
                         "host_payout": null,
+                        "taxes": "0.0",
+                        "ota_commission": null,
+                        "taxes_inclusive": "0.0",
                         "guest": {
                           "id": "301e5a3a-41d4-4fd1-9c60-78e82a97320e",
                           "name": "Ada Lovelace",
@@ -197,7 +221,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": "eyJ1cGRhdGVkX2F0Ijoi…",
                     "count": 1
                   }
@@ -242,7 +266,7 @@
         ],
         "summary": "Create a reservation (push a direct booking)",
         "operationId": "createReservation",
-        "description": "Pushes a partner-originated direct booking\ninto SympleHost as a `Reservation`. Requires `reservations:write` (sensitive → **HMAC**)\nand an `Idempotency-Key` — a retried create must never double-book.\n",
+        "description": "Pushes a partner-originated direct booking\ninto SympleHost as a `Reservation`. Requires `reservations:write` (sensitive → **HMAC**)\nand an `Idempotency-Key` — a retried create must never double-book.\n\n**Guest email.** When a reservation pushed with a `listing_id` still has\nmoney owing (no `payment_status: paid`, and `amount_paid` below\n`total_amount`) and the guest has an email address, SympleHost emails the guest a\npayment-due notice about 15 minutes later, sent in the workspace's\nname. A `confirmed` reservation (the default when `status` is left out)\ngets the \"booking confirmed, payment due\" wording; a `pending` one gets\n\"payment needed to confirm\". The email is skipped if the reservation is\npaid or cancelled by then. To avoid it, push the reservation as paid\n(`payment_status: paid`, or `amount_paid` equal to `total_amount`).\n",
         "security": [
           {
             "hmacAuth": []
@@ -347,6 +371,15 @@
                       "start_date": "2026-06-22",
                       "end_date": "2026-06-23",
                       "guest_count": 2,
+                      "adults": 2,
+                      "kids": 0,
+                      "infants": 0,
+                      "ota_reservation_code": null,
+                      "check_in_time": "14:00",
+                      "check_out_time": "11:00",
+                      "check_in_at": "2026-06-22T14:00:00+05:30",
+                      "check_out_at": "2026-06-23T11:00:00+05:30",
+                      "expected_arrival_at": null,
                       "currency": "INR",
                       "source_platform": "direct",
                       "created_at": "2026-06-19T10:00:00.000Z",
@@ -357,6 +390,9 @@
                       "amount_paid": "0.0",
                       "amount_due": "4500.0",
                       "host_payout": null,
+                      "taxes": "0.0",
+                      "ota_commission": null,
+                      "taxes_inclusive": "0.0",
                       "guest": {
                         "id": "301e5a3a-41d4-4fd1-9c60-78e82a97320e",
                         "name": "Ada Lovelace",
@@ -367,7 +403,7 @@
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -612,7 +648,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": null,
                     "count": 1
                   }
@@ -697,7 +733,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "count": 1
                   }
                 }
@@ -786,7 +822,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": "eyJ1cGRhdGVkX2F0Ijoi…",
                     "count": 1
                   }
@@ -866,7 +902,7 @@
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -986,7 +1022,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": null,
                     "count": 1
                   }
@@ -1143,7 +1179,7 @@
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "delivery": "sent"
                   }
                 }
@@ -1261,7 +1297,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": null,
                     "count": 1
                   }
@@ -1282,6 +1318,847 @@
             "source": "TS=$(date +%s)\nPATH_=\"/api/v1/partner/customers?search=ada\"\nHASH=$(printf %s \"\" | shasum -a 256 | cut -d\" \" -f1)\nCANON=$(printf '%s\\n%s\\n%s\\n%s' GET \"$PATH_\" \"$TS\" \"$HASH\")\nSIG=$(printf %s \"$CANON\" | openssl dgst -sha256 -hmac \"$SH_SIGNING_SECRET\" -hex | sed 's/.* //')\ncurl \"https://platform-dev.symplehost.ai$PATH_\" \\\n  -H \"X-SH-Key-Id: $SH_KEY_ID\" \\\n  -H \"X-SH-Timestamp: $TS\" \\\n  -H \"X-SH-Signature: $SIG\" \\\n  -H \"Accept: application/vnd.symplehost.partner.v1+json\"\n"
           }
         ]
+      }
+    },
+    "/api/v1/partner/hotels": {
+      "get": {
+        "tags": [
+          "Properties"
+        ],
+        "summary": "List hotels",
+        "operationId": "listHotels",
+        "description": "OTA-connected room types grouped as **hotel → room types → rate plans**. A hotel is the OTA's own hotel on one platform: its `id` is the OTA's hotel id (for Airbnb and Vrbo, the listing id) - the same value `/properties` returns as `channels[].external_property_id`. Ids are unique per platform, so key hotels on `(platform, id)`. Each room type is a property: its `property_id` is the id `/properties`, availability, pricing and reservations use. Only properties with an active OTA connection appear; archived and unconnected properties do not. Requires `properties:read`; rate plans also need `pricing:read`. Added in payload version 2026-10-20.",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "query",
+            "description": "Only these OTAs - comma-separated, any case, aliases accepted (`booking.com`, `goibibo`). Unknown values are a `422`.",
+            "schema": {
+              "type": "string",
+              "example": "booking.com,airbnb"
+            }
+          },
+          {
+            "name": "external_property_id",
+            "in": "query",
+            "description": "Only the hotel with this OTA hotel id.",
+            "schema": {
+              "type": "string",
+              "example": "8765432"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/PerPage"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of hotels, ordered by platform then hotel id.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Hotel"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/CursorMeta"
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "8765432",
+                      "type": "hotel",
+                      "attributes": {
+                        "platform": "booking",
+                        "external_property_id": "8765432",
+                        "name": "Brisbane River Hotel",
+                        "room_types": [
+                          {
+                            "property_id": "0e2f8e3a-0ba0-43cf-911c-794e6ab05326",
+                            "name": "Deluxe King Room",
+                            "unit_count": 3,
+                            "max_guests": 2,
+                            "external_room_id": "876543201",
+                            "rate_plans": [
+                              {
+                                "id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                                "name": "Room Only",
+                                "role": "base",
+                                "currency": "INR",
+                                "parent_rate_plan_id": null,
+                                "delta_type": null,
+                                "delta_value": null,
+                                "external_rate_id": "40564345"
+                              },
+                              {
+                                "id": "8a2d3b0f-1e5c-4d2f-8b9a-3c4d5e6f7a81",
+                                "name": "Non-refundable",
+                                "role": "offering",
+                                "currency": "INR",
+                                "parent_rate_plan_id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                                "delta_type": "percentage",
+                                "delta_value": -10,
+                                "external_rate_id": "40564346"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "payload_version": "2026-11-04",
+                    "next_cursor": null,
+                    "count": 1
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "TS=$(date +%s)\nPATH_=\"/api/v1/partner/hotels?platform=booking.com\"\nHASH=$(printf %s \"\" | shasum -a 256 | cut -d\" \" -f1)\nCANON=$(printf '%s\\n%s\\n%s\\n%s' GET \"$PATH_\" \"$TS\" \"$HASH\")\nSIG=$(printf %s \"$CANON\" | openssl dgst -sha256 -hmac \"$SH_SIGNING_SECRET\" -hex | sed 's/.* //')\ncurl \"https://platform-dev.symplehost.ai$PATH_\" \\\n  -H \"X-SH-Key-Id: $SH_KEY_ID\" \\\n  -H \"X-SH-Timestamp: $TS\" \\\n  -H \"X-SH-Signature: $SIG\" \\\n  -H \"Accept: application/vnd.symplehost.partner.v1+json\"\n"
+          },
+          {
+            "lang": "Python",
+            "source": "import time, hmac, hashlib, requests\nBASE = \"https://platform-dev.symplehost.ai\"\n# Sign the path INCLUDING its query string, exactly as requested.\nmethod, path = \"GET\", \"/api/v1/partner/hotels?platform=booking.com\"\nts = str(int(time.time()))\nh = hashlib.sha256(b\"\").hexdigest()\ncanon = f\"{method}\\n{path}\\n{ts}\\n{h}\"\nsig = hmac.new(SIGNING_SECRET.encode(), canon.encode(), hashlib.sha256).hexdigest()\nres = requests.get(f\"{BASE}{path}\", headers={\n    \"X-SH-Key-Id\": KEY_ID, \"X-SH-Timestamp\": ts, \"X-SH-Signature\": sig,\n    \"Accept\": \"application/vnd.symplehost.partner.v1+json\",\n})\nhotels = res.json()[\"data\"]\n"
+          }
+        ]
+      }
+    },
+    "/api/v1/partner/hotels/{id}": {
+      "get": {
+        "tags": [
+          "Properties"
+        ],
+        "summary": "Retrieve a hotel",
+        "operationId": "getHotel",
+        "description": "One hotel by the OTA's hotel id (for Airbnb and Vrbo, the listing id). When the same id exists on more than one OTA, pass `platform`; without it the answer is a `422` whose `meta.platforms` lists the matches. Requires `properties:read`; rate plans also need `pricing:read`. Added in payload version 2026-10-20.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The OTA's hotel id - `channels[].external_property_id` on `/properties`.",
+            "schema": {
+              "type": "string",
+              "example": "8765432"
+            }
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "description": "The OTA, when the id exists on more than one (any case, aliases accepted).",
+            "schema": {
+              "type": "string",
+              "example": "booking"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The hotel.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Hotel"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": "8765432",
+                    "type": "hotel",
+                    "attributes": {
+                      "platform": "booking",
+                      "external_property_id": "8765432",
+                      "name": "Brisbane River Hotel",
+                      "room_types": [
+                        {
+                          "property_id": "0e2f8e3a-0ba0-43cf-911c-794e6ab05326",
+                          "name": "Deluxe King Room",
+                          "unit_count": 3,
+                          "max_guests": 2,
+                          "external_room_id": "876543201",
+                          "rate_plans": [
+                            {
+                              "id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                              "name": "Room Only",
+                              "role": "base",
+                              "currency": "INR",
+                              "parent_rate_plan_id": null,
+                              "delta_type": null,
+                              "delta_value": null,
+                              "external_rate_id": "40564345"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "meta": {
+                    "payload_version": "2026-11-04"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "TS=$(date +%s)\nPATH_=\"/api/v1/partner/hotels/8765432\"\nHASH=$(printf %s \"\" | shasum -a 256 | cut -d\" \" -f1)\nCANON=$(printf '%s\\n%s\\n%s\\n%s' GET \"$PATH_\" \"$TS\" \"$HASH\")\nSIG=$(printf %s \"$CANON\" | openssl dgst -sha256 -hmac \"$SH_SIGNING_SECRET\" -hex | sed 's/.* //')\ncurl \"https://platform-dev.symplehost.ai$PATH_\" \\\n  -H \"X-SH-Key-Id: $SH_KEY_ID\" \\\n  -H \"X-SH-Timestamp: $TS\" \\\n  -H \"X-SH-Signature: $SIG\" \\\n  -H \"Accept: application/vnd.symplehost.partner.v1+json\"\n"
+          }
+        ]
+      }
+    },
+    "/api/v1/partner/tasks": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "List your tasks",
+        "operationId": "listTasks",
+        "description": "Tasks **this partner program** opened in the account. Requires `tasks:write`\n(sensitive → **HMAC**, and `tasks:write` is a write scope, so send a fresh\n`X-SH-Nonce` on every call, GETs included). Host-created tasks and tasks opened\nby other programs are never returned. Keyset-paginated, `updated_at` ascending.\n",
+        "security": [
+          {
+            "hmacAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/PerPage"
+          },
+          {
+            "$ref": "#/components/parameters/UpdatedSince"
+          },
+          {
+            "name": "external_ref",
+            "in": "query",
+            "description": "Exact match on your own `external_ref`.",
+            "schema": {
+              "type": "string",
+              "example": "stay-HMABCD1234"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of tasks.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Task"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/CursorMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "TS=$(date +%s)\nPATH_=\"/api/v1/partner/tasks?external_ref=stay-HMABCD1234\"\nHASH=$(printf %s \"\" | shasum -a 256 | cut -d\" \" -f1)\nCANON=$(printf '%s\\n%s\\n%s\\n%s' GET \"$PATH_\" \"$TS\" \"$HASH\")\nSIG=$(printf %s \"$CANON\" | openssl dgst -sha256 -hmac \"$SH_SIGNING_SECRET\" -hex | sed 's/.* //')\ncurl \"https://platform-dev.symplehost.ai$PATH_\" \\\n  -H \"X-SH-Key-Id: $SH_KEY_ID\" \\\n  -H \"X-SH-Timestamp: $TS\" \\\n  -H \"X-SH-Nonce: $(uuidgen)\" \\\n  -H \"X-SH-Signature: $SIG\" \\\n  -H \"Accept: application/vnd.symplehost.partner.v1+json\"\n"
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Create or update a task",
+        "operationId": "upsertTask",
+        "description": "Opens a host-visible task, or updates the one you already opened with the same\n`external_ref` (upsert). Requires `tasks:write` (sensitive → **HMAC** + nonce) and a\n**mandatory** `Idempotency-Key`.\n\n- **`201`** — a new task was created (`title` is required).\n- **`200`** — the existing task with this `external_ref` was updated. Only the\n  keys present in the body change; omitted keys are left as they are.\n\n`external_ref` is scoped to the account **and your partner program**, not to the\nkey — re-issuing a key keeps addressing the same tasks. Set `state` to\n`completed` to close the task (SympleHost stamps the completion time); a\ncompleted task can be reopened by setting it back to `pending`.\n\n`reservation_id` links the task to one of the account's reservations so it shows\non that stay; a reservation from another account is a `422`. Send `null` to unlink.\nThe body is flat JSON (not JSON:API `data.attributes`).\n",
+        "security": [
+          {
+            "hmacAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertTaskRequest"
+              },
+              "example": {
+                "external_ref": "stay-HMABCD1234",
+                "title": "Guest verification needs fixes — HMABCD1234",
+                "description": "2 of 3 guests still need to re-upload their passport.",
+                "state": "pending",
+                "priority": "high",
+                "reservation_id": "6b0f3a52-5d8e-4f43-9b1e-6f2a2b8c9d10"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Existing task (same `external_ref`) updated.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Task"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": "9d1c2b3a-4e5f-4a6b-8c7d-0e1f2a3b4c5d",
+                    "type": "task",
+                    "attributes": {
+                      "external_ref": "stay-HMABCD1234",
+                      "title": "Guest compliance complete",
+                      "description": "2 of 3 guests still need to re-upload their passport.",
+                      "state": "completed",
+                      "priority": "high",
+                      "reservation_id": "6b0f3a52-5d8e-4f43-9b1e-6f2a2b8c9d10",
+                      "completed_at": "2026-10-20T11:30:00Z",
+                      "created_at": "2026-10-19T09:00:00Z",
+                      "updated_at": "2026-10-20T11:30:00Z"
+                    }
+                  },
+                  "meta": {
+                    "payload_version": "2026-10-16"
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Task created.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Task"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": "9d1c2b3a-4e5f-4a6b-8c7d-0e1f2a3b4c5d",
+                    "type": "task",
+                    "attributes": {
+                      "external_ref": "stay-HMABCD1234",
+                      "title": "Guest verification needs fixes — HMABCD1234",
+                      "description": "2 of 3 guests still need to re-upload their passport.",
+                      "state": "pending",
+                      "priority": "high",
+                      "reservation_id": "6b0f3a52-5d8e-4f43-9b1e-6f2a2b8c9d10",
+                      "completed_at": null,
+                      "created_at": "2026-10-19T09:00:00Z",
+                      "updated_at": "2026-10-19T09:00:00Z"
+                    }
+                  },
+                  "meta": {
+                    "payload_version": "2026-10-16"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "TS=$(date +%s)\nPATH_=\"/api/v1/partner/tasks\"\nBODY='{\"external_ref\":\"stay-HMABCD1234\",\"state\":\"completed\",\"title\":\"Guest compliance complete\"}'\nHASH=$(printf %s \"$BODY\" | shasum -a 256 | cut -d\" \" -f1)\nCANON=$(printf '%s\\n%s\\n%s\\n%s' POST \"$PATH_\" \"$TS\" \"$HASH\")\nSIG=$(printf %s \"$CANON\" | openssl dgst -sha256 -hmac \"$SH_SIGNING_SECRET\" -hex | sed 's/.* //')\ncurl -X POST \"https://platform-dev.symplehost.ai$PATH_\" \\\n  -H \"X-SH-Key-Id: $SH_KEY_ID\" \\\n  -H \"X-SH-Timestamp: $TS\" \\\n  -H \"X-SH-Nonce: $(uuidgen)\" \\\n  -H \"X-SH-Signature: $SIG\" \\\n  -H \"Idempotency-Key: $(uuidgen)\" \\\n  -H \"Content-Type: application/json\" \\\n  -d \"$BODY\"\n"
+          }
+        ]
+      }
+    },
+    "/api/v1/partner/tasks/{id}": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get one of your tasks",
+        "operationId": "getTask",
+        "description": "One task by id. Requires `tasks:write` (HMAC + nonce). A task your program did not\nopen — host-created, another program's, or another account's — returns `404`.\n",
+        "security": [
+          {
+            "hmacAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The task id.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The task.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Task"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/partner/properties/{property_id}/compliance_provider": {
+      "put": {
+        "tags": [
+          "Compliance"
+        ],
+        "summary": "Set whether your program covers a property's guest registration",
+        "operationId": "putComplianceProvider",
+        "description": "A compliance provider (Go Minpaku) declares that it handles guest registration for\none of the account's properties: `active: true` when it imports the listing,\n`active: false` when it archives it. SympleHost then shows the stay's guests a\nregistration step for that property.\n\nRequires `compliance:write` (sensitive → **HMAC** + a fresh `X-SH-Nonce`). Per-account\nkeys only; a program credential gets `403 scope_missing`. Idempotent: the row is\nkeyed by (property, provider), so a retry rewrites the same value and no\n`Idempotency-Key` is needed. A property from another account is a `404`.\n",
+        "security": [
+          {
+            "hmacAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "property_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutComplianceProviderRequest"
+              },
+              "example": {
+                "provider": "gominpaku",
+                "active": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The stored row.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ComplianceProvider"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "description": "`invalid_payload` — `provider` is not `gominpaku`, or `active` is not a boolean (`meta.parameter` names it).",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/partner/bookings/{booking_id}/guest_verification": {
+      "put": {
+        "tags": [
+          "Guest verification"
+        ],
+        "summary": "Push a booking's guest check-in status",
+        "operationId": "upsertGuestVerification",
+        "description": "Upserts the check-in status snapshot for one booking. Requires `guest_verification:write`\n(sensitive → **HMAC** + nonce), a per-account key (program credentials get `403`), and a\n**mandatory** `Idempotency-Key`. The body is flat JSON; only the keys below are read.\nNever send guest names, emails, phones or document data.\n\n- **`201`** — a new row was created; **`200`** — the existing row was updated, or the\n  push was **stale** (`provider_updated_at` older than the stored value) and ignored.\n- **`404`** — the booking is not in the key's account.\n- **`409 provider_conflict`** — the booking already has a verification from another\n  provider or program; that row is left untouched.\n- **`422 validation_failed`** (with `meta.parameter`) — unknown `provider_status`, a count\n  outside 0..50, `verified + submitted + to_fix > expected`, a URL that is not `https` on\n  one of your program's allowed hosts, or an unparseable timestamp.\n\n`share_url` and `share_url_expires_at` are dropped when `provider_status` is\n`validated`, `expired` or `archived`.\n",
+        "security": [
+          {
+            "hmacAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestVerificationStatusRequest"
+              },
+              "example": {
+                "external_ref": "minpaku:form:k57abc123",
+                "provider_status": "in_progress",
+                "provider_updated_at": "2026-11-20T10:00:00Z",
+                "expected_count": 3,
+                "verified_count": 1,
+                "submitted_count": 1,
+                "to_fix_count": 0,
+                "share_url": "https://gominpaku.com/g/token123",
+                "share_url_expires_at": "2026-12-20T10:00:00Z",
+                "manage_url": "https://gominpaku.com/manage/k57abc123"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Existing row updated, or a stale push ignored (row unchanged).",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestVerificationStatusResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Row created.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestVerificationStatusResponse"
+                },
+                "example": {
+                  "data": {
+                    "id": "3f2b1c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+                    "type": "guest_verification",
+                    "attributes": {
+                      "booking_id": "6b0f3a52-5d8e-4f43-9b1e-6f2a2b8c9d10",
+                      "external_ref": "minpaku:form:k57abc123",
+                      "status": "open",
+                      "provider_status": "in_progress",
+                      "provider_updated_at": "2026-11-20T10:00:00Z",
+                      "expected_count": 3,
+                      "verified_count": 1,
+                      "submitted_count": 1,
+                      "to_fix_count": 0,
+                      "share_url_expires_at": "2026-12-20T10:00:00Z",
+                      "manage_url": "https://gominpaku.com/manage/k57abc123"
+                    }
+                  },
+                  "meta": {
+                    "payload_version": "2026-10-16"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The booking already has a guest verification from another provider or program.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": [
+                    {
+                      "status": "409",
+                      "code": "provider_conflict",
+                      "title": "Provider conflict",
+                      "detail": "This booking already has a guest verification from another provider.",
+                      "meta": {}
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Guest verification"
+        ],
+        "summary": "Remove a booking's guest check-in status",
+        "operationId": "deleteGuestVerification",
+        "description": "Removes this program's snapshot for the booking. Requires `guest_verification:write`\n(HMAC + nonce). Returns **`204`**; **`404`** when the booking is not in the account or has\nno row from your program (another provider's row is never touched). Treat `404` as success\nwhen retrying.\n",
+        "security": [
+          {
+            "hmacAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Row removed."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/partner/reservations/{reservation_id}/compliance/{provider}": {
+      "put": {
+        "tags": [
+          "Compliance"
+        ],
+        "summary": "Write a stay's guest registration status",
+        "operationId": "putReservationCompliance",
+        "description": "A compliance provider writes the current registration status of one stay. The\nresponse is always the **stored** record, with `meta.outcome` saying what happened\nto this event:\n\n- `applied` — the record now reflects the event. An event with the **same**\n  `sequence` as stored, a new `event_id` and identical content is a heartbeat\n  (send one on every periodic sync): only `updated_by_provider_at` moves.\n- `replayed` — this `event_id` was already received for the stay; nothing changed.\n- `ignored_stale` — `sequence` is lower than the stored one.\n- `ignored_conflict` — same `sequence` as stored but different content.\n- `ignored_transition` — the record is `validated` and the event moves it anywhere\n  other than `in_progress`, `needs_fixes` or `expired`, even with a higher `sequence`.\n\nEvery event except a replay is kept in an audit log with its outcome.\n\nRequires `compliance:write` (sensitive → **HMAC** + a fresh `X-SH-Nonce`). Per-account\nkeys only; a program credential gets `403 scope_missing`. Idempotency comes from\n`event_id` / `sequence`, so no `Idempotency-Key` is needed. Only `gominpaku` is a\nprovider; any other `{provider}`, or a reservation from another account, is a `404`.\n",
+        "security": [
+          {
+            "hmacAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gominpaku"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutReservationComplianceRequest"
+              },
+              "example": {
+                "provider_reference": "form_8f2k1",
+                "status": "submitted",
+                "guest_url": "https://app.gominpaku.com/g/Xk29aQ",
+                "covered_members": "party",
+                "event_id": "form_8f2k1:submitted:3",
+                "sequence": 3
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The stored record and the outcome of this event.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ComplianceRecord"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "payload_version": {
+                          "type": "string",
+                          "example": "2026-10-30"
+                        },
+                        "outcome": {
+                          "type": "string",
+                          "enum": [
+                            "applied",
+                            "replayed",
+                            "ignored_stale",
+                            "ignored_conflict",
+                            "ignored_transition"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "description": "`invalid_guest_url` — `guest_url` is not an https URL on the Go Minpaku guest origin.\n`invalid_payload` — any other malformed field (`meta.parameter` names it). Nothing is stored.\n",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/partner/properties": {
@@ -1377,10 +2254,12 @@
                             "id": "fc17b8a4-db81-41f4-84d3-ef969e950e4b",
                             "url": "https://cdn.symplehost.ai/listings/hero.jpg",
                             "is_primary": true,
-                            "display_order": 1
+                            "display_order": 1,
+                            "sizes": null
                           }
                         ],
                         "primary_image_url": "https://cdn.symplehost.ai/listings/hero.jpg",
+                        "primary_image_sizes": null,
                         "created_at": "2026-05-15T12:38:51.214Z",
                         "updated_at": "2026-05-15T12:38:51.224Z",
                         "currency": "INR",
@@ -1391,6 +2270,7 @@
                           "additional_guest_price": 25,
                           "weekly_discount_percent": 10,
                           "monthly_discount_percent": 20,
+                          "monthly_rate": null,
                           "length_of_stay_discount": {
                             "enabled": true,
                             "nights": 7,
@@ -1411,12 +2291,62 @@
                             "external_id": "8765432"
                           }
                         ],
+                        "rate_plans": [
+                          {
+                            "id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                            "name": "Base rate",
+                            "role": "base",
+                            "currency": "INR",
+                            "parent_rate_plan_id": null,
+                            "delta_type": null,
+                            "delta_value": null
+                          },
+                          {
+                            "id": "8a2d3b0f-1e5c-4d2f-8b9a-3c4d5e6f7a81",
+                            "name": "Non-refundable",
+                            "role": "offering",
+                            "currency": "INR",
+                            "parent_rate_plan_id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                            "delta_type": "percentage",
+                            "delta_value": -10
+                          }
+                        ],
+                        "channels": [
+                          {
+                            "platform": "airbnb",
+                            "external_property_id": "1234567890123456789",
+                            "external_room_id": null,
+                            "rates": [
+                              {
+                                "rate_plan_id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                                "external_rate_id": null
+                              }
+                            ]
+                          },
+                          {
+                            "platform": "booking",
+                            "external_property_id": "8765432",
+                            "external_room_id": "876543201",
+                            "rates": [
+                              {
+                                "rate_plan_id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                                "external_rate_id": "40564345"
+                              },
+                              {
+                                "rate_plan_id": "8a2d3b0f-1e5c-4d2f-8b9a-3c4d5e6f7a81",
+                                "external_rate_id": "40564346"
+                              }
+                            ]
+                          }
+                        ],
+                        "parent_property_id": null,
+                        "parent_relation": null,
                         "external_ref": "PMS-7781"
                       }
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": "eyJ1cGRhdGVkX2F0Ijoi…",
                     "count": 1
                   }
@@ -1522,10 +2452,12 @@
                           "id": "fc17b8a4-db81-41f4-84d3-ef969e950e4b",
                           "url": "https://cdn.symplehost.ai/listings/hero.jpg",
                           "is_primary": true,
-                          "display_order": 1
+                          "display_order": 1,
+                          "sizes": null
                         }
                       ],
                       "primary_image_url": "https://cdn.symplehost.ai/listings/hero.jpg",
+                      "primary_image_sizes": null,
                       "created_at": "2026-05-15T12:38:51.214Z",
                       "updated_at": "2026-05-15T12:38:51.224Z",
                       "currency": "INR",
@@ -1536,6 +2468,7 @@
                         "additional_guest_price": 25,
                         "weekly_discount_percent": 10,
                         "monthly_discount_percent": 20,
+                        "monthly_rate": null,
                         "length_of_stay_discount": {
                           "enabled": true,
                           "nights": 7,
@@ -1556,11 +2489,61 @@
                           "external_id": "8765432"
                         }
                       ],
+                      "rate_plans": [
+                        {
+                          "id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                          "name": "Base rate",
+                          "role": "base",
+                          "currency": "INR",
+                          "parent_rate_plan_id": null,
+                          "delta_type": null,
+                          "delta_value": null
+                        },
+                        {
+                          "id": "8a2d3b0f-1e5c-4d2f-8b9a-3c4d5e6f7a81",
+                          "name": "Non-refundable",
+                          "role": "offering",
+                          "currency": "INR",
+                          "parent_rate_plan_id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                          "delta_type": "percentage",
+                          "delta_value": -10
+                        }
+                      ],
+                      "channels": [
+                        {
+                          "platform": "airbnb",
+                          "external_property_id": "1234567890123456789",
+                          "external_room_id": null,
+                          "rates": [
+                            {
+                              "rate_plan_id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                              "external_rate_id": null
+                            }
+                          ]
+                        },
+                        {
+                          "platform": "booking",
+                          "external_property_id": "8765432",
+                          "external_room_id": "876543201",
+                          "rates": [
+                            {
+                              "rate_plan_id": "6f1c2a9e-0d4b-4c1e-9a7f-2b3c4d5e6f70",
+                              "external_rate_id": "40564345"
+                            },
+                            {
+                              "rate_plan_id": "8a2d3b0f-1e5c-4d2f-8b9a-3c4d5e6f7a81",
+                              "external_rate_id": "40564346"
+                            }
+                          ]
+                        }
+                      ],
+                      "parent_property_id": null,
+                      "parent_relation": null,
                       "external_ref": "PMS-7781"
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -1656,7 +2639,7 @@
                     "external_ref": "PMS-7781"
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -1763,7 +2746,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": null,
                     "count": 1
                   }
@@ -1841,7 +2824,7 @@
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -2015,7 +2998,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": null,
                     "count": 2
                   }
@@ -2091,7 +3074,7 @@
                     "updated_count": 3
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -2169,6 +3152,7 @@
                     "additional_guest_price": 500,
                     "weekly_discount_percent": 10,
                     "monthly_discount_percent": 20,
+                    "monthly_rate": null,
                     "length_of_stay_discount": {
                       "enabled": true,
                       "nights": 7,
@@ -2176,7 +3160,7 @@
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -2272,7 +3256,7 @@
         ],
         "summary": "Read the nightly-rate calendar",
         "operationId": "getPricing",
-        "description": "One entry per inclusive date in `start_date`..`end_date` (max 370 days). `rate` is the\neffective nightly rate (your `custom_rate` override wins; otherwise the season base, or\n`null` if unset). Needs `pricing:read`.\n",
+        "description": "One entry per inclusive date in `start_date`..`end_date` (max 370 days). `rate` is the\neffective nightly rate (your `custom_rate` override wins; otherwise the season base, or\n`null` if unset). Needs `pricing:read`.\n\nPass `rate_plan_id` (one of the property's `rate_plans[].id`) to read that rate plan's\nown nightly rate: its per-plan override when one is set, otherwise the base rate with\nthe plan's delta applied. Omitted, or the base plan's id, returns the base rate. Each day\ncarries the `rate_plan_id` it prices (null for the base plan). Added in payload version\n2026-11-02.\n",
         "parameters": [
           {
             "name": "start_date",
@@ -2292,6 +3276,16 @@
               "type": "string",
               "format": "date",
               "example": "2027-06-30"
+            }
+          },
+          {
+            "name": "rate_plan_id",
+            "in": "query",
+            "required": false,
+            "description": "A `rate_plans[].id` of this property. Unknown ids return 422.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
             }
           }
         ],
@@ -2336,7 +3330,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": null,
                     "count": 2
                   }
@@ -2364,7 +3358,7 @@
         ],
         "summary": "Bulk-set nightly rates and/or price bounds",
         "operationId": "updatePricing",
-        "description": "Sets the nightly `rate` across one or more inclusive date ranges (your per-date override),\nand/or the listing's `min_price`/`max_price` bounds. Max 370 days per entry and 500 dates\ntotal. Needs `pricing:write` (sensitive → HMAC) and an `Idempotency-Key`.\n",
+        "description": "Sets the nightly `rate` across one or more inclusive date ranges (your per-date override),\nand/or the listing's `min_price`/`max_price` bounds. Max 370 days per entry and 500 dates\ntotal. Needs `pricing:write` (sensitive → HMAC) and an `Idempotency-Key`.\n\n**Per rate plan** (payload version 2026-11-02): add `rate_plan_id` (one of the property's\n`rate_plans[].id`) to set that rate plan's own nightly rate instead of the base rate.\nOmitted, or the base plan's id, sets the base rate exactly as before.\n- **Last write wins.** Setting the base rate for a date re-derives every offering plan for\n  that date from its delta, replacing any per-plan rate you set earlier. Send the base rate\n  first, then the per-plan overrides.\n- `min_price` / `max_price` belong to the base plan: sending them with an offering\n  `rate_plan_id` returns 422. An unknown `rate_plan_id` returns 422 and writes nothing.\n- If the property syncs to OTAs but this rate plan is not mapped to an OTA rate plan, the\n  rates are saved and `meta.warnings` contains `rate_plan_not_mapped`: they are not sent to\n  any channel.\n\n**Price per guest count** (payload version 2026-11-04): an `updates[]` entry can send\n`rates: [{occupancy, rate}]` instead of `rate`: one price per number of guests for the\ndate range, the way OTA channel managers take occupancy-based prices. Each entry carries\nexactly one of `rate` / `rates`; different entries in one request may mix them.\n- The date's single nightly rate (what `GET` returns as `rate`, and what direct bookings\n  and other rate plans use) becomes the `rates` price at the base plan's\n  `base_guest_count`, or the lowest guest count sent when that one is missing.\n- Guest counts you don't send are calculated as today: the single rate plus\n  `additional_guest_price` per guest above `base_guest_count`. Send every guest count up\n  to the property's max to control them all. There is no separate extra-adult field: an\n  extra adult is the next guest count's price.\n- `occupancy` is 1 to the property's max guests, once each; each `rate` must be > 0; at\n  most 30 entries. Base rate plan only: `rates` with an offering `rate_plan_id` returns 422.\n- Any later price change on the date clears its `rates`: your own flat `rate`, or a\n  host or dynamic-pricing change in SympleHost.\n- The prices reach an OTA only through a channel set up for occupancy-based pricing. When\n  no channel of the property takes them, they are saved and `meta.warnings` contains\n  `occupancy_rates_not_pushed`: channels get the single rate.\n- Child and infant prices are not per date: set `child_fee` / `infant_fee` once in\n  `POST /pricing_settings`.\n",
         "security": [
           {
             "hmacAuth": []
@@ -2381,6 +3375,45 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdatePricingRequest"
+              },
+              "examples": {
+                "flat": {
+                  "summary": "One nightly rate",
+                  "value": {
+                    "updates": [
+                      {
+                        "start_date": "2027-06-01",
+                        "end_date": "2027-06-03",
+                        "rate": 199.5
+                      }
+                    ]
+                  }
+                },
+                "per_guest_count": {
+                  "summary": "A price per guest count (payload version 2026-11-04)",
+                  "value": {
+                    "updates": [
+                      {
+                        "start_date": "2027-12-24",
+                        "end_date": "2027-12-26",
+                        "rates": [
+                          {
+                            "occupancy": 1,
+                            "rate": 4000
+                          },
+                          {
+                            "occupancy": 2,
+                            "rate": 5000
+                          },
+                          {
+                            "occupancy": 3,
+                            "rate": 6200
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
               }
             }
           }
@@ -2412,7 +3445,7 @@
                     "updated_count": 3
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -2477,6 +3510,16 @@
               "format": "uuid"
             },
             "description": "Only conversations linked to this property, by any of the three links the `property` attribute resolves (discussed listing, reservation's booking, or OTA-mapped listing). Note this is a superset of \"threads whose `property.id` equals this value\": a thread linked to two properties by different paths matches both, while `property` reports only the winning one. Must be a UUID; anything else returns `422 validation_failed`."
+          },
+          {
+            "name": "reservation_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Only the conversation for this reservation. A returning guest has one conversation per stay, each on that booking's own OTA thread; post stay-specific messages (check-in details, directions, phone numbers) to the current reservation's conversation, never to an earlier stay's. Airbnb rejects links and phone numbers in a finished stay's chat. An id from another account returns an empty page. Must be a UUID; anything else returns `422 validation_failed`. Added in payload version 2026-10-20."
           }
         ],
         "responses": {
@@ -2530,7 +3573,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": null,
                     "count": 1
                   }
@@ -2611,7 +3654,7 @@
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -2757,7 +3800,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": null,
                     "count": 2
                   }
@@ -2779,7 +3822,7 @@
         ],
         "summary": "Send a message",
         "operationId": "sendMessage",
-        "description": "Sends a partner-originated message into the\nconversation's channel (attributed to the account's partner system user). Requires\n`messaging:send` (sensitive → **HMAC**) and a **mandatory** `Idempotency-Key` — a retried\nsend is a duplicate guest WhatsApp/email, which is irreversible.\n\n**Sending a photo?** Send it as its own request, with `attachment_ids` and **no**\n`content`. Text and an attachment in the same request delivers the text and drops\nthe photo — see `SendMessageRequest`.\n\n**`meta.delivery` says whether the guest will ever see the message. Read it.**\n`201` means we accepted and stored the message, not that the channel delivered it.\n",
+        "description": "Sends a partner-originated message into the\nconversation's channel (attributed to the account's partner system user). Requires\n`messaging:send` (sensitive → **HMAC**) and a **mandatory** `Idempotency-Key` — a retried\nsend is a duplicate guest WhatsApp/email, which is irreversible.\n\n**Sending a photo?** Put `content` and `attachment_ids` in the same request if you\nlike. On an OTA thread they reach the guest as separate messages: the text first,\nthen one message per attachment.\n\n**`meta.delivery` says whether the guest will ever see the message. Read it.**\n`201` means we accepted and stored the message, not that the channel delivered it.\nIf any part was not delivered, `meta.delivery` is `failed`. On a send with\nattachments, `meta.text_delivered` and `meta.undelivered_attachment_ids` tell you\nwhich parts did land. Retry only the undelivered attachments, with no `content`, so\nthe guest doesn't get the text twice.\n",
         "security": [
           {
             "hmacAuth": []
@@ -2821,7 +3864,7 @@
                       "$ref": "#/components/schemas/Message"
                     },
                     "meta": {
-                      "$ref": "#/components/schemas/Meta"
+                      "$ref": "#/components/schemas/SendMessageMeta"
                     }
                   }
                 },
@@ -2847,7 +3890,7 @@
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "delivery": "sent"
                   }
                 }
@@ -2976,7 +4019,7 @@
         ],
         "summary": "List a message's attachments",
         "operationId": "listMessageAttachments",
-        "description": "Attachment metadata for a message. Scope `message_content:read`; account-scoped\nvia the conversation. Each `url` is the download endpoint below.\n",
+        "description": "Attachment metadata for a message. Scope `message_content:read`; account-scoped\nvia the conversation. Each `url` is the download endpoint below.\n\nA guest photo the Concierge checked and found to be an ID document is listed\nonly for a key that also holds `guest_identity:read` (sensitive, granted per key);\nfor any other key, and for every key once it is past retention, `data` is `[]`.\n",
         "parameters": [
           {
             "name": "conversation_id",
@@ -3049,7 +4092,7 @@
         ],
         "summary": "Download an attachment",
         "operationId": "downloadMessageAttachment",
-        "description": "**302 redirect** to a short-lived signed source URL (Channex today; a re-hosted\nstore later — the partner contract is this endpoint). Scope `message_content:read`;\naccount-scoped via the conversation; every call is audit-logged. The redirect\ntarget needs no auth, so the caller's HTTP client follows it transparently.\n",
+        "description": "**302 redirect** to a short-lived signed source URL (Channex for OTA threads; a\nSympleHost media link for WhatsApp threads; a re-hosted store later — the partner\ncontract is this endpoint). Scope `message_content:read`; account-scoped via the\nconversation; every call is audit-logged. The redirect target needs no auth, so the\ncaller's HTTP client follows it transparently.\n\n**Guest ID photos:** a photo the Concierge checked and found to be an ID document\nneeds `guest_identity:read` as well (the download is then logged under that\nscope); without it, and for every key once the photo is past retention, this\nanswers `404`.\n\n**WhatsApp files** (photos, videos, voice notes, stickers, documents): the redirect\nis a SympleHost link valid for 5 minutes. SympleHost keeps its own copy of each file\n(up to 100 MB), so the link keeps working after WhatsApp deletes its copy (about 7\ndays after receipt); that SympleHost link in turn redirects to a 60-second signed\nstorage URL. A file that could not be copied before WhatsApp deleted it (for\nexample one received before SympleHost started keeping copies) answers `410` with\n`{ \"error\": \"media_expired\" }`; while such a file is still at WhatsApp, files over\n25 MB answer `413` with `{ \"error\": \"media_too_large\" }`.\n",
         "parameters": [
           {
             "name": "conversation_id",
@@ -3159,7 +4202,7 @@
                           "reservation.cancelled"
                         ],
                         "active": true,
-                        "payload_version": "2026-09-22",
+                        "payload_version": "2026-11-04",
                         "consecutive_failures": 0,
                         "created_at": "2026-06-19T10:00:00.000Z",
                         "updated_at": "2026-06-19T10:00:00.000Z"
@@ -3167,7 +4210,7 @@
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": null,
                     "count": 1
                   }
@@ -3195,7 +4238,7 @@
         ],
         "summary": "Create a webhook endpoint",
         "operationId": "createWebhookEndpoint",
-        "description": "Registers a webhook endpoint for **this key**. Requires `webhooks:manage`\n(sensitive → **HMAC**) and an `Idempotency-Key`. The response reveals the\nendpoint's `signing_secret` **exactly once**, under `meta.signing_secret` — it\nis never returned again and is never serialized in the resource `attributes`,\nso store it now. Use it to verify the `X-SH-Signature` on delivered events.\n",
+        "description": "Registers a webhook endpoint for **this key**. Requires `webhooks:manage`\n(sensitive → **HMAC**) and an `Idempotency-Key`. The response reveals the\nendpoint's `signing_secret` **exactly once**, under `meta.signing_secret` — it\nis never returned again and is never serialized in the resource `attributes`,\nso store it now. Use it to verify the `X-SH-Signature` on delivered events.\n\nEvery `reservation.updated` delivery also carries `changed_fields` beside\n`sequence` in the envelope: the `data.attributes` names whose value changed\nin the change that fired the event (e.g. `[\"guest_count\", \"adults\"]`). It\nlists only attributes your key can see (money fields need\n`transactions:read`), can be `[]`, and is absent on every other event type.\nTreat it as a routing hint; `data` is always the full current state.\nAdded in payload version 2026-10-28.\n",
         "security": [
           {
             "hmacAuth": []
@@ -3239,7 +4282,7 @@
                   "payload_version": {
                     "type": "string",
                     "description": "Optional payload version; defaults to the current version.",
-                    "example": "2026-09-22"
+                    "example": "2026-11-02"
                   }
                 }
               }
@@ -3262,7 +4305,7 @@
                       "properties": {
                         "payload_version": {
                           "type": "string",
-                          "example": "2026-09-22"
+                          "example": "2026-11-02"
                         },
                         "signing_secret": {
                           "type": "string",
@@ -3284,14 +4327,14 @@
                         "reservation.cancelled"
                       ],
                       "active": true,
-                      "payload_version": "2026-09-22",
+                      "payload_version": "2026-11-04",
                       "consecutive_failures": 0,
                       "created_at": "2026-06-19T10:00:00.000Z",
                       "updated_at": "2026-06-19T10:00:00.000Z"
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "signing_secret": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0c0ff"
                   }
                 }
@@ -3387,7 +4430,7 @@
                       "properties": {
                         "payload_version": {
                           "type": "string",
-                          "example": "2026-09-22"
+                          "example": "2026-11-02"
                         }
                       }
                     }
@@ -3403,14 +4446,14 @@
                         "reservation.created"
                       ],
                       "active": true,
-                      "payload_version": "2026-09-22",
+                      "payload_version": "2026-11-04",
                       "consecutive_failures": 0,
                       "created_at": "2026-06-19T10:00:00.000Z",
                       "updated_at": "2026-06-19T12:00:00.000Z"
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -3493,12 +4536,14 @@
                         "response_status": 200,
                         "next_retry_at": null,
                         "delivered_at": "2026-06-19T10:00:05.000Z",
-                        "created_at": "2026-06-19T10:00:00.000Z"
+                        "created_at": "2026-06-19T10:00:00.000Z",
+                        "last_attempt_at": "2026-06-19T10:00:04.000Z",
+                        "last_response_request_id": null
                       }
                     }
                   ],
                   "meta": {
-                    "payload_version": "2026-09-22",
+                    "payload_version": "2026-11-04",
                     "next_cursor": null,
                     "count": 1
                   }
@@ -3598,7 +4643,7 @@
                       "properties": {
                         "payload_version": {
                           "type": "string",
-                          "example": "2026-09-22"
+                          "example": "2026-11-02"
                         }
                       }
                     }
@@ -3614,7 +4659,7 @@
                     }
                   },
                   "meta": {
-                    "payload_version": "2026-09-22"
+                    "payload_version": "2026-11-04"
                   }
                 }
               }
@@ -3777,9 +4822,103 @@
                 "example": "0e2f8e3a-0ba0-43cf-911c-794e6ab05326",
                 "description": "Primary listing this reservation is for (derived from the first booking's line item)."
               },
+              "bookings": {
+                "type": "array",
+                "description": "Every listing booking on this reservation, ordered by `id` (service bookings are not included). A multi-room stay has one entry per property. `listing_id` above is unchanged. Added in payload version 2026-11-23.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "listing_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "start_date": {
+                      "type": "string",
+                      "format": "date",
+                      "example": "2026-07-02"
+                    },
+                    "end_date": {
+                      "type": "string",
+                      "format": "date",
+                      "example": "2026-07-05"
+                    },
+                    "guest_count": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "confirmed"
+                    }
+                  }
+                }
+              },
+              "conversation_id": {
+                "type": "string",
+                "format": "uuid",
+                "nullable": true,
+                "example": "b91e04d2-6c3a-4f1e-8d27-0a5c3e9f7b10",
+                "description": "The guest conversation for this stay, on this booking's own OTA thread. A returning guest has one conversation per reservation; post stay-specific messages here, never into an earlier stay's conversation. Null until the booking's OTA thread is known. Added in payload version 2026-10-06."
+              },
               "guest_count": {
                 "type": "integer",
                 "example": 2
+              },
+              "adults": {
+                "type": "integer",
+                "example": 2,
+                "description": "Adults on the stay, summed over its rooms. `adults + kids + infants` always equals `guest_count`. Added in payload version 2026-10-28."
+              },
+              "kids": {
+                "type": "integer",
+                "example": 0,
+                "description": "Children on the stay, summed over its rooms — the same `kids` that `POST /reservations` accepts and the conversation `inquiry` object carries. Added in payload version 2026-10-28."
+              },
+              "infants": {
+                "type": "integer",
+                "example": 0,
+                "description": "Infants on the stay, summed over its rooms. Added in payload version 2026-10-28."
+              },
+              "ota_reservation_code": {
+                "type": "string",
+                "nullable": true,
+                "example": "HMABC123XY",
+                "description": "The channel's own confirmation code for the stay, such as Airbnb's `HM…` code. Null for direct bookings and when the channel sent no code; never a SympleHost or channel-manager internal id. Added in payload version 2026-10-28."
+              },
+              "check_in_time": {
+                "type": "string",
+                "example": "15:00",
+                "description": "The host's standard check-in time for this property, `HH:MM` in the property's local time: the property's own setting, else the account default, else 15:00. Added in payload version 2026-10-28."
+              },
+              "check_out_time": {
+                "type": "string",
+                "example": "11:00",
+                "description": "The host's standard check-out time, as `check_in_time` (fallback 11:00). Added in payload version 2026-10-28."
+              },
+              "check_in_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "example": "2026-07-02T15:00:00+05:30",
+                "description": "`start_date` at `check_in_time`, ISO-8601 with the property's UTC offset — the moment SympleHost's own check-in messages are timed from. Added in payload version 2026-10-28."
+              },
+              "check_out_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "example": "2026-07-05T11:00:00+05:30",
+                "description": "`end_date` at `check_out_time`, ISO-8601 with the property's UTC offset. Added in payload version 2026-10-28."
+              },
+              "expected_arrival_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "example": "2026-07-02T17:45:00+05:30",
+                "description": "The guest's own expected arrival time, when they have given one (collected in the guest conversation), ISO-8601 with the property's offset. Null until known. A change fires `reservation.updated`. Added in payload version 2026-10-28."
               },
               "currency": {
                 "type": "string",
@@ -3806,6 +4945,22 @@
                 "type": "number",
                 "example": 405
               },
+              "taxes": {
+                "type": "number",
+                "example": 54,
+                "description": "Taxes charged on top of the room price, as reported by the OTA (via the channel manager). 0 when none were reported; tax already inside the price is in `taxes_inclusive`. Gated on transactions:read. Added in payload version 2026-11-02."
+              },
+              "ota_commission": {
+                "type": "number",
+                "nullable": true,
+                "example": 45,
+                "description": "OTA commission as reported by the OTA. Null when the OTA reported none; some OTAs do not send it. Gated on transactions:read. Added in payload version 2026-11-02."
+              },
+              "taxes_inclusive": {
+                "type": "number",
+                "example": 12.5,
+                "description": "Tax already included in the room price, as reported by the OTA (e.g. Booking.com VAT, some Airbnb GST). Not part of `taxes`, which is tax charged on top. 0 when none. Gated on transactions:read. Added in payload version 2026-11-03."
+              },
               "guest": {
                 "type": "object",
                 "description": "PII per-field gated; withheld fields return \"***\".",
@@ -3829,6 +4984,12 @@
                     "description": "E.164. Null when no calling code is on file for this guest."
                   }
                 }
+              },
+              "staying_guest_name": {
+                "type": "string",
+                "nullable": true,
+                "example": null,
+                "description": "The person staying, when the OTA booking was made by someone else (for example a Booking.com reservation made for another person). `guest` stays the booker. Null when the booker is staying. Gated on guest_name:read: \"***\" when withheld, and listed in `masked_fields`."
               },
               "masked_fields": {
                 "type": "array",
@@ -4278,6 +5439,25 @@
                       "type": "integer",
                       "nullable": true,
                       "example": 1067
+                    },
+                    "sizes": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "Resized copies of `url`, at 400 / 800 / 1600 px wide (aspect ratio kept, never cropped; WebP when the client sends `Accept: image/webp`). Null when the photo is not stored in SympleHost storage — use `url` then. If a resized URL ever fails, fall back to `url`. Added in payload version 2026-11-27.",
+                      "properties": {
+                        "small": {
+                          "type": "string",
+                          "example": "https://<project>.supabase.co/storage/v1/render/image/public/listing-images/l1/a.jpg?width=400&resize=contain&quality=75"
+                        },
+                        "medium": {
+                          "type": "string",
+                          "example": "https://<project>.supabase.co/storage/v1/render/image/public/listing-images/l1/a.jpg?width=800&resize=contain&quality=75"
+                        },
+                        "large": {
+                          "type": "string",
+                          "example": "https://<project>.supabase.co/storage/v1/render/image/public/listing-images/l1/a.jpg?width=1600&resize=contain&quality=75"
+                        }
+                      }
                     }
                   }
                 }
@@ -4287,6 +5467,25 @@
                 "nullable": true,
                 "description": "Convenience hero image URL (own photos only).",
                 "example": "https://cdn.symplehost.ai/listings/hero.jpg"
+              },
+              "primary_image_sizes": {
+                "type": "object",
+                "nullable": true,
+                "description": "`sizes` of the hero image. Null when there is none or it is not stored in SympleHost storage. Added in payload version 2026-11-27.",
+                "properties": {
+                  "small": {
+                    "type": "string",
+                    "example": "https://<project>.supabase.co/storage/v1/render/image/public/listing-images/l1/a.jpg?width=400&resize=contain&quality=75"
+                  },
+                  "medium": {
+                    "type": "string",
+                    "example": "https://<project>.supabase.co/storage/v1/render/image/public/listing-images/l1/a.jpg?width=800&resize=contain&quality=75"
+                  },
+                  "large": {
+                    "type": "string",
+                    "example": "https://<project>.supabase.co/storage/v1/render/image/public/listing-images/l1/a.jpg?width=1600&resize=contain&quality=75"
+                  }
+                }
               },
               "currency": {
                 "type": "string",
@@ -4331,6 +5530,13 @@
                     "format": "double",
                     "nullable": true,
                     "example": 20
+                  },
+                  "monthly_rate": {
+                    "type": "number",
+                    "format": "double",
+                    "nullable": true,
+                    "example": 11000000,
+                    "description": "Fixed monthly rent for stays of 28+ nights; replaces the monthly discount percent"
                   },
                   "length_of_stay_discount": {
                     "type": "object",
@@ -4396,6 +5602,37 @@
                   }
                 ]
               },
+              "rate_plans": {
+                "type": "array",
+                "nullable": true,
+                "description": "The property's own rate plans: its base rate plus each active offering (a variant priced off the base, e.g. non-refundable). Seasonal date-range prices are periods inside the base plan, not plans of their own, and are not listed. `id` is stable and is the id `channels[].rates[].rate_plan_id` references. Requires the `pricing:read` scope - `null` without it. Own plans only (not inherited from a parent unit). Added in payload version 2026-10-01.",
+                "items": {
+                  "$ref": "#/components/schemas/RatePlan"
+                }
+              },
+              "channels": {
+                "type": "array",
+                "description": "Where this property is sold - one entry per channel connection - with the OTA's own ids. Each SympleHost property is one sellable room type: to rebuild an OTA hotel that has several room types, group properties on `external_property_id`. Built from this property's OWN mappings only (unlike `ota_listing_mappings`, a parent does not repeat its units' channels), so every mapping appears exactly once, on the property actually sold. Inactive mappings and mappings with no resolvable external id are omitted; empty for direct-only properties. Added in payload version 2026-10-01.",
+                "items": {
+                  "$ref": "#/components/schemas/PropertyChannel"
+                }
+              },
+              "parent_property_id": {
+                "type": "string",
+                "format": "uuid",
+                "nullable": true,
+                "description": "The property this one belongs to, if any - see `parent_relation`. Added in payload version 2026-10-01."
+              },
+              "parent_relation": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  "unit",
+                  "linked",
+                  null
+                ],
+                "description": "`unit` - a unit of a multi-unit parent; `linked` - a child listing grouped under a parent; `null` - standalone. Neutral by design: `channels` says which property is sold. A multi-unit parent sold as one pooled room type carries the channel and its units carry none; in a hotel grouped as parent plus child listings, each child carries its own room and the parent carries none. Added in payload version 2026-10-01."
+              },
               "external_ref": {
                 "type": "string",
                 "nullable": true,
@@ -4413,6 +5650,235 @@
             }
           }
         }
+      },
+      "RatePlan": {
+        "type": "object",
+        "description": "One rate plan of a property - a SympleHost pricing season that is sold on the channels. Added in payload version 2026-10-01.",
+        "required": [
+          "id",
+          "name",
+          "role",
+          "currency"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable rate plan id (the pricing season's id).",
+            "example": "8a2d3b0f-1e5c-4d2f-8b9a-3c4d5e6f7a81"
+          },
+          "name": {
+            "type": "string",
+            "example": "Non-refundable"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "base",
+              "offering"
+            ],
+            "description": "`base` - the property's base rate; `offering` - a variant priced off the base plan."
+          },
+          "currency": {
+            "type": "string",
+            "example": "INR"
+          },
+          "parent_rate_plan_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "The base plan an offering is priced from; null on the base plan."
+          },
+          "delta_type": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "percentage",
+              "amount",
+              null
+            ],
+            "description": "How an offering differs from its base plan; null on the base plan."
+          },
+          "delta_value": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "example": -10,
+            "description": "The offering's difference from its base plan (percent or amount, per `delta_type`). Informative only - per-date overrides can make the real price differ; null on the base plan."
+          }
+        }
+      },
+      "PropertyChannel": {
+        "type": "object",
+        "description": "One channel connection a property is sold on, with the OTA's own ids. Added in payload version 2026-10-01.",
+        "required": [
+          "platform",
+          "external_property_id",
+          "external_room_id"
+        ],
+        "properties": {
+          "platform": {
+            "type": "string",
+            "example": "booking"
+          },
+          "external_property_id": {
+            "type": "string",
+            "description": "The property's id on the OTA: the hotel id for hotel OTAs (Booking.com, Agoda, Expedia, MMT, Trip.com, Traveloka, Tiket.com) - shared by every room type of that hotel - or the listing id for Airbnb and Vrbo.",
+            "example": "8765432"
+          },
+          "external_room_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "The OTA's room type id, for hotel OTAs. Null for Airbnb and Vrbo, and when the mapping does not record it.",
+            "example": "876543201"
+          },
+          "rates": {
+            "type": "array",
+            "nullable": true,
+            "description": "The rate plans sold on this channel, with the OTA's own rate id. Airbnb and Vrbo: the base plan, with `external_rate_id` null. Hotel OTAs: each plan mapped on the channel (the base plan alone when the mapping does not say which); `external_rate_id` is null when the mapping does not record it. Requires the `pricing:read` scope - `null` without it.",
+            "items": {
+              "type": "object",
+              "required": [
+                "rate_plan_id",
+                "external_rate_id"
+              ],
+              "properties": {
+                "rate_plan_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "external_rate_id": {
+                  "type": "string",
+                  "nullable": true,
+                  "example": "40564345"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Hotel": {
+        "type": "object",
+        "description": "One OTA hotel and its room types (`GET /hotels`). Added in payload version 2026-10-20.",
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The OTA's hotel id (Airbnb and Vrbo: the listing id), as `/properties` returns it in `channels[].external_property_id`. Unique per platform.",
+            "example": "8765432"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "hotel"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "required": [
+              "platform",
+              "external_property_id",
+              "name",
+              "room_types"
+            ],
+            "properties": {
+              "platform": {
+                "type": "string",
+                "example": "booking"
+              },
+              "external_property_id": {
+                "type": "string",
+                "example": "8765432"
+              },
+              "name": {
+                "type": "string",
+                "nullable": true,
+                "description": "Display label, best effort: the listing name on Airbnb and Vrbo, else the hotel's channel-manager title, else the channel connection's name. May be null.",
+                "example": "Brisbane River Hotel"
+              },
+              "room_types": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/HotelRoomType"
+                }
+              }
+            }
+          }
+        }
+      },
+      "HotelRoomType": {
+        "type": "object",
+        "description": "One room type of a hotel - a property, with its OTA room id and the rate plans sold on this channel. Added in payload version 2026-10-20.",
+        "required": [
+          "property_id",
+          "name",
+          "unit_count",
+          "max_guests",
+          "external_room_id",
+          "rate_plans"
+        ],
+        "properties": {
+          "property_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The property id used by `/properties`, availability, pricing and reservations."
+          },
+          "name": {
+            "type": "string",
+            "example": "Deluxe King Room"
+          },
+          "unit_count": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Rooms of this type; availability is a count out of it.",
+            "example": 3
+          },
+          "max_guests": {
+            "type": "integer",
+            "nullable": true,
+            "example": 2
+          },
+          "external_room_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "The OTA's room type id (hotel OTAs). Null for Airbnb and Vrbo, and when the mapping does not record it.",
+            "example": "876543201"
+          },
+          "rate_plans": {
+            "type": "array",
+            "nullable": true,
+            "description": "The rate plans sold on this channel, in `channels[].rates` order: every mapped plan on hotel OTAs, the base plan only on Airbnb and Vrbo. Requires the `pricing:read` scope - `null` without it.",
+            "items": {
+              "$ref": "#/components/schemas/HotelRatePlan"
+            }
+          }
+        }
+      },
+      "HotelRatePlan": {
+        "description": "A `RatePlan` with the OTA's own id for it on this channel. Added in payload version 2026-10-20.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RatePlan"
+          },
+          {
+            "type": "object",
+            "required": [
+              "external_rate_id"
+            ],
+            "properties": {
+              "external_rate_id": {
+                "type": "string",
+                "nullable": true,
+                "description": "The OTA's rate id; null on Airbnb and Vrbo, and when the mapping does not record it.",
+                "example": "40564345"
+              }
+            }
+          }
+        ]
       },
       "Conversation": {
         "type": "object",
@@ -4448,6 +5914,19 @@
                 "nullable": true,
                 "description": "Property this enquiry is about, as a flat id for targeting availability/pricing writes. Null until the thread is linked to a property. Added in payload version 2026-08-10.",
                 "example": "3f1c9d20-8b41-4f0a-9d77-2f0c1a6d5e33"
+              },
+              "reservation_id": {
+                "type": "string",
+                "format": "uuid",
+                "nullable": true,
+                "description": "The reservation this thread belongs to — the same id `GET /partner/reservations` returns, so a thread can be joined to its stay without matching on guest or dates. Null while the thread is not linked to a reservation (an enquiry that has not booked, or a thread the OTA opened before the booking reached SympleHost). Served under `messaging:read` with no additional scope; fetching the reservation itself still requires `reservations:read`. Added in payload version 2026-09-29.",
+                "example": "8d2e6b1a-4c7f-4e2b-9a31-5f0d7c9e2b44"
+              },
+              "reservation_number": {
+                "type": "string",
+                "nullable": true,
+                "description": "The linked reservation's human-facing number, as shown to the host in the SympleHost dashboard. Null exactly when `reservation_id` is null. Added in payload version 2026-09-29.",
+                "example": "RES-202606-55A6"
               },
               "property": {
                 "type": "object",
@@ -4640,6 +6119,18 @@
                 "type": "string",
                 "example": "delivered"
               },
+              "delivery_error": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  "ota_prohibited_content",
+                  "ota_rejected",
+                  "delivery_failed",
+                  null
+                ],
+                "example": null,
+                "description": "Why delivery failed; null unless `message_status` is `failed`. `ota_prohibited_content`: the OTA rejected the content (Airbnb blocks links and phone numbers in a finished stay's chat, so send to the current reservation's conversation). `ota_rejected`: any other OTA rejection. `delivery_failed`: no specific reason. The send endpoint still answers 201 with `meta.delivery: \"failed\"`. Added in payload version 2026-10-06."
+              },
               "is_read": {
                 "type": "boolean",
                 "example": true
@@ -4683,10 +6174,20 @@
               },
               "attachments": {
                 "type": "array",
-                "description": "OTA/Channex attachments. Gated on `message_content:read` — returns `[]` (and `attachments` is listed in `masked_fields`) without it. Each `url` is the SH-owned, auth-gated download endpoint (`GET .../messages/{message_id}/attachments/{id}`), NOT a raw Channex link — it 302-redirects to a short-lived signed source.",
+                "description": "OTA/Channex and WhatsApp attachments (a WhatsApp photo or document arrives with one entry; `content` keeps the \"[Image]\" / \"[Document] name\" placeholder). Gated on `message_content:read` — returns `[]` (and `attachments` is listed in `masked_fields`) without it. Each `url` is the SH-owned, auth-gated download endpoint (`GET .../messages/{message_id}/attachments/{id}`), NOT a raw Channex link — it 302-redirects to a short-lived signed source. A guest photo the Concierge checked and found to be an ID document is included only for a key that also holds `guest_identity:read`; otherwise `attachments` is `[]` and `identity_hidden` is true. Past retention it is `[]` with `identity_deleted` for every key.",
                 "items": {
                   "$ref": "#/components/schemas/Attachment"
                 }
+              },
+              "identity_hidden": {
+                "type": "boolean",
+                "description": "Present only when true. The message is a guest ID photo withheld because the key lacks `guest_identity:read`; `attachments` is `[]`.",
+                "example": true
+              },
+              "identity_deleted": {
+                "type": "boolean",
+                "description": "Present only when true. The message was a guest ID photo that is past retention (30 days after checkout, or after the check when there is no reservation) or whose stored copy was deleted; `attachments` is `[]` for every key.",
+                "example": true
               },
               "masked_fields": {
                 "type": "array",
@@ -4710,7 +6211,7 @@
       },
       "Attachment": {
         "type": "object",
-        "description": "A normalized message attachment. `url` is the SH-owned download endpoint — GET it (scope `message_content:read`) to receive a 302 redirect to a short-lived signed source.",
+        "description": "A normalized message attachment. `url` is the SH-owned download endpoint — GET it (scope `message_content:read`, plus `guest_identity:read` for a guest ID photo the Concierge checked) to receive a 302 redirect to a short-lived signed source.",
         "properties": {
           "id": {
             "type": "string",
@@ -4738,7 +6239,7 @@
           },
           "size": {
             "type": "integer",
-            "description": "Bytes when known; 0 for path-only OTA attachments.",
+            "description": "Bytes when known; 0 for path-only OTA attachments, and for a WhatsApp file until SympleHost has copied it.",
             "example": 0
           },
           "mime_type": {
@@ -4786,7 +6287,7 @@
               },
               "payload_version": {
                 "type": "string",
-                "example": "2026-09-22"
+                "example": "2026-11-02"
               },
               "consecutive_failures": {
                 "type": "integer",
@@ -4855,6 +6356,18 @@
               "created_at": {
                 "type": "string",
                 "format": "date-time"
+              },
+              "last_attempt_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "description": "UTC time of the most recent send. `null` until the first attempt."
+              },
+              "last_response_request_id": {
+                "type": "string",
+                "nullable": true,
+                "example": "8f1a2b3c4d5e6f70a1b2c3d4e5f60718",
+                "description": "The request id your CDN or proxy put on its response to the most recent\nattempt, read from the first of `x-hcdn-request-id` (Hostinger), `cf-ray`\n(Cloudflare), `x-amz-cf-id` (CloudFront) or `x-request-id`. Give it to that\nprovider's support, with `last_attempt_at` and `response_status`, to trace\na refused delivery. `null` when the response had none or no response came\nback. No other response header is stored.\n"
               }
             }
           }
@@ -4989,16 +6502,16 @@
       },
       "SendMessageRequest": {
         "type": "object",
-        "description": "`content` is required unless at least one `attachment_ids` entry is present (an attachment-only send).\n\n**Do not send `content` and `attachment_ids` in the same request.** The upstream OTA messaging API accepts *either* text *or* one attachment per message, and **silently ignores the attachment when text is present** — the guest receives the text only, and the stored message comes back with an empty `attachments` array. Send the text as one request and each photo as its own attachment-only request.",
+        "description": "`content` is required unless at least one `attachment_ids` entry is present (an attachment-only send).\n\n`content` and `attachment_ids` may be sent together. The upstream OTA messaging API carries *either* text *or* one attachment per message, so we send them as separate OTA messages: the text first, then one per attachment, in the order given. If an attachment is not delivered, the response says so in `meta.undelivered_attachment_ids` (see `SendMessageMeta`).",
         "properties": {
           "content": {
             "type": "string",
-            "description": "Message body. Optional when `attachment_ids` has at least one entry — and on an attachment send you must omit it entirely, or the attachment is silently dropped. See the schema description above.",
+            "description": "Message body. Optional when `attachment_ids` has at least one entry. Leave it out when retrying attachments that weren't delivered, so the text isn't sent twice.",
             "example": "Hi! Check-in is from 3pm."
           },
           "attachment_ids": {
             "type": "array",
-            "description": "Channex attachment ids from `POST /api/v1/partner/attachments`. OTA threads only — a non-OTA conversation returns `422 attachments_unsupported`. Each id must have been uploaded by **your account** (valid 24h) — an id you did not upload returns `422 attachment_not_found`.\n\nOne attachment is delivered per underlying OTA message: several ids here fan out to one message each, in the order given. Pair them with a **blank** `content` — see the schema description above.",
+            "description": "Channex attachment ids from `POST /api/v1/partner/attachments`. OTA threads only — a non-OTA conversation returns `422 attachments_unsupported`. Each id must have been uploaded by **your account** (valid 24h) — an id you did not upload returns `422 attachment_not_found`.\n\nOne attachment is delivered per underlying OTA message: several ids here fan out to one message each, in the order given, after the text (if any).",
             "items": {
               "type": "string"
             },
@@ -5010,6 +6523,38 @@
             "type": "string",
             "description": "Optional; defaults to the conversation's channel.",
             "example": "whatsapp"
+          }
+        }
+      },
+      "SendMessageMeta": {
+        "type": "object",
+        "description": "`meta` on a send. `text_delivered` and `undelivered_attachment_ids` appear only when the request carried `attachment_ids`.",
+        "properties": {
+          "payload_version": {
+            "type": "string",
+            "example": "2026-10-01"
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "failed"
+            ],
+            "description": "`sent` only when every part of the message reached the channel. A send whose text landed but whose attachment did not is `failed`.",
+            "example": "sent"
+          },
+          "text_delivered": {
+            "type": "boolean",
+            "description": "Whether the message text reached the guest. `false` when the request had no `content`.",
+            "example": true
+          },
+          "undelivered_attachment_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Attachment ids that did not reach the guest. Retry them in a new request with no `content`. Empty when every attachment was delivered.",
+            "example": []
           }
         }
       },
@@ -5322,8 +6867,43 @@
               "currency": {
                 "type": "string",
                 "example": "USD"
+              },
+              "rate_plan_id": {
+                "type": "string",
+                "format": "uuid",
+                "nullable": true,
+                "description": "The rate plan this rate is for; null for the base plan. Added in payload version 2026-11-02."
+              },
+              "rates": {
+                "type": "array",
+                "nullable": true,
+                "description": "The price per guest count you sent for this date (`updates[].rates`), sorted by occupancy; null when none is stored, and always null for an offering rate plan. Added in payload version 2026-11-04.",
+                "items": {
+                  "$ref": "#/components/schemas/OccupancyRate"
+                }
               }
             }
+          }
+        }
+      },
+      "OccupancyRate": {
+        "type": "object",
+        "required": [
+          "occupancy",
+          "rate"
+        ],
+        "properties": {
+          "occupancy": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Number of guests."
+          },
+          "rate": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "example": 6200,
+            "description": "Nightly price for that many guests."
           }
         }
       },
@@ -5353,6 +6933,18 @@
             "description": "Charge per extra guest",
             "per night.": null
           },
+          "child_fee": {
+            "type": "number",
+            "nullable": true,
+            "example": 800,
+            "description": "Flat extra charge for a child, sent to the OTA channels' rate plans. Added in payload version 2026-11-04."
+          },
+          "infant_fee": {
+            "type": "number",
+            "nullable": true,
+            "example": 0,
+            "description": "Flat extra charge for an infant, sent to the OTA channels' rate plans. Added in payload version 2026-11-04."
+          },
           "weekly_discount_percent": {
             "type": "number",
             "nullable": true,
@@ -5362,6 +6954,12 @@
             "type": "number",
             "nullable": true,
             "example": 20
+          },
+          "monthly_rate": {
+            "type": "number",
+            "nullable": true,
+            "example": 11000000,
+            "description": "Fixed monthly rent for stays of 28+ nights; replaces the monthly discount percent"
           },
           "length_of_stay_discount": {
             "type": "object",
@@ -5399,6 +6997,18 @@
             "type": "number",
             "minimum": 0
           },
+          "child_fee": {
+            "type": "number",
+            "minimum": 0,
+            "nullable": true,
+            "description": "Flat extra charge for a child, one value for the property (not per date). Pushed to every OTA channel rate plan of the property; null clears it. Added in payload version 2026-11-04."
+          },
+          "infant_fee": {
+            "type": "number",
+            "minimum": 0,
+            "nullable": true,
+            "description": "Same as `child_fee`, for an infant. Added in payload version 2026-11-04."
+          },
           "weekly_discount_percent": {
             "type": "number",
             "minimum": 0,
@@ -5408,6 +7018,12 @@
             "type": "number",
             "minimum": 0,
             "maximum": 100
+          },
+          "monthly_rate": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "nullable": true,
+            "description": "Fixed monthly rent for stays of 28+ nights; replaces the monthly discount percent. A property holds a rent or a monthly discount, never both: sending a rent while a monthly discount is set (or both at once) is a 422 - send monthly_discount_percent 0 with it. null clears it."
           },
           "length_of_stay_discount": {
             "type": "object",
@@ -5432,14 +7048,19 @@
         "type": "object",
         "description": "Provide `updates` (per-date rates) and/or `min_price`/`max_price` bounds.",
         "properties": {
+          "rate_plan_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional. A `rate_plans[].id` of this property: the rates apply to that rate plan. Omitted or the base plan's id sets the base rate. Not allowed with min_price/max_price for an offering plan. Added in payload version 2026-11-02."
+          },
           "updates": {
             "type": "array",
             "items": {
               "type": "object",
+              "description": "Exactly one of `rate` or `rates`.",
               "required": [
                 "start_date",
-                "end_date",
-                "rate"
+                "end_date"
               ],
               "properties": {
                 "start_date": {
@@ -5458,6 +7079,15 @@
                   "minimum": 0,
                   "example": 199.5,
                   "description": "Nightly rate (custom_rate)."
+                },
+                "rates": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 30,
+                  "description": "A price per guest count instead of `rate` (base rate plan only). Added in payload version 2026-11-04.",
+                  "items": {
+                    "$ref": "#/components/schemas/OccupancyRate"
+                  }
                 }
               }
             }
@@ -5515,6 +7145,18 @@
                 "format": "uuid",
                 "nullable": true,
                 "description": "Id of the same review on the host-facing portal, where reviews are addressed as stay reviews rather than channel reviews. Use it to correlate a reply posted here with what the host sees. null when the review never matched a booking.\n"
+              },
+              "ota_review_id": {
+                "type": "string",
+                "nullable": true,
+                "example": "1830253603984393340",
+                "description": "The OTA's own id for this review, as the channel manager supplied it. On Airbnb it is the number at the end of the review's URL in the host dashboard. Always a string: Airbnb ids are 19 digits, beyond the exact range of a JSON number in most clients. null when the channel did not supply one (reviews received before February 2026, or not through the channel manager).\n"
+              },
+              "ota_reservation_id": {
+                "type": "string",
+                "nullable": true,
+                "example": "HMES8JTPXH",
+                "description": "The OTA's booking code for the reviewed stay (Airbnb confirmation code)."
               },
               "rating": {
                 "type": "number",
@@ -5600,6 +7242,20 @@
                 "nullable": true,
                 "description": "The OTA's own flag: `true` means the channel shows a host reply, whose text may never have been synced here. `null` means no payload has said either way. Together with `reply_status: published` it is what makes a further POST .../respond a `409`.\n"
               },
+              "removed_on_channel": {
+                "type": "boolean",
+                "description": "`true` when the host marked this review as removed by the channel (for example, Airbnb took it down). The channel manager never reports a removal, so this is the host's own mark. The review stays in this feed; leave it out of public ratings and review widgets. `can_reply` is `false` while it is set.\n"
+              },
+              "removed_on_channel_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "description": "When the host marked the review as removed by the channel; `null` when not marked."
+              },
+              "responded_on_channel": {
+                "type": "boolean",
+                "description": "`true` when the host marked this review as answered directly on the channel and the reply text never reached SympleHost. Treat it as responded; `host_response` stays `null` until the channel sends the text, and `can_reply` is `false`.\n"
+              },
               "category_scores": {
                 "type": "object",
                 "description": "Per-category ratings (1–10) keyed by category, e.g. clean, communication, checkin, accuracy, location, value. Keys vary by OTA; empty object when no breakdown was provided.\n",
@@ -5683,12 +7339,496 @@
           }
         }
       },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "task"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "external_ref": {
+                "type": "string",
+                "example": "stay-HMABCD1234",
+                "description": "Your own id for this task (unique per account + partner program)."
+              },
+              "title": {
+                "type": "string",
+                "example": "Guest verification needs fixes — HMABCD1234"
+              },
+              "description": {
+                "type": "string",
+                "nullable": true
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "blocked",
+                  "completed",
+                  "cancelled"
+                ],
+                "description": "`blocked` is host-set only; a partner cannot set it."
+              },
+              "priority": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "urgent",
+                  "emergency"
+                ]
+              },
+              "reservation_id": {
+                "type": "string",
+                "format": "uuid",
+                "nullable": true
+              },
+              "completed_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "GuestVerificationStatusRequest": {
+        "type": "object",
+        "required": [
+          "external_ref",
+          "provider_status",
+          "provider_updated_at",
+          "expected_count",
+          "verified_count",
+          "submitted_count",
+          "to_fix_count",
+          "manage_url"
+        ],
+        "description": "Flat JSON. Unknown keys are ignored.",
+        "properties": {
+          "external_ref": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Your stable id, e.g. `minpaku:form:<formId>`."
+          },
+          "provider_status": {
+            "type": "string",
+            "enum": [
+              "created",
+              "sent",
+              "in_progress",
+              "submitted",
+              "needs_fixes",
+              "validated",
+              "expired",
+              "archived"
+            ]
+          },
+          "provider_updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Older than the stored value → ignored (200)."
+          },
+          "expected_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "verified_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "submitted_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "to_fix_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "share_url": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true,
+            "description": "https on an allowed host; dropped for validated/expired/archived."
+          },
+          "share_url_expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "manage_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "https on an allowed host."
+          }
+        }
+      },
+      "GuestVerificationStatusResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "type": "string",
+                "example": "guest_verification"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "booking_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "external_ref": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "completed",
+                      "failed",
+                      "cancelled"
+                    ]
+                  },
+                  "provider_status": {
+                    "type": "string"
+                  },
+                  "provider_updated_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "expected_count": {
+                    "type": "integer"
+                  },
+                  "verified_count": {
+                    "type": "integer"
+                  },
+                  "submitted_count": {
+                    "type": "integer"
+                  },
+                  "to_fix_count": {
+                    "type": "integer"
+                  },
+                  "share_url_expires_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  },
+                  "manage_url": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "UpsertTaskRequest": {
+        "type": "object",
+        "required": [
+          "external_ref"
+        ],
+        "description": "Flat JSON. On update, only the keys present are changed.",
+        "properties": {
+          "external_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "description": "Your stable id for the task; the upsert key."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 255,
+            "description": "Required when creating."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000,
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "in_progress",
+              "completed",
+              "cancelled"
+            ],
+            "default": "pending"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent",
+              "emergency"
+            ],
+            "default": "medium"
+          },
+          "reservation_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "A reservation in this account. `null` unlinks. Another account's reservation is a 422."
+          }
+        }
+      },
+      "PutComplianceProviderRequest": {
+        "type": "object",
+        "required": [
+          "provider",
+          "active"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "gominpaku"
+            ]
+          },
+          "active": {
+            "type": "boolean",
+            "description": "true when you import the listing, false when you archive it."
+          }
+        }
+      },
+      "ComplianceProvider": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "compliance_provider"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "property_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "gominpaku"
+                ]
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "PutReservationComplianceRequest": {
+        "type": "object",
+        "required": [
+          "provider_reference",
+          "status",
+          "covered_members",
+          "event_id",
+          "sequence"
+        ],
+        "properties": {
+          "provider_reference": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Your id for the registration form."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "in_progress",
+              "submitted",
+              "needs_fixes",
+              "validated",
+              "expired"
+            ]
+          },
+          "guest_url": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2048,
+            "description": "The guest's link to your form. https only, on the Go Minpaku guest origin. Omit it while there is no link yet."
+          },
+          "covered_members": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "party"
+                ]
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "items": {
+                  "type": "string",
+                  "maxLength": 255
+                }
+              }
+            ],
+            "description": "\"party\" when the form covers every guest of the stay, else the member references it covers."
+          },
+          "event_id": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Stable id of this transition; resending it is a no-op."
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Monotonic per form. Re-send the current one as a heartbeat."
+          },
+          "evidence_reference": {
+            "type": "string",
+            "maxLength": 255,
+            "nullable": true
+          }
+        }
+      },
+      "ComplianceRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "compliance_record"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "reservation_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "gominpaku"
+                ]
+              },
+              "provider_reference": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "sent",
+                  "in_progress",
+                  "submitted",
+                  "needs_fixes",
+                  "validated",
+                  "expired"
+                ]
+              },
+              "guest_url": {
+                "type": "string",
+                "nullable": true
+              },
+              "covered_members": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "party"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "evidence_reference": {
+                "type": "string",
+                "nullable": true
+              },
+              "last_sequence": {
+                "type": "integer"
+              },
+              "last_event_id": {
+                "type": "string"
+              },
+              "updated_by_provider_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
       "Meta": {
         "type": "object",
         "properties": {
           "payload_version": {
             "type": "string",
-            "example": "2026-09-22"
+            "example": "2026-11-02"
           }
         }
       },
@@ -5707,7 +7847,7 @@
           },
           "payload_version": {
             "type": "string",
-            "example": "2026-09-22"
+            "example": "2026-11-02"
           }
         }
       },
@@ -5741,7 +7881,9 @@
                     "reply_already_published",
                     "channel_rejected",
                     "idempotency_key_required",
-                    "validation_failed"
+                    "validation_failed",
+                    "invalid_payload",
+                    "invalid_guest_url"
                   ]
                 },
                 "title": {
