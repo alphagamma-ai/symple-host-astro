@@ -44,7 +44,7 @@ Without MCP, an AI assistant has no idea what's in your SympleHost account. With
 A few things worth knowing up front:
 
 - **It's the same data you already see.** The assistant connects *as you*. It can only see and do what your SympleHost role allows — the same listings, the same guest details (with the same privacy masking) you'd see if you logged in to the web app yourself.
-- **You're always in control.** Read-only is the default. Anything that *changes* your account requires you to grant permission first, and you can revoke the whole connection in one click.
+- **You're always in control.** Anything that *changes* your account needs the action permission, most AI apps ask you before each action, and you can remove the connection any time.
 - **It works with more than just Claude.** This guide focuses on Claude (the most common choice), but the same connector works with any AI tool that supports remote MCP — see [Using Other AI Tools](#using-other-ai-tools-advanced) near the end.
 
 ---
@@ -63,7 +63,7 @@ Once connected, you talk to your account in normal language. Here are real examp
 - "List my open tasks by priority."
 - "Summarise this guest's conversation history before they arrive."
 
-### Take action (requires "action" permission — you approve this during setup)
+### Take action (requires "action" permission — you approve this during setup, and most AI apps ask before each action)
 
 - "Draft a friendly reply to the guest asking about early check-in." *(then: "Send it.")*
 - "Create a cleaning task for the Bali villa on Friday and mark it high priority."
@@ -148,9 +148,9 @@ After signing in, you'll see a **permission screen** listing what your AI app is
 
 The screen shows the permissions your AI app requested. Most AI apps, including Claude, request both. Review them and approve.
 
-![The permission/consent screen showing read access plus the optional "take actions" permission, with an approve button](/screenshots/connect-symplehost-to-ai-assistants/consent-permissions-screen.png)
+![The permission/consent screen showing the read and action permissions your AI app requested, with an approve button](/screenshots/connect-symplehost-to-ai-assistants/consent-permissions-screen.png)
 
-> 💡 **Not sure?** Start with read-only. You can always reconnect later and grant action access once you've seen how it works.
+> 💡 **Not sure?** Keep the action tools on "always ask" in your AI app's connector settings, so nothing changes without your OK.
 
 ### Step 5: You're connected
 
@@ -266,7 +266,7 @@ If your AI app revokes the token on removal, access stops at once; otherwise the
 - Try again in a few moments — a momentary network hiccup can interrupt the sign-in popup.
 
 ### The assistant says it can't do something / "doesn't have permission"
-- That action probably needs **action access**, which you may not have granted. Remove the connector and reconnect, approving action access on the permission screen.
+- That action needs **action access**. Check that the action tools aren't turned off in your AI app's connector settings. If your app didn't request action access, remove the connector and reconnect, then approve action access on the permission screen.
 - Remember **bookings are read-only** — the assistant can read them but never change them, by design.
 
 ### The assistant can't see a property or a guest's contact details
