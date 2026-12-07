@@ -12,48 +12,54 @@ const { compact = false, currentSlug, locale = DEFAULT_LOCALE } = Astro.props;
 const setupPath = [
   {
     step: '01',
-    label: 'Orient',
-    title: 'Get your bearings',
-    description: 'Understand the workspace, sidebar, dashboard, and where Settings lives.',
-    href: '/getting-started/welcome-to-symplehost',
-    linkLabel: 'Start with welcome',
-    matches: ['welcome-to-symplehost', 'navigating-symplehost'],
+    label: 'Sign up',
+    title: 'Create your account',
+    description: 'Sign up with your business email and start your free trial. It takes a few minutes.',
+    href: '/getting-started/creating-your-account',
+    linkLabel: 'Create account',
+    matches: ['creating-your-account'],
   },
   {
     step: '02',
-    label: 'Account',
-    title: 'Create the account and workspace',
-    description: 'Set up your profile, business workspace, email verification, and owner access.',
-    href: '/getting-started/creating-your-account',
-    linkLabel: 'Create account',
-    matches: ['creating-your-account', 'setting-up-your-account-and-workspace'],
+    label: 'Connect',
+    title: 'Connect your first property',
+    description: 'Read the 3 things to know, then import from Airbnb, add it manually, or invite the owner to connect.',
+    href: '/getting-started/before-you-connect-airbnb',
+    linkLabel: 'Before you connect',
+    matches: [
+      'before-you-connect-airbnb',
+      'import-listings-from-ota',
+      'adding-a-listing-manually',
+      'invite-owner-to-connect-airbnb',
+      'airbnb-integration-overview',
+    ],
   },
   {
     step: '03',
-    label: 'Workspace',
-    title: 'Confirm company settings',
-    description: 'Check business name, logo, country, currency, timezone, date format, and team access.',
-    href: '/getting-started/setting-up-company-profile',
-    linkLabel: 'Set company profile',
-    matches: ['setting-up-company-profile', 'add-team-members-and-roles'],
+    label: 'Check',
+    title: 'See your bookings arrive',
+    description: 'Open your calendar and reservations to check your existing bookings came across.',
+    href: '/getting-started/viewing-your-first-reservation',
+    linkLabel: 'View reservations',
+    matches: ['viewing-your-first-reservation'],
   },
   {
     step: '04',
-    label: 'Listings',
-    title: 'Add or import one listing',
-    description: 'Import Airbnb first when available, or create manually before connecting other OTAs.',
-    href: '/getting-started/import-listings-from-ota',
-    linkLabel: 'Connect listings',
-    matches: ['import-listings-from-ota', 'adding-a-listing-manually'],
+    label: 'Grow',
+    title: 'Set your price, then add channels',
+    description: 'Make your base price your real price, then connect Booking.com and other channels with their own markup.',
+    href: '/platform-guides/set-channel-markups',
+    linkLabel: 'Set channel markups',
+    matches: ['connect-booking-com', 'connect-vrbo', 'connect-expedia', 'connect-agoda', 'connect-trip-com', 'connect-makemytrip'],
   },
   {
     step: '05',
-    label: 'Operate',
-    title: 'Use it for a real booking',
-    description: 'Review reservations, invite the right team members, and prepare payments before direct bookings.',
-    href: '/getting-started/your-first-24-hours-in-symplehost',
-    linkLabel: 'Follow day-one checklist',
-    matches: ['your-first-24-hours-in-symplehost', 'viewing-your-first-reservation'],
+    label: 'Finish setup',
+    title: 'Set up the rest around real bookings',
+    description: 'Company profile, team, guest messages and AI Co-Host, and payments for direct bookings.',
+    href: '/getting-started/setting-up-company-profile',
+    linkLabel: 'Finish setup',
+    matches: ['setting-up-company-profile', 'add-team-members-and-roles', 'your-first-24-hours-in-symplehost', 'set-up-payments-stripe'],
   },
 ];
 
@@ -72,7 +78,7 @@ const currentIndex = currentSlug
     <h2 id={compact ? 'setup-path-compact-title' : 'setup-path-title'}>
       {compact ? 'Stay on the setup path' : 'Do these in order'}
     </h2>
-    {!compact && <p>Start with account and workspace basics before connecting listings or channels.</p>}
+    {!compact && <p>Most hosts connect a property first, then set up the rest around their real bookings.</p>}
   </div>
   <ol class="setup-steps">
     {setupPath.map((item, index) => {
@@ -101,21 +107,18 @@ const currentIndex = currentSlug
   .setup-path {
     margin: 0 0 3rem;
     padding: 1.25rem;
-    border: 1px solid color-mix(in srgb, var(--primary) 16%, var(--border));
+    border: 1px solid var(--color-light-gray);
     border-radius: 8px;
-    background:
-      linear-gradient(135deg, rgba(127, 86, 217, 0.08), rgba(255, 255, 255, 0) 48%),
-      #fff;
-    box-shadow: 0 18px 44px rgba(88, 28, 135, 0.08);
+    background: var(--color-white);
   }
   .setup-path-head {
     max-width: 40rem;
     margin-bottom: 1.25rem;
   }
   .setup-kicker {
-    color: var(--primary-700);
+    color: var(--color-dark-gray);
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.08em;
     line-height: 1.2;
     margin-bottom: 0.4rem;
@@ -150,7 +153,7 @@ const currentIndex = currentSlug
     right: -0.5rem;
     width: 1rem;
     height: 1px;
-    background: var(--primary-200);
+    background: var(--color-light-gray);
     z-index: 2;
   }
   .setup-card {
@@ -162,14 +165,13 @@ const currentIndex = currentSlug
     padding: 1rem;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.88);
+    background: var(--color-white);
     color: var(--foreground);
-    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    transition: border-color 0.15s, transform 0.15s;
   }
   .setup-card:hover {
     color: var(--foreground);
-    border-color: var(--primary-300);
-    box-shadow: 0 14px 28px rgba(88, 28, 135, 0.12);
+    border-color: var(--color-violet);
     transform: translateY(-2px);
   }
   .setup-number {
@@ -178,18 +180,17 @@ const currentIndex = currentSlug
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
-    background: var(--primary);
-    color: #fff;
+    background: var(--color-violet);
+    color: var(--color-white);
     font-size: 0.75rem;
     font-weight: 800;
     line-height: 1;
     margin-bottom: 0.8rem;
-    box-shadow: 0 8px 18px rgba(127, 86, 217, 0.28);
   }
   .setup-label {
-    color: var(--primary-700);
+    color: var(--color-dark-gray);
     font-size: 0.68rem;
-    font-weight: 800;
+    font-weight: 500;
     letter-spacing: 0.08em;
     line-height: 1.2;
     margin-bottom: 0.45rem;
@@ -210,20 +211,17 @@ const currentIndex = currentSlug
   }
   .setup-link {
     align-self: end;
-    color: var(--primary-700);
+    color: var(--color-violet);
     font-size: 0.78rem;
     font-weight: 700;
     line-height: 1.2;
   }
   .setup-step.current .setup-card {
-    border-color: var(--primary);
-    background:
-      linear-gradient(180deg, rgba(127, 86, 217, 0.1), rgba(255, 255, 255, 0) 70%),
-      #fff;
-    box-shadow: 0 16px 34px rgba(88, 28, 135, 0.14);
+    border-color: var(--color-violet);
+    background: var(--color-light);
   }
   .setup-step.done .setup-number {
-    background: var(--primary-700);
+    background: var(--color-violet);
   }
 
   .setup-path.compact {
@@ -232,11 +230,8 @@ const currentIndex = currentSlug
     z-index: 8;
     margin: 0 0 1.75rem;
     padding: 0.8rem;
-    background:
-      linear-gradient(135deg, rgba(127, 86, 217, 0.1), rgba(255, 255, 255, 0) 42%),
-      rgba(255, 255, 255, 0.96);
+    background: var(--color-white);
     backdrop-filter: blur(14px);
-    box-shadow: 0 12px 30px rgba(88, 28, 135, 0.1);
   }
   .setup-path.compact .setup-path-head {
     display: flex;
