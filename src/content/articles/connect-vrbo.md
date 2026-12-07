@@ -1,6 +1,6 @@
 ---
 title: How to Connect VRBO to SympleHost
-description: Sign in with your VRBO username and password, verify with the code sent to your device, and pick the listings to link in SympleHost.
+description: Sign in with your VRBO username and password, verify with the code sent to your device, pick the listings to link, activate inactive listings on VRBO, and use an iCal link to avoid double bookings while you connect.
 category: getting-started
 section: Connect your listings
 sectionOrder: 7
@@ -8,7 +8,8 @@ tags:
   - VRBO
   - OTA
   - Channel Manager
-date: '2026-10-11'
+  - iCal
+date: '2026-12-07'
 draft: false
 ---
 
@@ -56,6 +57,50 @@ After you sign in, VRBO sends a code to your device. Enter that code in SympleHo
 ## Step 4: Choose Listings
 
 Continue to **Choose listings** and pick which VRBO listings to link.
+
+SympleHost then sets up each linked listing. If setup stops at going live on VRBO, retry it. If it fails again, check the listing's status on VRBO (see below) and try once more.
+
+## If Your Listings Show as Inactive
+
+VRBO keeps its own active/inactive status for each listing's connection. While a listing is **inactive** on VRBO's side, the prices and availability you set in SympleHost may not reach it. This status lives in your VRBO account, so you change it on VRBO, not in SympleHost.
+
+To check and activate your listings:
+
+1. Sign in to VRBO with the same account you connected to SympleHost.
+2. Go to [vrbo.com/connectivity](https://www.vrbo.com/connectivity).
+3. Find the listings you linked in SympleHost and check their status.
+4. If a listing shows as inactive, activate it there.
+
+⚠️ **Important:** A listing can go back to inactive after you activate it. Check the status again a day later. If your listings keep switching back to inactive, contact SympleHost support and tell us which listings are affected, so we can check the connection with you.
+
+## Avoid Double Bookings While You Connect: iCal Fallback
+
+Until your VRBO listings are connected and active, VRBO doesn't know about bookings you get on other channels. To stop VRBO taking bookings for nights that are already booked, add your SympleHost calendar to VRBO as an iCal link.
+
+### Step 1: Copy the listing's iCal link from SympleHost
+
+1. Go to **Listings** and open the property.
+2. Click the **Calendar sync** tab.
+3. In the **iCal export** row, click **Generate** if it shows **Off**.
+4. Click **Copy** next to the link.
+
+The link covers the listing's booked and blocked dates from every channel. Each one shows as a plain "Busy" day, with no guest names or booking details. For screenshots of these steps, see [How to Get a Listing's iCal Link](/platform-guides/get-ical-link-add-to-google-calendar/).
+
+### Step 2: Add the link in VRBO
+
+In your VRBO account, open the matching listing's calendar settings and import a calendar from a link. Paste the link you copied. VRBO then blocks the nights that are booked or blocked in SympleHost.
+
+Repeat both steps for each VRBO listing. Each SympleHost property has its own link.
+
+💡 **Good to know:** VRBO refreshes imported calendars on its own schedule, so new bookings can take a while to show up there. An iCal link reduces the risk of double bookings but can't remove it completely.
+
+### Optional: Block VRBO bookings in SympleHost
+
+To block VRBO-booked nights in SympleHost as well, copy the listing's iCal export link from VRBO. Then, in SympleHost on the property's **Calendar sync** tab, paste it under **Import calendars** → **Add a calendar link**, click **Check feed**, then click **Add feed**. This is quicker and safer than blocking those nights with a very high price.
+
+### When the connection is live
+
+Once your VRBO listings are active and connected, SympleHost sends your availability to VRBO directly. You can then remove the SympleHost iCal link from VRBO, and the VRBO link from **Import calendars**, so the same dates aren't blocked twice.
 
 ## Related Articles
 
