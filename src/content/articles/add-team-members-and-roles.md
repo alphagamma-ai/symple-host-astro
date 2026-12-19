@@ -41,7 +41,7 @@ Under **What do they get?** you can turn on either option, or both — someone c
 * **Platform access** — they sign in and use the dashboard, with one of the roles above.
 * **Workforce portal** — they get a link to their own schedule. No sign-in needed. Choose the work they do, such as Cleaning, Maintenance, Operations, Tour guide, Instructor, Therapist, Chef, Driver, or General. The portal always shows the same thing: their own schedule.
 
-See [Add Workforce Members and Share the Cleaner Portal](/platform-guides/add-workforce-members-and-share-cleaner-portal/) for the workforce setup.
+See [Add Workforce Members and Share the Cleaner Portal](/platform-guides/add-workforce-members-and-share-cleaner-portal/) for the workforce setup. Staff with only the Workforce portal see **My work** and **Profile** in the SympleHost app. To let them see the booking calendar without changing it, see [Let Workforce Staff See the Calendar Without Changing It](/platform-guides/give-workforce-staff-a-view-only-calendar/).
 
 ***
 
