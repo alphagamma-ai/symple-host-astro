@@ -3,7 +3,7 @@ title: "Reviews: How Reviews Arrive, Statuses and Replying"
 description: How guest reviews reach SympleHost, what each review status means, where and until when you can reply, and what the reply fields mean for Partner API users.
 category: platform-guides
 section: Messaging & guest communication
-sectionOrder: 10
+sectionOrder: 11
 tags:
   - Reviews
   - Airbnb
