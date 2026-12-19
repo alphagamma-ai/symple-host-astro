@@ -9,7 +9,7 @@ tags:
   - Airbnb
   - Booking.com
   - Partner API
-date: '2026-12-03'
+date: '2026-12-19'
 draft: false
 ---
 
@@ -73,6 +73,13 @@ One of three things happens:
 
 Channels don't offer a way to change a reply once it is posted. When your reply is live, SympleHost shows **This reply is published on the channel**, and you can't edit or delete it from SympleHost. To change it, edit it on the channel directly.
 
+### A Reply That Never Reached the Channel
+
+Sometimes a reply is saved in SympleHost but never reached the channel, for example a reply added through the Partner API after the reply window closed, or an edited reply that the channel rejected when you sent it again. The guest can't see it.
+
+- While the channel still accepts replies, the review shows **Not delivered yet — edit and send**. Edit the reply and send it to post it to the channel.
+- If the reply window has closed, the review shows **Not delivered — the reply window is closed**. The reply stays in SympleHost only.
+
 ### If You Replied on the Channel Directly
 
 If you replied on Airbnb or another channel and the reply doesn't show in SympleHost, open the review and choose **Mark as…** → **Responded on {channel}**.
@@ -89,7 +96,7 @@ How long a review stays open for a reply depends on the channel.
 - **Airbnb:** An unanswered Airbnb review stays open for a reply. This includes after the 30-day reply date the channel manager reports, because Airbnb still accepts the reply.
 - **Other channels:** You can reply until the channel's deadline. SympleHost shows it as **Reply by {date}**, or as **{time} to reply** in the list. After the deadline, the review shows **Reply window closed**.
 
-Once a review has a reply, whether you sent it from SympleHost or on the channel, it can't take another one.
+Once a review has a reply that reached the channel, whether you sent it from SympleHost or on the channel, it can't take another one.
 
 ---
 
