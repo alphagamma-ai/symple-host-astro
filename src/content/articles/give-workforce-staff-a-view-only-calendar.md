@@ -1,6 +1,6 @@
 ---
 title: "Let Workforce Staff See the Calendar Without Changing It"
-description: Your cleaners or villa staff only see My work in the SympleHost app? Give them Platform access as a Booking Coordinator, turn off the change permissions, and they can see the booking calendar without editing anything.
+description: Your cleaners or villa staff only see My work in the SympleHost app? Give them Platform access as a Booking Coordinator, turn off the change permissions, and they can see the booking calendar without changing reservations, prices or blocked dates.
 category: platform-guides
 section: Tasks & operations
 sectionOrder: 7
@@ -70,7 +70,15 @@ Click **Done**.
 
 💡 **Tip:** Turning off only **Can create and change reservations** is not enough for a fully view-only calendar. Prices and blocked dates have their own switches.
 
-### Step 5 (Optional): Show Only the Calendar
+⚠️ **What these switches don't cover:** Booking Coordinator is a role for people who handle guests, and these three switches don't turn all of that off. If you use online check-in in the Guest app, a Booking Coordinator can still open a booking's stay details and:
+
+- approve or decline early check-in and late checkout requests
+- add or change services on a stay
+- see guests' submitted ID details and passport photos, and approve them
+
+If your staff shouldn't do these things, don't give them Platform access for now. See [What Your Staff Can and Can't Do](#what-your-staff-can-and-cant-do) below.
+
+### Step 5 (Recommended): Show Only the Calendar
 
 To keep the rest of the platform out of their way:
 
@@ -98,6 +106,8 @@ After signing in again, they open the platform with the calendar instead of only
 | Create, edit, move or cancel reservations | ❌ No |
 | Change prices | ❌ No |
 | Block or reopen dates | ❌ No |
+| Approve early check-in or late checkout, or change services on a stay | ⚠️ Yes, if you use online check-in. These switches don't turn it off |
+| See guests' ID details and passport photos from online check-in | ⚠️ Yes, if you use online check-in. These switches don't turn it off |
 | See and update their own tasks | ✅ Yes, if **Workforce portal** is still on |
 
 ---
