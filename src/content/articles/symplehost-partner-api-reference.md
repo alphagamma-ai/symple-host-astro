@@ -3,7 +3,7 @@ title: SympleHost Partner API Reference
 description: Learn what the SympleHost Partner API is for, which data it exposes, how authentication works, and where developers can open the full API reference.
 category: platform-guides
 section: AI & API
-sectionOrder: 2
+sectionOrder: 3
 tags:
   - API
   - Partner API
