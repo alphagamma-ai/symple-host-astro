@@ -32,10 +32,8 @@ This guide is for you if any of these sound familiar:
 When you open the mapping window, SympleHost reads your rooms and rate plans from MakeMyTrip at that moment.
 
 - **Max {n} guests** next to a room is the maximum occupancy MakeMyTrip reports for that room's rate plan. SympleHost uses the rate plan with "Standard" in its name, or the room's first rate plan. It is **not** the maximum for your whole property on MakeMyTrip, so a property set to 21 guests can still show "Max 3 guests" for a room whose rate plan only allows 3.
-- The **Primary occupancy** choices are the guest counts that rate plan has turned on in MakeMyTrip.
+- For each rate you pair, the **Primary occupancy** choices are the guest counts MakeMyTrip lists for that rate plan.
 - For the rate you pair with your base season, the choices also stop at the lower of the room's **Max guests** and the property's **Max Adults** in SympleHost.
-
-So if a rate plan on MakeMyTrip has a base occupancy of 2 plus 1 extra adult, SympleHost shows "Max 3 guests", even if the room and the property allow more.
 
 ---
 
@@ -58,9 +56,11 @@ If the numbers haven't changed, check that you saved the room and the rate plan 
 
 ## The Room Is Already Mapped
 
-SympleHost keeps the occupancy MakeMyTrip reported **when you mapped the room**. If you raise it on MakeMyTrip afterwards, SympleHost doesn't read it again, so the extra guest counts aren't sold.
+When you map a room, SympleHost saves the room's **Max guests** from MakeMyTrip and sets up the room's rates with a price for each guest count up to that number (or up to the property's **Max Adults**, if that is lower).
 
-To use the new occupancy, you map the room again. MakeMyTrip connects as one hotel with all its rooms, so its rooms can't be disconnected one by one. You disconnect MakeMyTrip, then connect it again.
+Those guest counts are set **when you map the room**. If you raise the occupancy on MakeMyTrip afterwards, SympleHost doesn't add the new guest counts to the room's rates, so they don't get their own price.
+
+To use the new occupancy, you map the room again. A mapped room doesn't appear in **Map from MakeMyTrip** any more, and MakeMyTrip connects as one hotel with all its rooms, so its rooms can't be disconnected one by one. You disconnect MakeMyTrip, then connect it again.
 
 ### Before You Start
 
@@ -71,7 +71,7 @@ Disconnecting stops all availability, rate and booking sync between SympleHost a
 
 ### Steps
 
-1. In your **MakeMyTrip extranet**, raise the room's maximum occupancy and turn on the guest counts on its rate plan, as described above.
+1. In your **MakeMyTrip extranet**, raise the room's maximum occupancy and turn on the guest counts on its rate plan, as described above. In SympleHost, check that the property's **Max Adults** is at least the new number.
 2. In SympleHost, go to **Channel Manager** and click **Edit** on your **MakeMyTrip** channel.
 3. Click **Disconnect** at the top of the panel. Read the confirmation and click **Disconnect** again.
 4. Wait until the disconnect finishes.
@@ -84,7 +84,7 @@ Disconnecting stops all availability, rate and booking sync between SympleHost a
 
 - **Max guests** and the **Primary occupancy** choices come from the room's rate plan on MakeMyTrip, not from your property total
 - Not mapped yet: fix it on MakeMyTrip, then open **Map from MakeMyTrip** again
-- Already mapped: SympleHost keeps the number from when you mapped, so disconnect MakeMyTrip, raise the occupancy, then reconnect and map again
+- Already mapped: the room's guest counts were set when you mapped it, so raise the occupancy on MakeMyTrip, disconnect MakeMyTrip, then reconnect and map again
 - On the base season's rate, choices also stop at the property's **Max Adults**
 
 Still stuck? Email **support@symplehost.ai** or use the support option inside SympleHost. Tell us the property name and the MakeMyTrip room's **Remote ID**, shown under the room name in the mapping window.
