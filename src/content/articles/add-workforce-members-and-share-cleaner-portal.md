@@ -149,3 +149,4 @@ Open the task detail from **Operations** and review the checklist progress, uplo
 - [Set Up Operations Automations and Task Reminders](/platform-guides/set-up-recurring-task-reminders/)
 - [Manage Operations Expenses and Owner Approvals](/platform-guides/manage-operations-expenses-and-owner-approvals/)
 - [How to Add Team Members & Assign Roles](/getting-started/add-team-members-and-roles/)
+- [Let Workforce Staff See the Calendar Without Changing It](/platform-guides/give-workforce-staff-a-view-only-calendar/)
