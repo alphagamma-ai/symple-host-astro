@@ -353,6 +353,10 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
       title: 'SympleHost + Beyond Pricing 収益管理連携',
       description: 'Beyond Pricingの収益管理ワークフローとSympleHostのカレンダー、予約、運営管理をつなぐ予定の連携機能です。',
     },
+    'symplehost-host-assistant-skill': {
+      title: 'ClaudeでSympleHostホストアシスタント・スキルを使う',
+      description: '無料のスキルをClaudeに追加すると、毎朝のブリーフィング、受信箱の整理と返信の下書き、レビューへの返信、料金変更、売上の確認を、変更前に必ず確認しながら行えます。',
+    },
     'connect-symplehost-to-ai-assistants': {
       title: 'SympleHostをClaudeなどのAIアシスタントに接続する',
       description: 'MCP対応のAIツールから物件、予約、ゲスト情報を自然言語で確認し、返信作成やタスク管理を安全に支援させる方法を説明します。',
@@ -570,6 +574,10 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
     'beyond-pricing-integration': {
       title: 'Integrasi SympleHost + Beyond Pricing',
       description: 'Rencana integrasi revenue management Beyond Pricing dengan kalender, reservasi, dan operasional SympleHost.',
+    },
+    'symplehost-host-assistant-skill': {
+      title: 'Menggunakan Skill SympleHost Host Assistant di Claude',
+      description: 'Tambahkan skill gratis ke Claude untuk ringkasan harian, menyortir pesan dan membuat draf balasan, membalas ulasan, mengubah harga, dan menjawab pertanyaan pendapatan — selalu dengan persetujuan Anda.',
     },
     'connect-symplehost-to-ai-assistants': {
       title: 'Menghubungkan SympleHost ke Asisten AI seperti Claude',
