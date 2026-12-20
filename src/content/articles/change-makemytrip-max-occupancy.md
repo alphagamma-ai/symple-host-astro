@@ -56,9 +56,9 @@ If the numbers haven't changed, check that you saved the room and the rate plan 
 
 ## The Room Is Already Mapped
 
-When you map a room, SympleHost saves the room's **Max guests** from MakeMyTrip and sets up the room's rates with a price for each guest count up to that number (or up to the property's **Max Adults**, if that is lower).
+When you map a room, SympleHost saves the room's **Max guests** from MakeMyTrip (or the property's **Max Adults**, if that is lower). Depending on how the room was set up, its rates then have either one price for every guest count, or a separate price for each guest count up to that number.
 
-Those guest counts are set **when you map the room**. If you raise the occupancy on MakeMyTrip afterwards, SympleHost doesn't add the new guest counts to the room's rates, so they don't get their own price.
+Either way, that number is set **when you map the room**. If you raise the occupancy on MakeMyTrip afterwards, SympleHost doesn't pick up the new number, so the steps below are the same for every room.
 
 To use the new occupancy, you map the room again. A mapped room doesn't appear in **Map from MakeMyTrip** any more, and MakeMyTrip connects as one hotel with all its rooms, so its rooms can't be disconnected one by one. You disconnect that MakeMyTrip hotel, then connect it again.
 
@@ -86,7 +86,7 @@ Only the hotel you disconnect is affected. If you have other MakeMyTrip hotels c
 
 - **Max guests** and the **Primary occupancy** choices come from the room's rate plan on MakeMyTrip, not from your property total
 - Not mapped yet: fix it on MakeMyTrip, then open **Map from MakeMyTrip** again
-- Already mapped: the room's guest counts were set when you mapped it, so raise the occupancy on MakeMyTrip, disconnect that MakeMyTrip hotel, then reconnect and map again
+- Already mapped: the room's max guests was saved when you mapped it, so raise the occupancy on MakeMyTrip, disconnect that MakeMyTrip hotel, then reconnect and map again
 - Disconnecting affects only that one MakeMyTrip hotel; your other MakeMyTrip hotels keep syncing
 - On the base season's rate, choices also stop at the property's **Max Adults**
 
