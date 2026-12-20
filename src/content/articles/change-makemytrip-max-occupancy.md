@@ -60,11 +60,13 @@ When you map a room, SympleHost saves the room's **Max guests** from MakeMyTrip 
 
 Those guest counts are set **when you map the room**. If you raise the occupancy on MakeMyTrip afterwards, SympleHost doesn't add the new guest counts to the room's rates, so they don't get their own price.
 
-To use the new occupancy, you map the room again. A mapped room doesn't appear in **Map from MakeMyTrip** any more, and MakeMyTrip connects as one hotel with all its rooms, so its rooms can't be disconnected one by one. You disconnect MakeMyTrip, then connect it again.
+To use the new occupancy, you map the room again. A mapped room doesn't appear in **Map from MakeMyTrip** any more, and MakeMyTrip connects as one hotel with all its rooms, so its rooms can't be disconnected one by one. You disconnect that MakeMyTrip hotel, then connect it again.
 
 ### Before You Start
 
-Disconnecting stops all availability, rate and booking sync between SympleHost and MakeMyTrip, for every MakeMyTrip room, until you connect and map again.
+Disconnecting stops all availability, rate and booking sync between SympleHost and that MakeMyTrip hotel, for every room in it, until you connect and map again.
+
+Only the hotel you disconnect is affected. If you have other MakeMyTrip hotels connected to SympleHost, they keep syncing as usual.
 
 - Do it at a quiet time, and have everything ready to reconnect straight away: your **MakeMyTrip Hotel ID** and your **access token**.
 - Check upcoming MakeMyTrip bookings in SympleHost before you start.
@@ -72,7 +74,7 @@ Disconnecting stops all availability, rate and booking sync between SympleHost a
 ### Steps
 
 1. In your **MakeMyTrip extranet**, raise the room's maximum occupancy and turn on the guest counts on its rate plan, as described above. In SympleHost, check that the property's **Max Adults** is at least the new number.
-2. In SympleHost, go to **Channel Manager** and click **Edit** on your **MakeMyTrip** channel.
+2. In SympleHost, go to **Channel Manager** and click **Edit** on the **MakeMyTrip** channel for that hotel.
 3. Click **Disconnect** at the top of the panel. Read the confirmation and click **Disconnect** again.
 4. Wait until the disconnect finishes.
 5. Connect MakeMyTrip again with your Hotel ID and access token. See [How to Connect MakeMyTrip to SympleHost](/getting-started/connect-makemytrip/).
@@ -84,7 +86,8 @@ Disconnecting stops all availability, rate and booking sync between SympleHost a
 
 - **Max guests** and the **Primary occupancy** choices come from the room's rate plan on MakeMyTrip, not from your property total
 - Not mapped yet: fix it on MakeMyTrip, then open **Map from MakeMyTrip** again
-- Already mapped: the room's guest counts were set when you mapped it, so raise the occupancy on MakeMyTrip, disconnect MakeMyTrip, then reconnect and map again
+- Already mapped: the room's guest counts were set when you mapped it, so raise the occupancy on MakeMyTrip, disconnect that MakeMyTrip hotel, then reconnect and map again
+- Disconnecting affects only that one MakeMyTrip hotel; your other MakeMyTrip hotels keep syncing
 - On the base season's rate, choices also stop at the property's **Max Adults**
 
 Still stuck? Email **support@symplehost.ai** or use the support option inside SympleHost. Tell us the property name and the MakeMyTrip room's **Remote ID**, shown under the room name in the mapping window.
