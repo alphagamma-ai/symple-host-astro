@@ -51,11 +51,20 @@ Until verification is done, you can only use Xendit's **Test mode**.
 
 Xendit has a **Test mode** and a **Live mode**, each with its own keys and its own webhook settings. To switch between them, click your business name at the bottom left of the dashboard and choose **Switch to Test / Live Mode**.
 
-1. In the Xendit dashboard, make sure you are in the mode you want (start with **Test**).
-2. Go to **Settings → Developers → API Keys**.
-3. Click **Generate Secret Key**.
-4. Give the key a name (for example, *SympleHost*) and set **Money-in** to **Write**, so it can create payments.
-5. Enter your password and copy the key. Xendit only shows it once.
+1. In the Xendit dashboard, make sure you are in the mode you want (start with **Test**). In Test mode, a yellow **TEST MODE** bar runs across the top.
+2. Click **Settings** in the left menu, then **Developers** (under **Setup & Integration**).
+
+![Xendit Settings page with the Developers card under Setup & Integration](/uploads/connect-xendit/01.png)
+
+3. Under **API Keys → Secret keys**, click **Generate secret key**.
+
+![Xendit Developers page listing secret keys and their permissions](/uploads/connect-xendit/02.png)
+
+4. Give the key a name (for example, *SympleHost*). In the permissions list, set **Money-in products** to **Write**, so the key can take payments. You can leave everything else as it is.
+
+![Xendit API key permissions, with Money-in products set to Write](/uploads/connect-xendit/03.png)
+
+5. Save, then copy the key. Xendit only shows it once.
 
 Test keys start with `xnd_development_` and live keys with `xnd_production_`.
 
@@ -67,7 +76,7 @@ You don't need the Public Key.
 
 Xendit sends this token with every webhook, so SympleHost knows the message really came from Xendit.
 
-1. Go to **Settings → Developers → Webhooks**.
+1. Go to **Settings → Developers** and scroll down to the webhooks section.
 2. Copy the **Callback Verification Token** (click to reveal it if it's hidden).
 
 The token belongs to the mode you are in (Test or Live). Use the token and key from the same mode.
@@ -96,11 +105,13 @@ If the key is accepted, the card shows **Pending webhook**. That is expected: th
 The webhook is how Xendit tells SympleHost that a guest has paid, so bookings confirm automatically.
 
 1. On the Xendit card in SympleHost, copy the URL shown under **One more step — set your webhook URL**.
-2. In the Xendit dashboard, go to **Settings → Developers → Webhooks**.
-3. Find **Payment Sessions** and paste the URL for these events:
-   - `payment_session.completed`
-   - `payment_session.expired`
-4. Save.
+2. In the Xendit dashboard, go to **Settings → Developers** and scroll down to **Webhook URL**.
+3. Find the **Payment Session** row and paste the URL into both of its events:
+   - **Payment Session Completed**
+   - **Payment Session Expired**
+4. Save. You don't need to fill in the other rows (Payments API, Payment Links and so on).
+
+![Xendit Webhook URL settings with the Payment Session Completed and Payment Session Expired rows](/uploads/connect-xendit/04.png)
 5. Back in SympleHost, click **I've set the webhook URL — activate**.
 
 The card now shows **Connected**.

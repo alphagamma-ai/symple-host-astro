@@ -43,10 +43,17 @@ You need:
 
 ## Step 1: Get Your Client ID and Secret Key
 
-1. Log in to **DOKU Back Office**.
-2. Go to **Settings → Account → API Keys**.
-3. Copy the **Client ID**. It looks like `MCH-0001-10791114622547`.
-4. Click **Reveal Key** next to the Secret Key. DOKU emails you a 6-digit code; enter it, and the key is shown for 30 seconds. Copy it straight away.
+1. Log in to **DOKU Back Office** and click **Settings** in the left menu.
+2. Under **Account**, click **API Keys**.
+
+![DOKU Back Office Settings page, with API Keys under Account and each payment method under Payment Settings](/uploads/connect-doku/01.png)
+
+3. Click **Copy Client ID**. The Client ID starts with `BRN-` (older accounts may start with `MCH-`).
+4. Next to **Active Secret Key**, click **Reveal Key**. DOKU emails you a 6-digit code; enter it, and the key is shown for 30 seconds. Click **Copy Secret Key** straight away.
+
+![DOKU API Keys page showing the Client ID, Active Secret Key and Reveal Key buttons](/uploads/connect-doku/02.png)
+
+You only need the **Client ID** and **Active Secret Key**. Leave the API Key, DOKU Public Key and Merchant Public Key as they are.
 
 DOKU has two separate environments:
 
@@ -78,10 +85,12 @@ Your Secret Key is stored encrypted and is never shown again after you save it.
 
 DOKU tells SympleHost when a guest has paid by calling a **notification URL**. DOKU has no way for SympleHost to set this for you, so you paste it into DOKU yourself, once for **each payment method** you have switched on.
 
-1. On the DOKU card in SympleHost, copy the URL shown under **One more step in Doku Back Office**.
-2. In **DOKU Back Office**, go to **Settings → Payment Settings**.
-3. For each payment method you have enabled (Virtual Account, e-wallets, QRIS, cards, convenience store), click **Configure** and paste the URL into the **Notification URL** field. Save.
+1. On the DOKU card in SympleHost, copy the URL shown under **One more step in Doku Back Office**. It is `https://platform.symplehost.ai/api/v1/webhooks/payments/doku`.
+2. In **DOKU Back Office**, click **Settings**. The **Payment Settings** column lists each payment method: **Credit Card**, **Virtual Account**, **Convenience Store**, **e-Wallet**, **QRIS** and others.
+3. Open each payment method you have switched on and paste the URL into its notification URL. For example, for cards: click **Credit Card**, open the **Payment Configuration** tab, click **Edit** under **Payment Notification URL**, paste the URL and save.
 4. Back in SympleHost, click **I've pasted the URL — activate**.
+
+![DOKU Credit Card settings, Payment Configuration tab, with the SympleHost URL in Payment Notification URL](/uploads/connect-doku/03.png)
 
 The card now shows **Connected**.
 
