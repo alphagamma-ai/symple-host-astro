@@ -168,6 +168,8 @@ Doku collects payments from Indonesian guests on one hosted checkout page: Virtu
 
 7. Click **Set as active gateway**.
 
+For where to find the keys in DOKU Back Office, business verification, a test payment and troubleshooting, see [How to Connect DOKU](/getting-started/connect-doku/).
+
 ---
 
 ## Xendit
@@ -189,6 +191,8 @@ Xendit collects payments in Southeast Asia by Virtual Account, e-wallets, QRIS, 
 7. Click **I've set the webhook URL — activate**.
 
 8. Click **Set as active**.
+
+For creating the key in Xendit, test vs live mode, payment channels, a test payment and troubleshooting, see [How to Connect Xendit](/getting-started/connect-xendit/).
 
 ---
 
