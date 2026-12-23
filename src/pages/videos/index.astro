@@ -2,12 +2,17 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import EventCard from '../../components/EventCard.astro';
+import { VIDEO_SECTIONS } from '../../lib/video-sections';
 
 const tutorials = await getCollection('events', ({ data }) => !data.draft && data.eventType === 'tutorial');
 const walkthroughs = await getCollection('walkthroughs', ({ data }) => !data.draft);
 
 const sortedTutorials = tutorials.sort((a, b) => b.data.eventDate.getTime() - a.data.eventDate.getTime());
 const sortedWalkthroughs = walkthroughs.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const sections = VIDEO_SECTIONS.map((section) => ({
+  ...section,
+  videos: sortedWalkthroughs.filter((video) => video.data.section === section.id),
+})).filter((section) => section.videos.length > 0);
 ---
 
 <Base title="Videos" description="Product videos, tutorials, and walkthroughs for learning SympleHost.">
@@ -20,8 +25,14 @@ const sortedWalkthroughs = walkthroughs.sort((a, b) => (a.data.order ?? 0) - (b.
   <header class="page-header">
     <p class="eyebrow">Watch and learn</p>
     <h1 class="page-title">Videos</h1>
-    <p class="page-desc">Start with the welcome video, then explore short product walkthroughs by module. New demo slots can be replaced with final MP4 or YouTube links as they are recorded.</p>
+    <p class="page-desc">Start with the welcome video, then pick a topic to find the walkthrough you need.</p>
   </header>
+
+  {sections.length > 0 && (
+    <nav class="section-nav" aria-label="Video topics">
+      {sections.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}
+    </nav>
+  )}
 
   {sortedTutorials.length > 0 && (
     <section class="section">
@@ -32,11 +43,11 @@ const sortedWalkthroughs = walkthroughs.sort((a, b) => (a.data.order ?? 0) - (b.
     </section>
   )}
 
-  {sortedWalkthroughs.length > 0 && (
-    <section class="section">
-      <h2 class="section-heading">1-minute product walkthroughs</h2>
+  {sections.map((section) => (
+    <section class="section" id={section.id}>
+      <h2 class="section-heading">{section.title}</h2>
       <div class="walkthrough-grid">
-        {sortedWalkthroughs.map((video) => {
+        {section.videos.map((video) => {
           const thumb = video.data.youtubeId ? `https://i.ytimg.com/vi/${video.data.youtubeId}/hqdefault.jpg` : video.data.poster;
           return (
             <a class="walkthrough-card" href={`/videos/${video.id}/`}>
@@ -55,7 +66,7 @@ const sortedWalkthroughs = walkthroughs.sort((a, b) => (a.data.order ?? 0) - (b.
         })}
       </div>
     </section>
-  )}
+  ))}
 
   {sortedTutorials.length === 0 && sortedWalkthroughs.length === 0 && (
     <p class="empty">No videos published yet. Check back soon.</p>
@@ -94,16 +105,32 @@ const sortedWalkthroughs = walkthroughs.sort((a, b) => (a.data.order ?? 0) - (b.
       color: var(--muted-foreground);
       font-size: 1rem;
     }
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-nav a {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--heading-color);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.4rem 0.85rem;
+    }
+    .section-nav a:hover {
+      border-color: var(--color-violet);
+    }
     .section {
       margin-bottom: 3rem;
+      scroll-margin-top: 6rem;
     }
     .section-heading {
       font-family: 'Inter', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-dark-gray);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--heading-color);
       margin: 0 0 1rem;
     }
     .grid {

@@ -4,6 +4,7 @@ description: "Use the Calendar to see availability, bookings, blocked dates, and
 videoFile: "/videos/symplehost-walkthrough-calendar.mp4"
 poster: "/screenshots/videos/walkthrough-calendar.png"
 duration: "1 min 49 sec"
+section: listings-and-calendar
 order: 30
 draft: false
 ---

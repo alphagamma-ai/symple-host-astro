@@ -4,6 +4,7 @@ description: "Create tours, transfers, add-ons, service schedules, provider avai
 videoFile: "/videos/symplehost-walkthrough-services.mp4"
 poster: "/screenshots/videos/walkthrough-services.png"
 duration: "31 sec"
+section: direct-bookings
 order: 68
 draft: false
 ---

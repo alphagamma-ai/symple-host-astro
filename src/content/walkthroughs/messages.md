@@ -4,6 +4,7 @@ description: "Use the main Messages inbox to search, filter, assign, escalate, t
 videoFile: "/videos/symplehost-walkthrough-messages.mp4"
 poster: "/screenshots/videos/walkthrough-messages.png"
 duration: "3 min 5 sec"
+section: reservations-and-guests
 order: 40
 draft: false
 ---

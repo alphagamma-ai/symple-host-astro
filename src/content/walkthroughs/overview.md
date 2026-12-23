@@ -3,6 +3,7 @@ title: "Get Oriented"
 description: "Take a quick tour of the SympleHost workspace and learn where the main modules live."
 youtubeId: "LYhRA5iC7dM"
 duration: "1 min"
+section: getting-started
 order: 15
 draft: false
 ---

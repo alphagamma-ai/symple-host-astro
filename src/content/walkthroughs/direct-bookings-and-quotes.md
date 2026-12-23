@@ -4,6 +4,7 @@ description: "Create property or service quotes, review the price, send them to 
 videoFile: "/videos/symplehost-walkthrough-quotes.mp4"
 poster: "/screenshots/videos/walkthrough-quotes.png"
 duration: "1 min 28 sec"
+section: direct-bookings
 order: 65
 draft: false
 ---

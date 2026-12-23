@@ -3,6 +3,7 @@ title: "Listings"
 description: "Create and manage properties, sync rates and availability, and keep every channel up to date from one place."
 youtubeId: "E1lHAZR-15c"
 duration: "1 min"
+section: listings-and-calendar
 order: 20
 draft: false
 ---

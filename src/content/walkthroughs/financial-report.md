@@ -3,6 +3,7 @@ title: "Financial Report"
 description: "See revenue, payouts, channel fees, and owner statements rolled up — month by month, property by property."
 youtubeId: "u0f3ay3dLWg"
 duration: "1 min"
+section: payments
 order: 70
 draft: false
 ---

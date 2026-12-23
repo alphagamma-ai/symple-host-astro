@@ -4,6 +4,7 @@ description: "Invite owners, show property performance, share upcoming reservati
 videoFile: "/videos/symplehost-walkthrough-team-management-owner-portal.mp4"
 poster: "/screenshots/videos/walkthrough-team-management-owner-portal.png"
 duration: "2 min 46 sec"
+section: team-and-owners
 order: 76
 draft: false
 ---

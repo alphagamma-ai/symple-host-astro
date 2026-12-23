@@ -14,13 +14,6 @@ date: '2026-12-23'
 draft: false
 ---
 
-<div style="padding:12px;margin:16px 0;border:1px solid #e5e7eb;border-radius:12px;">
-  <video controls preload="metadata" poster="/uploads/connect-razorpay/poster.png" style="width:100%;border-radius:8px;">
-    <source src="/videos/connect-razorpay.mp4" type="video/mp4" />
-  </video>
-  <p style="margin:10px 0 0;"><strong>Prefer to watch? (about 80 seconds, no sound)</strong><br />The whole setup in test mode, on both the Razorpay and SympleHost side.</p>
-</div>
-
 ## What You Get with Razorpay
 
 Razorpay is a payment gateway for India. Once it is connected, guests who book directly with you pay on Razorpay's payment page by **UPI, card, netbanking or wallet**. The money settles directly to your own Razorpay account.
@@ -222,3 +215,13 @@ Disconnect and connect again with the new values. Then click **I've set the webh
 
 - [How to Set Up Payments](/getting-started/set-up-payments-stripe/)
 - [Partial Payments and Deposits](/platform-guides/partial-payments-and-deposits/)
+
+---
+
+## Watch the Whole Setup
+
+About 80 seconds, no sound. It shows the setup in test mode, on both the Razorpay and SympleHost side.
+
+<video controls preload="metadata" poster="/uploads/connect-razorpay/poster.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/connect-razorpay.mp4" type="video/mp4" />
+</video>
