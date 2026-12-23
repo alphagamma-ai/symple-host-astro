@@ -67,7 +67,7 @@ Each environment has its own Client ID and Secret Key. Note which one you copied
 ## Step 2: Connect DOKU in SympleHost
 
 1. Click your **profile photo or name** in the top right, then choose **Settings**.
-2. Under **Direct Bookings**, click **Payment Gateway**.
+2. Under **Direct Bookings**, click **Payment Methods**.
 3. Pick **Doku** from the gateway list.
 4. Paste your **Client ID** and **Secret Key**.
 5. Set **Sandbox mode**:

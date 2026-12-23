@@ -86,7 +86,7 @@ The token belongs to the mode you are in (Test or Live). Use the token and key f
 ## Step 3: Connect Xendit in SympleHost
 
 1. Click your **profile photo or name** in the top right, then choose **Settings**.
-2. Under **Direct Bookings**, click **Payment Gateway**.
+2. Under **Direct Bookings**, click **Payment Methods**.
 3. Pick **Xendit** from the gateway list.
 4. Paste your **Secret API Key** and **Callback Verification Token**.
 5. Set **Sandbox / test mode**:
