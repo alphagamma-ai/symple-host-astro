@@ -4,6 +4,7 @@ description: "Create your account, set up your workspace, and connect your payme
 videoFile: "/videos/sign-up-and-set-up.mp4"
 poster: "/screenshots/videos/sign-up-and-set-up.png"
 duration: "5 min"
+section: getting-started
 order: 10
 draft: false
 ---

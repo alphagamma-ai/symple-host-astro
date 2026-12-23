@@ -3,6 +3,7 @@ title: "Guide Books"
 description: "Build beautiful per-property digital guides for check-in instructions, house rules, and local recommendations — share with a link."
 youtubeId: "tqPWQBTGEB4"
 duration: "1 min"
+section: reservations-and-guests
 order: 50
 draft: false
 ---

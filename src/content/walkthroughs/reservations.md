@@ -4,6 +4,7 @@ description: "Review bookings, guest details, payment status, source, stay dates
 videoFile: "/videos/symplehost-walkthrough-reservations.mp4"
 poster: "/screenshots/videos/walkthrough-reservations.png"
 duration: "1 min 54 sec"
+section: reservations-and-guests
 order: 35
 draft: false
 ---

@@ -4,6 +4,7 @@ description: "Connect a payment gateway, manage payment schedules and deposits, 
 videoFile: "/videos/symplehost-walkthrough-payments-and-deposits.mp4"
 poster: "/screenshots/videos/walkthrough-payments-and-deposits.png"
 duration: "2 min 44 sec"
+section: payments
 order: 72
 draft: false
 ---

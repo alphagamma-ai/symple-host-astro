@@ -4,6 +4,7 @@ description: "Create an API integration from Settings → Integrations, choose a
 videoFile: "/videos/symplehost-walkthrough-create-api-integration.mp4"
 poster: "/screenshots/videos/walkthrough-create-api-integration.png"
 duration: "1 min 4 sec"
+section: settings
 order: 82
 draft: false
 ---

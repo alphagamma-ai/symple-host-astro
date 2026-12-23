@@ -4,6 +4,7 @@ description: "Coordinate cleaning, maintenance, checklists, expenses, owner appr
 videoFile: "/videos/symplehost-walkthrough-team-management-owner-portal.mp4"
 poster: "/screenshots/videos/walkthrough-team-management-owner-portal.png"
 duration: "2 min 46 sec"
+section: team-and-owners
 order: 60
 draft: false
 ---

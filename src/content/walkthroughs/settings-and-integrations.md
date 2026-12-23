@@ -3,6 +3,7 @@ title: "Settings and Integrations"
 description: "Find workspace settings, connect channels, configure messaging tools, and manage account-level setup."
 poster: "/screenshots/videos/module-placeholder.svg"
 duration: "1 min"
+section: settings
 order: 80
 draft: false
 ---

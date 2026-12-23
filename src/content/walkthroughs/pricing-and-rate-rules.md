@@ -4,6 +4,7 @@ description: "Set base prices, create rate plans, apply seasonal adjustments, an
 videoFile: "/videos/symplehost-walkthrough-prices-and-rates.mp4"
 poster: "/screenshots/videos/walkthrough-prices-and-rates.png"
 duration: "1 min 35 sec"
+section: listings-and-calendar
 order: 74
 draft: false
 ---

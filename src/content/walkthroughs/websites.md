@@ -4,6 +4,7 @@ description: "Create a direct booking website, choose what guests can book, cust
 videoFile: "/videos/symplehost-walkthrough-websites.mp4"
 poster: "/screenshots/videos/walkthrough-websites.png"
 duration: "2 min"
+section: direct-bookings
 order: 66
 draft: false
 ---

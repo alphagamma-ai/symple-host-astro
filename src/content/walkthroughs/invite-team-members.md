@@ -4,6 +4,7 @@ description: "Invite teammates from Settings → Team Members, choose a role, an
 videoFile: "/videos/symplehost-walkthrough-invite-team-members.mp4"
 poster: "/screenshots/videos/walkthrough-invite-team-members.png"
 duration: "1 min 2 sec"
+section: team-and-owners
 order: 55
 draft: false
 ---

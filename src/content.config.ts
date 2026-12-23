@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { VIDEO_SECTION_IDS } from './lib/video-sections';
 
 const categories = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/categories' }),
@@ -94,6 +95,8 @@ const walkthroughs = defineCollection({
     videoFile: z.string().optional(),
     poster: z.string().optional(),
     duration: z.string().optional(),
+    /** Group on the Videos page. See src/lib/video-sections.ts. */
+    section: z.enum(VIDEO_SECTION_IDS),
     order: z.number().optional().default(0),
     draft: z.boolean().optional().default(false),
   }),

@@ -2,6 +2,7 @@
 title: "Customers and Reviews"
 description: "Understand guest profiles, repeat customers, review follow-up, and reputation workflows."
 poster: "/screenshots/videos/module-placeholder.svg"
+section: reservations-and-guests
 order: 78
 draft: false
 ---
