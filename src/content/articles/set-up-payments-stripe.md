@@ -134,6 +134,8 @@ Razorpay collects payments in India by UPI, cards, netbanking, and wallets. Fund
 
 Test and live modes have separate keys and separate webhooks in Razorpay — set both up in the same mode.
 
+For screenshots of each step, a short video, a test payment, going live and troubleshooting, see [How to Connect Razorpay](/getting-started/connect-razorpay/).
+
 ---
 
 ## HitPay
