@@ -218,6 +218,7 @@ If the same task is created automatically after checkout, attach the matching pr
 
 ## Related Articles
 
+- [Set Up Housekeeping from Start to Finish](/platform-guides/set-up-housekeeping/)
 - [Operations Module Overview](/platform-guides/operations-module-overview/)
 - [Create and Assign Tasks in Operations](/platform-guides/create-and-assign-tasks/)
 - [Track Task Progress and Completions](/platform-guides/track-task-progress/)
