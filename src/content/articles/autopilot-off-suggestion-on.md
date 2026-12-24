@@ -19,7 +19,7 @@ draft: false
 
 ---
 
-> **TL;DR:** Go to **Messages → Settings → Current Autopilot** and pick **Off**, **Suggestion** or **On**. Start with **Suggestion**: AI Co-Host drafts every reply and you decide what gets sent. You can also change the mode for one guest from the conversation itself.
+> **TL;DR:** Go to **Messages → Settings → Autopilot** and pick **Off**, **Suggestion** or **On**. Start with **Suggestion**: AI Co-Host drafts every reply and you decide what gets sent. You can also change the mode for one guest from the conversation itself.
 
 ---
 
@@ -41,10 +41,10 @@ Before you choose Suggestion or On, set up what AI Co-Host knows. See [Set Up Yo
 
 1. Go to **Messages** in the sidebar.
 2. Click the **Settings** tab at the top.
-3. Click **Current Autopilot** in the left menu.
+3. Click **Autopilot** in the left menu.
 4. Click **Off**, **Suggestion** or **On**.
 
-![The Autopilot settings page with the Off, Suggestion and On cards, the Response delay box and the Pause all automated guest messages switch](/screenshots/autopilot-off-suggestion-on/autopilot-mode.png)
+![The Autopilot settings page with the Off, Suggestion and On cards and the Response delay box](/screenshots/autopilot-off-suggestion-on/autopilot-mode.png)
 
 ### Response delay
 
@@ -85,7 +85,7 @@ This only changes that guest. Everyone else keeps your account-wide mode.
 
 ## Handing a Conversation to Your Team
 
-AI Co-Host passes a conversation to you when it can't answer confidently, or when a rule is set to **Avoid**. You can also do it yourself:
+AI Co-Host passes a conversation to you when it can't answer confidently, or when a rule is set to **Never**. You can also do it yourself:
 
 1. Open the conversation and click **Escalate**.
 2. Add a note so your team knows why.
@@ -99,8 +99,9 @@ SympleHost also spots conversations that look finished, for example when the gue
 
 ## Set How AI Co-Host Sounds
 
-On the same **Current Autopilot** page, the **AI Co-Host voice** card controls how replies sound:
+Go to **Messages → AI Co-Host → AI Co-Host voice** to control how replies sound:
 
+- **Speak as**: **Me (I)** writes as you, for example "I'll check and get back to you". **Us (we)** writes as your team.
 - **Tone**: Formal, Friendly or Casual.
 - **Enthusiasm**: Reserved, Warm or Enthusiastic.
 - **Says it is AI**: Never, Only if asked, or Always.
@@ -108,23 +109,23 @@ On the same **Current Autopilot** page, the **AI Co-Host voice** card controls h
 - **Let finished conversations end**: when the guest's question is answered, AI Co-Host stops instead of sending a filler reply like "You're welcome!"
 - **Written voice**: a description of how you write to guests. Click **Generate from my replies** to have SympleHost draft one from your past messages. Nothing changes until you click **Use this**.
 
-![The AI Co-Host voice card with Tone, Enthusiasm, Says it is AI, Hand-off message, Let finished conversations end and Written voice](/screenshots/autopilot-off-suggestion-on/co-host-voice.png)
+![The AI Co-Host voice page with Speak as, Tone, Enthusiasm, Says it is AI, Hand-off message, Let finished conversations end and Written voice](/screenshots/autopilot-off-suggestion-on/co-host-voice.png)
 
-💡 **Tip:** For anything more specific, like "never use emojis" or "sign off as The Ocean Stays Team", add a rule. See [Set Up Your AI Co-Host](/platform-guides/organise-ai-co-host-knowledge/).
+💡 **Tip:** For anything more specific, like "never use emojis" or "sign off as The Ocean Stays Team", add a **Writing style** rule. It gives you the most control over how replies start, sound and end. See [Set Up Your AI Co-Host](/platform-guides/organise-ai-co-host-knowledge/#see-the-difference-a-style-rule-makes).
 
 ---
 
 ## Pause Everything at Once
 
-**Pause all automated guest messages** (at the top of the Current Autopilot page) stops every automatic message to guests: scheduled messages, AI Co-Host's auto-replies, booking emails and balance collection.
+Need every automatic message to stop, for example during an emergency? Contact SympleHost support and we'll pause them for you: scheduled messages, AI Co-Host's auto-replies, booking emails and balance collection.
 
-- Nothing is cancelled. Queued messages are kept.
-- AI Co-Host keeps drafting replies for you to send yourself.
+- You'll see a notice across Messages while the pause is on.
 - You can still send messages yourself as normal.
+- When you're ready, contact support again to switch messages back on.
 
-When you switch it back off, messages that came due during the pause wait in **Scheduled messages → Outgoing messages**, so you can choose to send or dismiss each one.
+⚠️ **Important:** Scheduled messages that came due during the pause are **not** sent when messages are switched back on. Open **Scheduled messages → Outgoing messages**, check each one is still right for the guest, then send it or cancel it. Ask support about any booking or payment emails that were held back.
 
-Only the account owner, an admin or a manager can pause and resume.
+To stop only AI Co-Host's replies, set Autopilot to **Off** yourself.
 
 ---
 
@@ -134,7 +135,7 @@ Switch to **On** when:
 
 - You've been sending most drafts without editing them for a week or two
 - Your listing documents, General document and rules are complete
-- Sensitive topics like refunds, damage and complaints are set to **Avoid** or **Alert** in your rules
+- Sensitive topics like refunds, damage and complaints are set to **Never** or **Alert** in your rules
 
 You can switch back to **Suggestion** at any time.
 
@@ -144,7 +145,7 @@ You can switch back to **Suggestion** at any time.
 
 ### AI Co-Host isn't drafting or replying at all
 
-Check three things: the mode in **Current Autopilot** isn't **Off**, the conversation's own **Autopilot** isn't set to **Off**, and **Pause all automated guest messages** is switched off.
+Check three things: the mode in **Autopilot** isn't **Off**, the conversation's own **Autopilot** isn't set to **Off**, and there is no "paused" notice across the top of Messages.
 
 ### AI Co-Host replies on its own, but I only wanted drafts
 
@@ -165,3 +166,13 @@ Fix the knowledge, not just the draft. Check the listing's document, your Genera
 - [Set Up Your AI Co-Host: Knowledge Base, Documents, Rules and Testing](/platform-guides/organise-ai-co-host-knowledge/)
 - [Autopilot, Automated Messages, and AI Co-Host: What Each One Does](/platform-guides/setting-up-autopilot/)
 - [Using Messages: the unified guest inbox](/platform-guides/inbox-communicate-with-guests/)
+
+## Watch How It Works
+
+About 1 minute, with sound.
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-5-suggestions.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-5-suggestions.mp4" type="video/mp4" />
+</video>
+
+This is part 5 of 7. [Watch the full AI Co-Host setup](/videos/ai-co-host-full-guide/).

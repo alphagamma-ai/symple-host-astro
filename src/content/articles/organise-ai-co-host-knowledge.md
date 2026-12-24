@@ -19,6 +19,8 @@ draft: false
 
 ---
 
+> 🎬 **Prefer to watch?** [See the whole setup on video](#watch-the-whole-setup), or one short part at a time.
+
 > **TL;DR:** Put instructions (how AI Co-Host should write and behave) in **Rules**. Put facts about a listing in **one document on that listing**. Put facts that are the same for every listing in **one document on General**. Then test your setup in the **Test** tab.
 
 ---
@@ -175,7 +177,7 @@ Cancellation: free up to 30 days before arrival; 50% after that.
 
 Rules tell AI Co-Host how to write and what it may or may not do: tone, style, pricing approvals and when to pass a question to your team.
 
-By default, AI Co-Host speaks as your team ("we") and keeps replies to one or two sentences. Your own style rules always take priority, so only write rules for what you want done differently.
+By default, AI Co-Host writes as you ("I"). To make it write as your team ("we"), go to **AI Co-Host → AI Co-Host voice** and change **Speak as** to **Us (we)**. It keeps replies to one or two sentences. Your own style rules always take priority, so only write rules for what you want done differently.
 
 1. Open the **General** card if the rule should apply to every listing. Open a listing's card if it applies to that listing only.
 2. Click the **Rules** tab, then **Add topic**.
@@ -186,14 +188,14 @@ By default, AI Co-Host speaks as your team ("we") and keeps replies to one or tw
 4. Under **How should AI Co-Host handle this?**, choose:
    - **Respond**: AI Co-Host answers on its own, using your knowledge.
    - **Alert**: AI Co-Host can answer briefly, and the conversation also comes to you.
-   - **Avoid**: AI Co-Host doesn't answer and hands the guest to your team.
+   - **Never**: AI Co-Host doesn't answer and hands the guest to your team.
 5. Click **Save**.
 
-![The New topic panel with the Topic name, the Respond, Alert and Avoid options, and Save](/screenshots/organise-ai-co-host-knowledge/new-topic-drawer.png)
+![The New topic panel with the Topic name, the Respond, Alert and Never options, and Save](/screenshots/organise-ai-co-host-knowledge/new-topic-drawer.png)
 
 6. Back in the list, click the topic's name and write your instructions in **Guidance — how AI Co-Host should behave**, in plain sentences. Click **Update rule**.
 
-In the rules list, these choices show as **Answers freely** (Respond), **Asks you first** (Alert) and **Never** (Avoid). Despite its label, Alert does not hold the reply. If your knowledge covers the question, AI Co-Host answers briefly and flags the conversation to you at the same time. If you want AI Co-Host to say nothing until you've replied, use Avoid. Click a rule's setting to change it at any time.
+In the rules list, these choices show as **Answers freely** (Respond), **Answers & alerts you** (Alert) and **Never**. Alert does not hold the reply. If your knowledge covers the question, AI Co-Host answers briefly and flags the conversation to you at the same time. If you want AI Co-Host to say nothing until you've replied, use Never. Click a rule's setting to change it at any time. Use the switch on the right to turn a rule off without losing it.
 
 **Keep each rule short.** AI Co-Host reads only the first **4,000 characters** of a rule. A counter appears as you get close, and you can't save a rule that's over the limit. You can add as many rules as you need, and all of them apply, so split long instructions into several focused rules. For example:
 
@@ -204,9 +206,21 @@ In the rules list, these choices show as **Answers freely** (Respond), **Asks yo
 
 **General rules and listing rules both apply.** In a conversation about Ocean Villa, AI Co-Host follows every General rule and every Ocean Villa rule together. If a General rule and a listing rule on the same topic disagree, there's no automatic winner, and replies can go either way. So don't create the same topic twice. Keep the rule on General, and for a listing that's different, add a separate listing rule that says so plainly, for example a topic "Pets – Garden Villa" with "At Garden Villa only, small dogs are welcome for USD 20 per night."
 
-**Saved reply.** A rule set to **Respond** can also have a **Saved reply (sent verbatim, optional)**. When the rule applies, AI Co-Host sends that text word for word instead of writing its own. Use it when the exact wording matters, such as a fixed "no" to a request you never allow. To add one, save the topic first, then click its name in the rules list. The New topic panel doesn't have this field. A saved reply is ignored on rules set to Alert or Avoid. For those, put the wording you want in the guidance instead.
+**Saved reply.** A rule set to **Respond** can also have a **Saved reply (sent verbatim, optional)**. When the rule applies, AI Co-Host sends that text word for word instead of writing its own. Use it when the exact wording matters, such as a fixed "no" to a request you never allow. To add one, save the topic first, then click its name in the rules list. The New topic panel doesn't have this field. A saved reply is ignored on rules set to Alert or Never. For those, put the wording you want in the guidance instead.
 
 ❌ Don't paste a whole manual into a rule. Facts belong in your documents (Steps 3 and 4).
+
+### See the difference a style rule makes
+
+These are real answers from the **Test** tab to the same question: "Hi! What time can we check in?"
+
+| Writing style rule | AI Co-Host's reply |
+| --- | --- |
+| **None** | Check-in at Bondi Beach Apartment is from 3:00 PM. |
+| **Friendly:** Start every reply with "Hey there!" Sound warm and cheerful. Use one emoji. End with "Team Coastline". | Hey there! Check-in at Bondi Beach Apartment is 15:00. 🌊 Team Coastline |
+| **Formal:** Start every reply with "Dear guest,". Be formal and polite. No emojis. End with "Kind regards, Coastline Stays". | Dear guest, Check-in at Bondi Beach Apartment is from 15:00. Kind regards, Coastline Stays |
+
+Be exact about how a reply should start, how it should sound, and how it should end.
 
 ### Example rules you can copy
 
@@ -238,7 +252,7 @@ Never offer a discount, free night, upgrade or refund yourself.
 If a guest asks for a lower price, say the team will check and reply shortly.
 ```
 
-**Topic: Hand to the team** · set to **Avoid**
+**Topic: Hand to the team** · set to **Never**
 
 ```text
 Hand the conversation to the team for: refunds and cancellations,
@@ -258,7 +272,7 @@ say politely that we can't accommodate pets. Don't offer to check with the team.
 - For a firm no, untick **Pets allowed** (and the other house rules) in the listing's details. If you want the wording controlled, add a rule that says what to tell the guest, for example "If a guest asks to bring a pet, say politely that pets aren't allowed at any of our villas. Don't offer to check with the team."
 - If the real policy is "usually no, but we sometimes allow it", say that in a rule: "Tell the guest pets aren't usually allowed and that the team will confirm." Set the rule to **Alert** so the conversation comes to you. Otherwise AI Co-Host will simply say no.
 
-💡 **Tip:** Choose the setting to match how much you trust AI Co-Host on that topic. **Respond** means it replies on its own. **Alert** means the conversation also comes to you. **Avoid** means AI Co-Host doesn't answer and hands the guest straight to your team.
+💡 **Tip:** Choose the setting to match how much you trust AI Co-Host on that topic. **Respond** means it replies on its own. **Alert** means the conversation also comes to you. **Never** means AI Co-Host doesn't answer and hands the guest straight to your team.
 
 ---
 
@@ -278,7 +292,7 @@ To correct a Test answer, click **Fix this**, type the right answer the way you'
 
 Nothing in the Test tab is sent to real guests.
 
-Once the answers look right, choose how AI Co-Host replies to real guests in **Messages → Settings → Current Autopilot**: **Off**, **Suggestion** (it drafts, you send) or **On** (it replies on its own). We suggest starting with **Suggestion**.
+Once the answers look right, choose how AI Co-Host replies to real guests in **Messages → Settings → Autopilot**: **Off**, **Suggestion** (it drafts, you send) or **On** (it replies on its own). We suggest starting with **Suggestion**.
 
 ---
 
@@ -305,7 +319,7 @@ Once the answers look right, choose how AI Co-Host replies to real guests in **M
 
   These are often where outdated answers come from. Read them once, and pause any that are wrong. Basic listing settings are always read straight from the listing, even if you pause its source: check-in and check-out times, house rules (pets, smoking, parties, children) and amenities. To change those, edit the listing itself.
 
-- **Clean up after reorganising.** Once your new documents are in, pause or remove the old uploads they replace. You can't pause or delete a rule yet. To retire one, click its name and replace its guidance with the new, short version, or change its setting. A rule created by the **Train AI Co-Host** chat can be turned off with **Revert**, under "Saved from Train AI Co-Host". A turned-off rule shows crossed out.
+- **Clean up after reorganising.** Once your new documents are in, pause or remove the old uploads they replace. To pause a rule, turn off its switch in the rules list. To change one, click the pencil. To remove one for good, click the bin. A rule created by the **Train AI Co-Host** chat can be turned off with **Revert**, under "Saved from Train AI Co-Host". A turned-off rule shows crossed out.
 
 ---
 
@@ -346,3 +360,57 @@ Both apply in that listing's conversations, and neither automatically wins. Keep
 - [Set Up AI Co-Host for Guest Questions](/platform-guides/set-up-ai-co-host-for-guest-questions/)
 - [Autopilot, Automated Messages, and AI Co-Host: What Each One Does](/platform-guides/setting-up-autopilot/)
 - [Using Messages: the unified guest inbox](/platform-guides/inbox-communicate-with-guests/)
+
+## Watch the Whole Setup
+
+All seven parts in one video, about 9 minutes, with sound.
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-full-guide.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-full-guide.mp4" type="video/mp4" />
+</video>
+
+### Watch One Part at a Time
+
+Each part is about 1 to 2 minutes.
+
+**Part 1: The Knowledge Base**
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-1-knowledge-base.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-1-knowledge-base.mp4" type="video/mp4" />
+</video>
+
+**Part 2: The rules**
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-2-rules.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-2-rules.mp4" type="video/mp4" />
+</video>
+
+**Part 3: Its voice**
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-3-voice.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-3-voice.mp4" type="video/mp4" />
+</video>
+
+**Part 4: WhatsApp, Instagram and Facebook**
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-4-guest-channels.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-4-guest-channels.mp4" type="video/mp4" />
+</video>
+
+**Part 5: Check its suggestions**
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-5-suggestions.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-5-suggestions.mp4" type="video/mp4" />
+</video>
+
+**Part 6: Keep training it**
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-6-keep-training.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-6-keep-training.mp4" type="video/mp4" />
+</video>
+
+**Part 7: Scheduled messages**
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-7-scheduled-messages.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-7-scheduled-messages.mp4" type="video/mp4" />
+</video>

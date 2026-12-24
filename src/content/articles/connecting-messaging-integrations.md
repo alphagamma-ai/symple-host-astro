@@ -417,3 +417,13 @@ You can revoke at the Meta level too:
 - [Set Up Your AI Co-Host](/platform-guides/organise-ai-co-host-knowledge/)
 - [Using Messages: the unified guest inbox](/platform-guides/inbox-communicate-with-guests/)
 - [Welcome to SympleHost](/getting-started/welcome-to-symplehost/)
+
+## Watch How It Works
+
+About 1 minute, with sound.
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-4-guest-channels.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-4-guest-channels.mp4" type="video/mp4" />
+</video>
+
+This is part 4 of 7. [Watch the full AI Co-Host setup](/videos/ai-co-host-full-guide/).

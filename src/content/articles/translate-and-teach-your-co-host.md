@@ -138,3 +138,13 @@ These buttons appear under replies AI Co-Host sent. They don't appear under mess
 - [Set Up Your AI Co-Host: Knowledge Base, Documents, Rules and Testing](/platform-guides/organise-ai-co-host-knowledge/)
 - [Using Messages: the unified guest inbox](/platform-guides/inbox-communicate-with-guests/)
 - [Autopilot, Automated Messages, and AI Co-Host: What Each One Does](/platform-guides/setting-up-autopilot/)
+
+## Watch How It Works
+
+About 1 minute, with sound.
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-6-keep-training.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-6-keep-training.mp4" type="video/mp4" />
+</video>
+
+This is part 6 of 7. [Watch the full AI Co-Host setup](/videos/ai-co-host-full-guide/).
