@@ -182,7 +182,7 @@ The message page says why: you cancelled it, the automation was switched off, th
 
 ### Nothing is sending at all
 
-Check that the automation is switched on, and that **Pause all automated guest messages** is off in **Messages → Settings → Current Autopilot**. Automated messages also stop if your subscription or trial has ended.
+Check that the automation is switched on, and that there is no "paused" notice across the top of Messages. Automated messages also stop if your subscription or trial has ended.
 
 ### The timing looks wrong
 
@@ -200,3 +200,13 @@ Check **before** vs **after** in the **When** step. "24 hours before check-in" a
 - [Autopilot, Automated Messages, and AI Co-Host: What Each One Does](/platform-guides/setting-up-autopilot/)
 - [Connecting Messaging Integrations](/platform-guides/connecting-messaging-integrations/)
 - [Why Airbnb Shows the Listing Owner's Name on Replies Sent from SympleHost](/platform-guides/airbnb-replies-show-listing-owner-name/)
+
+## Watch How It Works
+
+About 1 and a half minutes, with sound.
+
+<video controls preload="none" poster="/uploads/ai-co-host-videos/ai-co-host-7-scheduled-messages.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/ai-co-host-7-scheduled-messages.mp4" type="video/mp4" />
+</video>
+
+This is part 7 of 7. [Watch the full AI Co-Host setup](/videos/ai-co-host-full-guide/).

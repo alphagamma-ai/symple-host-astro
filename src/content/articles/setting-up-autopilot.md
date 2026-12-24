@@ -34,7 +34,7 @@ Use **Automated Messages** for communication you already know should happen. Use
 
 Autopilot controls the default behavior for AI replies in **Messages**.
 
-Open **Messages → Settings → Current Autopilot** to choose one of three modes:
+Open **Messages → Settings → Autopilot** to choose one of three modes:
 
 | Mode | What happens |
 | --- | --- |

@@ -6,6 +6,7 @@ export const VIDEO_SECTIONS = [
   { id: 'getting-started', title: 'Getting started' },
   { id: 'listings-and-calendar', title: 'Listings, calendar and pricing' },
   { id: 'reservations-and-guests', title: 'Reservations and guests' },
+  { id: 'ai-co-host', title: 'AI Co-Host' },
   { id: 'direct-bookings', title: 'Direct bookings and services' },
   { id: 'payments', title: 'Payments and finance' },
   { id: 'team-and-owners', title: 'Team and owners' },

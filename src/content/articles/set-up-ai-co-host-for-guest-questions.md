@@ -123,11 +123,11 @@ Examples:
 - "If the guest reports a safety issue, apologize, ask for their current location, and escalate immediately."
 - "For early check-in, say it may be possible but must be confirmed by the team."
 
-Each rule is set to **Respond**, **Alert** or **Avoid**. See [Set Up Your AI Co-Host](/platform-guides/organise-ai-co-host-knowledge/), Step 5.
+Each rule is set to **Respond**, **Alert** or **Never**. See [Set Up Your AI Co-Host](/platform-guides/organise-ai-co-host-knowledge/), Step 5.
 
 ## Configure How AI Co-Host Sounds
 
-How AI Co-Host sounds is set in the AI Co-Host voice card under **Messages → Settings**. See [Autopilot: Choose Off, Suggestion or On](/platform-guides/autopilot-off-suggestion-on/).
+How AI Co-Host sounds is set in **Messages → AI Co-Host → AI Co-Host voice**. See [Autopilot: Choose Off, Suggestion or On](/platform-guides/autopilot-off-suggestion-on/).
 
 ## Test Before Going Live
 
@@ -184,7 +184,7 @@ Check the knowledge scope. The answer may have been added to one property when i
 
 ### AI Co-Host should not answer a topic
 
-Add a rule for that topic set to **Avoid**, so AI Co-Host doesn't answer and hands the guest to your team.
+Add a rule for that topic set to **Never**, so AI Co-Host doesn't answer and hands the guest to your team.
 
 ### AI Co-Host is trained but not replying live
 

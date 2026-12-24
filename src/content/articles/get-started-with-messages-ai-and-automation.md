@@ -47,9 +47,9 @@ Everything lives under **Messages** in the sidebar, in four tabs:
 | Tab | What it's for |
 | --- | --- |
 | **Messages** | The inbox: every guest conversation from every channel, in one list |
-| **AI Co-Host** | What your AI assistant knows, its rules, testing, and questions it handed to you |
+| **AI Co-Host** | What your AI assistant knows, its rules, its voice, testing, and questions it handed to you |
 | **Scheduled messages** | Messages that go out on their own, like check-in details and review requests |
-| **Settings** | Autopilot mode, AI Co-Host voice, and your connected channels |
+| **Settings** | Autopilot mode and your connected channels |
 
 Think of it like a front desk. The inbox is the desk, AI Co-Host is the assistant who answers questions, scheduled messages are the reminders that go out on time, and Autopilot decides how much the assistant can do without asking you.
 
@@ -99,7 +99,7 @@ Once connected, open the **Messages** tab and check that conversations are arriv
 
 **What you'll do:** Decide how AI Co-Host replies to real guests: **Off**, **Suggestion** (it drafts, you send) or **On** (it replies on its own). Set how AI Co-Host sounds, and learn how to change the mode for one guest.
 
-**Where:** **Messages → Settings → Current Autopilot**
+**Where:** **Messages → Settings → Autopilot** for the mode, and **Messages → AI Co-Host → AI Co-Host voice** for how it sounds
 
 **Time:** 5 minutes
 
@@ -140,7 +140,7 @@ Once connected, open the **Messages** tab and check that conversations are arriv
 - Putting instructions like "always be formal" in a document instead of a rule
 - Uploading the same document on General and every listing
 - Switching on many scheduled messages at once without checking **Outgoing messages**
-- Letting AI Co-Host handle refunds, damage or complaints without a rule set to **Avoid** or **Alert**
+- Letting AI Co-Host handle refunds, damage or complaints without a rule set to **Never** or **Alert**
 - Creating the same rule topic on General and on a listing with different instructions
 - Uploading a new version of a document without pausing the old one
 
