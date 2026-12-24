@@ -143,6 +143,7 @@ Open the task detail from **Operations** and review the checklist progress, uplo
 
 ## Related Articles
 
+- [Set Up Housekeeping from Start to Finish](/platform-guides/set-up-housekeeping/)
 - [Create and Assign Tasks in Operations](/platform-guides/create-and-assign-tasks/)
 - [Track Task Progress and Completions](/platform-guides/track-task-progress/)
 - [Create Task Templates and Operational Checklists](/platform-guides/create-task-templates-and-checklists/)
@@ -150,3 +151,11 @@ Open the task detail from **Operations** and review the checklist progress, uplo
 - [Manage Operations Expenses and Owner Approvals](/platform-guides/manage-operations-expenses-and-owner-approvals/)
 - [How to Add Team Members & Assign Roles](/getting-started/add-team-members-and-roles/)
 - [Let Workforce Staff See the Calendar Without Changing It](/platform-guides/give-workforce-staff-a-view-only-calendar/)
+
+## Watch: Set Up Housekeeping
+
+About 3 and a half minutes, with sound. It covers adding a cleaner, choosing their access, checklists, assigning jobs and automations.
+
+<video controls preload="metadata" poster="/uploads/set-up-housekeeping/poster.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/set-up-housekeeping.mp4" type="video/mp4" />
+</video>

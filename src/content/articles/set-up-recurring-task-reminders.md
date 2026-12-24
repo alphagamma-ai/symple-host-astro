@@ -146,6 +146,7 @@ This article is for Operations tasks. For guest messages, use [Set Up Automated 
 
 ## Related Articles
 
+- [Set Up Housekeeping from Start to Finish](/platform-guides/set-up-housekeeping/)
 - [Operations Module Overview](/platform-guides/operations-module-overview/)
 - [Create and Assign Tasks in Operations](/platform-guides/create-and-assign-tasks/)
 - [Create Task Templates and Operational Checklists](/platform-guides/create-task-templates-and-checklists/)

@@ -99,6 +99,7 @@ Operations is for staff work and internal workflows. It is not the same as guest
 
 ## Related Articles
 
+- [Set Up Housekeeping from Start to Finish](/platform-guides/set-up-housekeeping/)
 - [Create and Assign Tasks in Operations](/platform-guides/create-and-assign-tasks/)
 - [Create Task Templates and Operational Checklists](/platform-guides/create-task-templates-and-checklists/)
 - [Set Up Operations Automations and Task Reminders](/platform-guides/set-up-recurring-task-reminders/)
