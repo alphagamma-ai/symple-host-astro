@@ -40,7 +40,7 @@ You start on **Overview**. Choose your **Period** first, because every number on
 
 | Number | What it tells you |
 | --- | --- |
-| **Revenue** | What your stays and services earned. Cancelled stays are left out |
+| **Revenue** | What your stays and services earned. Cancelled stays are left out, except for any payout you kept from the booking site |
 | **Costs** | What you spent: your expenses, booking site commissions and other running costs |
 | **ADR** | Average daily rate: what you earn for each booked night |
 | **Occupancy Rate** | The share of your available nights that were booked |
