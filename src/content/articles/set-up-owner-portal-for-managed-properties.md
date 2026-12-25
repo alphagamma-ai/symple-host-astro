@@ -217,6 +217,7 @@ Check the property's commission percent in **Listings → Property → Settings*
 
 ## Related Articles
 
+- [Read Your Financial Reports and Build an AI Report](/platform-guides/financial-reports-and-ai-reports/)
 - [Create Tasks, Templates, and Operational Checklists](/platform-guides/create-and-assign-tasks/)
 - [How to Track Task Progress & Completion](/platform-guides/track-task-progress/)
 - [Managing Partial Payments and Deposits](/platform-guides/partial-payments-and-deposits/)

@@ -77,7 +77,7 @@ Yes, once Stripe is connected. Guests can pay through your direct booking websit
 Go to **Settings → Transactions** for a full list. You can also see recent payment activity on the **Overview** dashboard.
 
 ### How do I view financial reports?
-Go to **Settings → Financial Report** for revenue reporting and financial summaries.
+Open **Financial Reports** from the menu on the left. See [Read Your Financial Reports and Build an AI Report](/platform-guides/financial-reports-and-ai-reports/).
 
 ### How do I manage my subscription to SympleHost?
 Go to **Settings → Billing** to view your current plan, upgrade, or manage your billing details.
