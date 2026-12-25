@@ -136,6 +136,7 @@ Your role may not allow expense management. Ask an account admin or owner to rev
 
 ## Related Articles
 
+- [Read Your Financial Reports and Build an AI Report](/platform-guides/financial-reports-and-ai-reports/)
 - [Operations Module Overview](/platform-guides/operations-module-overview/)
 - [Create and Assign Tasks in Operations](/platform-guides/create-and-assign-tasks/)
 - [Create Task Templates and Operational Checklists](/platform-guides/create-task-templates-and-checklists/)
