@@ -175,5 +175,10 @@
   "/id/platform-guides/translate-and-teach-concierge": "/id/platform-guides/translate-and-teach-your-co-host/",
   "/reviews": "/platform-guides/reviews-how-they-arrive-statuses-and-replying/",
   "/jp/reviews": "/jp/platform-guides/reviews-how-they-arrive-statuses-and-replying/",
-  "/id/reviews": "/id/platform-guides/reviews-how-they-arrive-statuses-and-replying/"
+  "/id/reviews": "/id/platform-guides/reviews-how-they-arrive-statuses-and-replying/",
+  "/videos/team-ops": "/platform-guides/set-up-housekeeping/",
+  "/videos/financial-report": "/platform-guides/financial-reports-and-ai-reports/",
+  "/videos/customers-and-reviews": "/platform-guides/reviews-how-they-arrive-statuses-and-replying/",
+  "/videos/settings-and-integrations": "/getting-started/navigating-symplehost/",
+  "/videos/services": "/platform-guides/creating-and-managing-services/"
 }
