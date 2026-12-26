@@ -158,4 +158,3 @@ If a review arrives before its reservation has been imported or matched, it show
 - [Why Airbnb Shows the Listing Owner's Name on Replies Sent from SympleHost](/platform-guides/airbnb-replies-show-listing-owner-name/)
 - [Integrations, Channels, Reviews & Troubleshooting FAQs](/platform-guides/faqs-integrations-and-troubleshooting/)
 - [Turn Guest Reviews Into Bookings: A Vacation Rental Host's Guide](/articles/guest-reviews-to-bookings/)
-- [Video: Customers and Reviews](/videos/customers-and-reviews/)
