@@ -9,7 +9,7 @@ tags:
   - Roles
   - Permissions
   - Setup
-date: '2026-10-11'
+date: '2026-12-27'
 draft: false
 ---
 
@@ -30,7 +30,7 @@ When **Platform access** is turned on, you choose what the person does:
 * **Booking Coordinator** — Handle bookings and guest inquiries.
 * **Property Owner** — External partner who owns one or more listings — full visibility on their listings, no platform admin. See [Set Up the Owner Portal for Managed Properties](/platform-guides/set-up-owner-portal-for-managed-properties/).
 
-**Tip:** The **Account Owner** (that's you, if you created the account) has full access that can't be restricted. Only Account Admins can manage team members.
+**Tip:** The **Account Owner** (that's you, if you created the account) has full access that can't be restricted. Only the Account Owner and Account Admins can manage team members.
 
 ***
 
@@ -51,10 +51,10 @@ Prefer a quick demo? Watch [Invite Team Members](/videos/invite-team-members/) (
 
 1. Click your **profile photo or name** in the top right, then choose **Settings**.
 2. Click **Team Members**.
-3. Add a new member. The **Add a team member** page opens.
+3. Click **Invite member**. The **Add a team member** page opens.
 4. Fill in their **Basic Information**: **Full Name**, **Email Address**, and **Phone Number**.
 5. Under **What do they get?**, turn on **Platform access**, **Workforce portal**, or both:
-   * **Platform access** — under **What do they do?**, pick **Account Admin**, **Account Manager**, **Booking Coordinator**, or **Property Owner**, then click **Done**.
+   * **Platform access** — under **What do they do?**, pick **Account Admin**, **Account Manager**, **Booking Coordinator**, or **Property Owner**. If they are not an admin, turn on what they need under **What can they see?** and **What can they change?** Everything is off until you turn it on. Then click **Done**.
    * **Workforce portal** — under **What work do they do?**, pick the work type(s), then click **Done**.
 
    ![Add a team member page with Platform access turned on, showing the four roles](/screenshots/add-team-members-and-roles/add-team-member-platform-access.png)
@@ -62,7 +62,8 @@ Prefer a quick demo? Watch [Invite Team Members](/videos/invite-team-members/) (
    ![Add a team member page with Workforce portal turned on, showing work types](/screenshots/add-team-members-and-roles/add-team-member-workforce-portal.png)
 6. Under **Team chat access**, turn on **Allow access to team chat** if this member should message eligible teammates and join internal channels.
 7. Under **Which properties?**, choose **All properties** or **Only the ones I choose**.
-8. Finish the form and save.
+8. Under **Which modules?**, choose all modules or only some.
+9. Click **Save & send verification email** to invite them now. To invite them later, click **Save as inactive**.
 
 ***
 
@@ -73,29 +74,31 @@ Prefer a quick demo? Watch [Invite Team Members](/videos/invite-team-members/) (
 Go to **Settings → Team Members** to see everyone on your team. Each member shows:
 
 * **Name and email**
-* **Role** — displayed as a badge
-* **Status** — "Active" (green) or "Invited" (yellow, waiting for them to accept)
-* **Last login** — when they last accessed the account
+* **Platform access** — their role
+* **Workforce duty** — the work they do, if any
+* **Status** — **Active**, **Invited** (waiting for them to accept), **Inactive** or **Archived**
+
+Click a member to see more, including when they were last active.
 
 ### Editing a Team Member
 
-1. Click the **Edit** button (pencil icon) next to the member's name.
-2. You can update their:
-   * Name
-   * Phone number
-   * Role
-   * Status (active or inactive)
-3. Click **Save**.
+1. Open the three-dot menu next to the member and choose **Edit member**.
+2. Change their details, role, properties or access.
+3. Click **Save changes**.
+
+To change only their email address, click the pencil icon. To change their status, click the status in the list.
 
 **Important:** Changing someone's role takes effect immediately — they'll see different options in the sidebar the next time they load the page.
 
 ### Resending an Invitation
 
-If a team member hasn't accepted their invitation, click the **Resend Invitation** button next to their name. They'll get a fresh email with a new activation link.
+If a team member hasn't accepted their invitation, open the three-dot menu and choose **Resend invitation**. They get a new email, and the old link stops working.
 
 ### Removing a Team Member
 
-Click the **Delete** button (trash icon) next to the member. This removes their access entirely. They won't be able to log in anymore, but any bookings or actions they made will remain in the system.
+Open the three-dot menu and choose **Archive member**. They can't sign in, and they no longer show in your lists. Their history stays. You can restore them later from the **Archived** filter.
+
+**Remove member** deletes them for good. It only works if nothing is linked to them, such as bookings or tasks.
 
 ***
 
@@ -107,7 +110,7 @@ Team management is only available to the **Account Owner** and **Account Admins*
 
 ### My team member says the invitation email never arrived
 
-Check that the email address was entered correctly. Ask them to check their spam/junk folder. If it's still missing, click **Resend Invitation** from the members list.
+Check that the email address was entered correctly. Ask them to check their spam/junk folder. If it's still missing, choose **Resend invitation** from the three-dot menu.
 
 ### A team member can see things they shouldn't
 
@@ -115,11 +118,11 @@ Check their role — they may have been assigned a broader role than intended. E
 
 ### I want to temporarily disable someone's access without deleting them
 
-Edit the team member and set their status to **inactive**. This prevents them from logging in while keeping their profile in the system. You can reactivate them later.
+Click their status in the list and choose **Deactivate**. This signs them out and blocks sign-in. Choose **Reactivate** to let them back in.
 
 ***
 
-Related Articles
+## Related Articles
 
 * [Adding a Listing Manually](/getting-started/adding-a-listing-manually/)
 * [How to Manage Bookings & Your Calendar](/platform-guides/manage-bookings-and-calendar/)

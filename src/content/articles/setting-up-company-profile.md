@@ -1,6 +1,6 @@
 ---
 title: Setting Up Your Company Profile
-description: Configure your business name, country, currency, timezone, and display preferences so everything in SympleHost works correctly for your location.
+description: Set your workspace name, logo, country, currency and timezone, and add the legal and tax details used on your invoices.
 category: getting-started
 section: Set up your account
 sectionOrder: 2
@@ -8,92 +8,73 @@ tags:
   - Settings
   - Company
   - Setup
-date: '2026-04-13'
+date: '2026-12-27'
 draft: false
 ---
 
-## Why This Matters
+Your company profile has two parts. **General** controls how SympleHost looks and which currency and timezone it uses. **Company** has your legal and tax details.
 
-Your company profile controls how dates, times, currencies, and prices appear across your entire account — in your dashboard, on booking confirmations, and on your direct booking website. Getting these settings right early saves you from confusing mismatches later.
+Only an Account Owner or Account Admin can change these.
 
----
+## Set Your Name and Logo
 
-## How to Update Your Company Profile
-
-### Setting Your Workspace Name & Logo
-
-1. Click your **profile photo or name** in the top right, then choose **Settings**.
+1. Click your name in the top right, then **Settings**.
 2. Click **General**.
-3. In the **Workspace Branding** section, you'll see your **Workspace Name** — this is the name your team sees when they log in.
-4. Click **Edit** (top right) to make changes.
-5. Update the **Workspace Name** if needed.
-6. To add or change your **Logo**, click the upload area and select an image (JPG or PNG).
-7. Click **Save**.
+3. In **Workspace Branding**, click **Edit Settings**.
+4. Change the **Workspace Name**. It appears in the app and in emails.
+5. Upload your **Workspace Logo**. Use a square image, at least 256 × 256 pixels and up to 10 MB.
+6. Click **Save Changes**.
 
-![The Workspace Branding section in edit mode, showing the name field and logo upload area](/screenshots/setting-up-company-profile/workspace-branding.png)
+![General settings, with Workspace Branding and Edit Settings](/uploads/getting-started/general-settings.webp)
 
-💡 **Tip:** Your logo appears in your workspace and may be used on your direct booking website and guest-facing pages. Use a clear, high-resolution image.
+## Set Your Country, Currency and Time
 
----
+On the same page, find **Regional Settings**.
 
-### Configuring Regional Settings
+| Setting | What it does |
+|---|---|
+| **Country** | Sets your currency |
+| **Currency** | Shown on prices. It follows your country, so you can't change it here |
+| **Timezone** | Used for booking times and notifications |
+| **Date Format** and **Time Format** | How dates and times are shown |
+| **Week Starts On** | The first day of the week in calendars |
 
-These settings affect how dates, times, and currency are displayed everywhere in your account.
+⚠️ **Do this before you set prices.** If you change the country later, your currency changes too. Check the prices of every property afterwards.
 
-1. On the same **Settings → General** page, scroll to the **Regional Settings** section.
-2. Click **Edit** to enter edit mode.
-3. Set the following:
+## Add Your Legal and Tax Details
 
-| Setting | What It Does | Options |
-|---------|-------------|---------|
-| **Country** | Determines your currency and local defaults | Select from the dropdown |
-| **Currency** | How prices are displayed (auto-set from country) | Read-only — changes when you change country |
-| **Timezone** | Used for booking times, check-in/out, and notifications | Select from the full timezone list |
-| **Date Format** | How dates appear across the platform | MM/DD/YYYY, DD/MM/YYYY, or YYYY-MM-DD |
-| **Time Format** | 12-hour or 24-hour clock | 12h or 24h |
-| **Week Starts On** | How calendars display the first day of the week | Sunday or Monday |
+1. Go to **Settings** → **Company**.
+2. Click **Edit Details**.
+3. Add your business type, legal name, tax ID and business address. Fields marked * are required.
+4. Add a **Trading Name** if guests know you by a different name.
+5. Add your support phone and email, and a **Billing Email** if someone else handles your invoices.
+6. Save your changes.
 
-4. Click **Save** when you're done.
+![Company Details, with legal name, tax ID and trading name](/uploads/getting-started/company-details.webp)
 
-⚠️ **Important:** Changing your country will change your currency. If you've already set up pricing for your listings, double-check that the new currency is correct before saving.
+## Other Useful Settings in General
 
----
+You don't need these on your first day, but it helps to know they are here:
 
-### Updating Company Details
+- **Support Access:** lets our team open your account to help you. You can turn it off at any time.
+- **Owner financial visibility:** choose if property owners see their payout figures in the Owner Portal.
+- **Stays across two months:** choose how reports count a stay that starts in one month and ends in the next.
+- **Auto-translate guest messages and reviews:** read guest messages in your own language.
+- **Email the stay invoice after check-out:** sends direct-booking guests their invoice the next morning.
 
-For your legal business information:
+⚠️ **Stays across two months** and **Cancellation payouts** recalculate past owner statements too, including ones you already sent. Check with your accountant before you change them.
 
-1. Go to **Settings → Company**.
-2. Update your **Legal Name** and **Business Name** as needed.
-3. Click **Save**.
+## Common Problems
 
-Your legal name is used for invoicing and official documents. Your business name is the friendly name shown in your workspace.
+**My currency is wrong.** Change your **Country** in **Settings** → **General**. Then check your prices.
 
----
+**Booking times look wrong.** Check your **Timezone** in **Settings** → **General**. Each property also has its own timezone, so check that too.
 
-### Managing Support Access
-
-At the bottom of the **Settings → General** page, you'll find a **Support Access** toggle. This controls whether the SympleHost support team can access your account to help troubleshoot issues.
-
-- **Enabled** — the support team can view your account data to help resolve issues faster.
-- **Disabled** — no one outside your team can access your account.
-
-You can enable or revoke this at any time.
-
----
-
-## Troubleshooting
-
-### I picked the wrong country and my currency is incorrect
-Go to **Settings → General**, click **Edit**, change your **Country** to the correct one, and click **Save**. The currency will update automatically. Then review your listing pricing to make sure the amounts still make sense in the new currency.
-
-### My timezone seems off — booking times don't match
-Go to **Settings → General** and check your **Timezone** setting. If you're in a different timezone than what was auto-detected during onboarding, update it here. This affects how check-in times, notifications, and calendar events are displayed.
-
----
+**I can't edit anything.** Ask your Account Owner or an Account Admin.
 
 ## Related Articles
 
 - [Creating Your Account & Workspace](/getting-started/creating-your-account/)
-- [Welcome to SympleHost](/getting-started/welcome-to-symplehost/)
+- [Your First 24 Hours in SympleHost](/getting-started/your-first-24-hours-in-symplehost/)
+- [How to Download Your Invoices and Receipts](/getting-started/download-invoices-and-receipts/)
 - [How to Set Up Your Pricing & Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/)

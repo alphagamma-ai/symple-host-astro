@@ -1,6 +1,6 @@
 ---
 title: How to Manage Airbnb-Specific Discounts
-description: Discounts and promotions you set inside Airbnb, such as the Top-rated guests discount, are not affected by SympleHost. Keep managing them in Airbnb and check the final guest price.
+description: Some Airbnb promotions can be managed in SympleHost, under Promotions. Others stay in Airbnb. See which is which, and how to check the final guest price.
 category: platform-guides
 section: Listings & pricing
 sectionOrder: 5
@@ -9,15 +9,17 @@ tags:
   - Pricing
   - Discounts
   - Channel Manager
-date: '2026-10-07'
+date: '2026-12-27'
 draft: false
 ---
 
-## Airbnb Discounts Stay in Airbnb
+## Airbnb Discounts Stay When You Connect
 
 Airbnb has its own discounts and promotions that you set up inside Airbnb. One example is the **Top-rated guests discount**.
 
-SympleHost does not affect these discounts. Connecting your listing through SympleHost does not change or remove them. Keep managing them in Airbnb.
+Connecting your listing through SympleHost does not remove them.
+
+You can manage some of them in SympleHost. Go to **Listings**, open the property, then click **Manage** → **Airbnb settings** → **Promotions**. There you can turn some of Airbnb's own promotions on or off. Airbnb decides how big each promotion is.
 
 ## Example: Top-Rated Guests Discount
 
@@ -30,14 +32,14 @@ The example below is from the Airbnb host **Calendar**, with the **Top-rated gue
 
 ![Airbnb host Calendar for October with the Top-rated guests discount panel open, showing 15% off, What you get, the Remove discount button, and the note Combines with other discounts](/screenshots/manage-airbnb-specific-discounts/01-airbnb-top-rated-guests-discount.png)
 
-To change or remove a discount like this, do it in Airbnb.
+You can change or remove a discount like this in Airbnb.
 
 ## How This Differs from SympleHost Pricing Settings
 
 SympleHost has its own pricing settings for each OTA. These are separate from Airbnb's own discounts:
 
 - **Markup:** a percentage added to the rate for one listing on one OTA. See [How to Set Markups for All OTAs](/platform-guides/set-channel-markups/).
-- **Length-of-stay discounts:** set in SympleHost. In **Channel Manager**, click **Edit** on the OTA row in the **Channels** tab, click **Settings** on the mapped listing, and use **+ Add discount rule** under **LENGTH-OF-STAY DISCOUNTS** on the **Price** tab. See [How to Check a Listing's Settings for Each OTA](/platform-guides/check-listing-settings-per-ota/).
+- **Length-of-stay discounts:** set in SympleHost. Open the property, click **Manage** → **Airbnb settings**, and use **+ Add discount rule** under **LENGTH-OF-STAY DISCOUNTS** on the **Price** tab. See [How to Check a Listing's Settings for Each OTA](/platform-guides/check-listing-settings-per-ota/).
 
 ## Check the Final Guest Price on Airbnb
 

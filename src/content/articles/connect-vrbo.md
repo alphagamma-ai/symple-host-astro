@@ -9,7 +9,7 @@ tags:
   - OTA
   - Channel Manager
   - iCal
-date: '2026-12-07'
+date: '2026-12-27'
 draft: false
 ---
 
@@ -52,7 +52,10 @@ On **Connect your VRBO account**:
 
 ## Step 3: Enter Your Verification Code
 
-After you sign in, VRBO sends a code to your device. Enter that code in SympleHost to verify your account.
+Signing in can take up to a minute. Keep the page open and don't start again.
+
+1. If you are asked where to send the code, choose one and click **Send code**. If VRBO has already sent a code, you won't see this choice.
+2. Enter the code and click **Verify code**.
 
 ## Before You Choose Listings: Add Your Upcoming VRBO Bookings
 
@@ -64,7 +67,11 @@ Stays you add this way show as direct bookings. If the guest changes or cancels 
 
 ## Step 4: Choose Listings
 
-Continue to **Choose listings** and pick which VRBO listings to link.
+On **Choose listings**, every listing starts on **Skip**.
+
+1. Next to each listing you want to link, choose **Map** and select your SympleHost property.
+2. Tick the box to confirm that prices and availability will now come from SympleHost.
+3. Click the **Map** button. It shows how many listings you chose, for example **Map 2**.
 
 SympleHost then sets up each linked listing. If setup stops at going live on VRBO, retry it. If it fails again, check the listing's status on VRBO (see below) and try once more.
 

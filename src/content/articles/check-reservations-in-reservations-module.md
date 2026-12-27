@@ -27,7 +27,7 @@ The calendar is best for availability, pricing, blocks, and quick booking action
 3. Use filters to narrow the list by date, listing, status, or channel.
 4. Click a reservation row to open the full detail page.
 
-![The Reservations list showing KPIs, filters, and all bookings across properties](/screenshots/viewing-your-first-reservation/reservations-list.png)
+![The Reservations list, with search, filters and all bookings](/screenshots/viewing-your-first-reservation/reservations-list.png)
 
 The list view is useful when you need to answer questions like:
 

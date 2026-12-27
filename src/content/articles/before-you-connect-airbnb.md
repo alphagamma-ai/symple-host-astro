@@ -11,7 +11,7 @@ tags:
   - Markups
   - OTA
   - Getting started
-date: '2026-11-28'
+date: '2026-12-27'
 draft: false
 ---
 
@@ -49,7 +49,7 @@ Once Airbnb is in, most hosts add Booking.com, Agoda or others. This is where **
 
 SympleHost keeps **one base price** for each listing. Each OTA gets that base price plus its own **markup** (an extra percentage for that OTA only). So you can charge more on an OTA with higher commission without changing your price everywhere else.
 
-Here's the catch: when you connect Airbnb, SympleHost uses **your Airbnb price as your base price**. If your Airbnb price already includes extra to cover Airbnb's fee, that extra follows you to every OTA you add:
+Here's the catch: when you **import** a listing from Airbnb, SympleHost uses **your Airbnb price as your base price**. (If you **map** it to a property you already have, it works the other way: Airbnb takes that property's prices and dates. Check them before you map.) If your Airbnb price already includes extra to cover Airbnb's fee, that extra follows you to every OTA you add:
 
 ![If you do nothing, a ₹5,000 Airbnb price becomes your ₹5,000 base price and Booking.com gets ₹5,000. Fix it first: set your base to your real price of ₹4,350, add 15% on Airbnb so guests still see ₹5,000, and give Booking.com its own markup.](/screenshots/before-you-connect-airbnb/02-price-flow.png)
 
@@ -65,21 +65,22 @@ Here's the catch: when you connect Airbnb, SympleHost uses **your Airbnb price a
 
 Full steps: [How to Set Markups for All OTAs](/platform-guides/set-channel-markups/).
 
-💡 Discounts and promotions you created inside Airbnb (weekly, early-bird and so on) stay on Airbnb only. Set them up again on other OTAs if you want them there.
+💡 Discounts and promotions on Airbnb (weekly, early-bird and so on) apply to Airbnb only. Set them up again on other OTAs if you want them there.
 
 ---
 
 ## 3. Your OTA Settings Now Live in SympleHost
 
-With SympleHost as your PMS, you don't need to log in to each OTA to change how a listing sells there. The settings you used to set on Airbnb were copied across when you connected, and you change them in SympleHost. SympleHost then sends them to the OTA for you.
+With SympleHost as your PMS, you don't need to log in to each OTA to change how a listing sells there. The settings you used to set on Airbnb are copied across when you import, and you change them in SympleHost. SympleHost then sends them to the OTA for you. Photos, description and amenities are different: change those on Airbnb.
 
-![Go to Properties, your listing, Manage, Airbnb settings to change prices and fees, discounts, availability, booking rules, listing content and promotions. Payouts and your Airbnb account details stay on Airbnb.](/screenshots/before-you-connect-airbnb/03-airbnb-settings.png)
+| Change it in SympleHost | Change it on Airbnb |
+|---|---|
+| Prices, fees and discounts | Title and description |
+| Minimum and maximum nights, advance notice | Photos and amenities |
+| Booking rules, check-in and check-out | Payouts |
+| Promotions and checkout tasks | Your Airbnb account details |
 
-**Where to find them:** **Listings** → **Channel Manager** → **Channels** tab → click **Edit** on the Airbnb row → click **Settings** next to the listing. The **Price**, **Availability** and **Booking** tabs hold the settings for that OTA:
-
-![Airbnb listing Settings in Channel Manager, with the Price, Availability and Booking tabs highlighted, showing the currency, default daily price, weekend price, guests included and price per extra guest fields.](/screenshots/check-listing-settings-per-ota/06-listing-settings-price-tab.png)
-
-You can also open them from the listing itself: **Properties** → your listing → **Manage** → **Airbnb settings**.
+**Where to find them:** go to **Listings**, open your property, then click **Manage** → **Airbnb settings**. You will see six tabs: **Price**, **Availability**, **Booking**, **Checkout tasks**, **Promotions** and **Content**. The **Content** tab only copies from Airbnb into SympleHost. It sends nothing to Airbnb.
 
 Payouts and your Airbnb account details are still managed on Airbnb. Airbnb may also move you to its host-only service fee, which happens with any connected software.
 

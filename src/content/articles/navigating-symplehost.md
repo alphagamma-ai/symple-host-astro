@@ -1,6 +1,6 @@
 ---
-title: Navigating SympleHost — Where to Find Everything
-description: A visual guide to the sidebar, main sections, and settings so you always know where to go.
+title: Finding Your Way Around SympleHost
+description: Where everything is in SympleHost. The menu on the left, the top bar, Settings, and a quick list of where to go for common jobs.
 category: getting-started
 section: Start here
 sectionOrder: 3
@@ -8,116 +8,95 @@ tags:
   - Navigation
   - Overview
   - Sidebar
-date: '2026-08-08'
+date: '2026-12-27'
 draft: false
 ---
 
-## What You'll Learn
+Use this page to find where things are. Daily work is in the menu on the left. Things you set up once are in **Settings**.
 
-SympleHost has a lot of features, and it's normal to feel a bit lost at first. This article walks you through exactly where everything lives so you can find what you need without guessing.
+## The Menu on the Left
 
----
+![The SympleHost menu](/uploads/getting-started/sidebar.webp)
 
-## The Sidebar — Your Main Menu
+### Daily Work
 
-The sidebar on the left side of the screen is how you navigate SympleHost. It's always visible, and it's organized into logical sections. Some sections expand when you click them to reveal sub-pages.
+| Menu item | What it is for |
+|---|---|
+| **Overview** | What needs your attention today |
+| **Calendars** | Bookings, prices and blocked nights for all your properties. Also has tabs for services and your team's shifts |
+| **Messages** | All guest messages in one inbox. AI Co-Host and scheduled messages are here too |
+| **Reservations** | Every booking, from every channel |
+| **Operations** | Tasks, your workforce, task templates, automations and expenses |
+| **Customers** | Your guests and their past bookings |
+| **Reviews** | Read and answer guest reviews |
+| **Listings** | Your properties and services. **Channel Manager**, where you connect booking sites, is a tab here |
 
-Here's every item in the sidebar and what it's for:
+### Guest Experience
 
-### Top Level
+| Menu item | What it is for |
+|---|---|
+| **Guidebooks** | House information, check-in steps and local tips for guests |
+| **TV** (Beta) | A welcome screen on the TV in your property |
+| **Store** | Extras that guests can buy, and their orders |
 
-| Menu Item | What It's For |
-|-----------|--------------|
-| **Overview** | Your main dashboard — messages, tasks, arrivals, reviews, reservations, and daily activity |
-| **Calendars** | Calendar hub for property and service bookings |
-| **Messages** | Unified inbox for supported guest conversations |
-| **Reservations** | All property reservations across channels |
-| **Operations** | Unified work hub for tasks, templates, workforce, automations, reports, and expenses |
-| **Customers** | Your guest and customer database |
-| **Reviews** | Monitor and respond to guest reviews |
-| **Guide Books** | Create digital welcome guides, recommendations, and guest-facing information |
-| **Listings** | Manage properties, services, pricing, availability, and channel setup |
-| **Rentals** | Manage rental items when this feature is enabled |
+### Direct
 
-### Direct (Separate Section)
-
-| Menu Item | What It's For |
-|-----------|--------------|
-| **Quotes** | Create and send quotations to guests |
-| **Websites** | Build and manage direct booking websites |
-| **Dashboard** | Manage connected booking accounts |
+| Menu item | What it is for |
+|---|---|
+| **Quotes** | Send a guest a price for a custom stay |
+| **Checkout Pages** | A booking page for one property, to share or add to your own site |
+| **Websites** | A full booking website with all your properties |
 
 ### Analytics
 
-| Menu Item | What It's For |
-|-----------|--------------|
-| **Financial Reports** | Revenue, reservation, tax, payout, profit and loss, and booking pace reports when enabled |
+| Menu item | What it is for |
+|---|---|
+| **Financial Reports** | Revenue, profit and loss, payouts, owner reports and AI Reports |
 
-![The current SympleHost sidebar showing Overview, Calendars, Messages, Reservations, Operations, Customers, Reviews, Guide Books, Listings, Direct, and Analytics sections](/screenshots/welcome-to-symplehost/sidebar-navigation.png)
+**Don't see an item?** It may not be turned on for your account, or your role may not include it. Ask your account owner or admin.
 
----
+**Too many items?** Go to **Settings** → **Navigation** to hide items or change their order.
 
-## Settings — Where Configuration Lives
+## The Top Bar
 
-Settings is opened from the **profile menu in the top right**. Click your profile photo or name, then choose **Settings**.
+- **Ask AI Co-Host:** ask about your business in your own words, for example "Who checks in tomorrow?"
+- **Help:** chat with us, or open these guides.
+- **The bell:** your notifications.
+- **Your name:** your profile, **Settings**, **Team Members**, language and log out.
 
-![The top-right profile area where you open the profile menu to find Settings](/screenshots/navigating-symplehost/profile-menu-entry.png)
+![The menu under your name, with Settings and Team Members](/uploads/getting-started/profile-menu.webp)
 
-Settings is organized into several groups:
+## Settings
 
-### Account & Profile
-- **Profile** — Your personal name, photo, and preferences
-- **General** — Workspace name, logo, country, currency, timezone, date/time format
-- **Company** — Legal name and business name
-- **Security** — Password and security settings
-- **Legal** — Legal and compliance information
+Click your name in the top right, then **Settings**.
 
-### Billing & Payments
-- **Billing** — Your subscription plan and billing details
-- **Payment Gateway** — Connect Stripe, Razorpay, HitPay, Doku, Xendit, or manual payments depending on your country and account access
-- **Transactions** — View payment transaction history
-- **Financial Report** — Revenue and financial reporting
+| Section | What is there |
+|---|---|
+| **Account** | Your profile and password. Team members |
+| **Workspace** | **General** (name, logo, country, timezone), **Company** (legal and tax details), **Billing** (your plan and invoices), transactions and invoice templates |
+| **Direct Bookings** | Host profile, guest contact, deposits, cancellation policy, fees and taxes, tracking, agencies and **Payment Methods** |
+| **Automation** | **Integrations** (WhatsApp, Instagram, Facebook, email, pricing tools and more) and task reminders |
+| **Preferences** | Notifications and the order of your menu |
 
-### Direct Bookings
-- **Host Profile & Contact** — Configure your direct booking host details
-- **Guest Contact** — Decide what guest contact information is collected
-- **Deposits** — Set deposit collection rules
-- **Cancellation Policy** — Manage direct booking cancellation policies
-- **Fees & Taxes** — Configure fees and tax settings
-- **Booking Settings** — Customize the booking flow for guests
+What you see depends on your role.
 
-### Team Management
-- **Team Members** — Invite and manage team members, set roles and permissions
+## Often Asked: Where Do I…
 
-### Integrations
-- **Integrations** — Connect WhatsApp, Instagram, Facebook Messenger, supported email channels, OTAs, and other connected services depending on account access
-
-### Notifications & Automation
-- **Notifications** — Choose which alerts you receive
-- **Task Reminders** — Configure reminders for overdue or upcoming tasks
-
-### Other
-- **Tags** — Create custom tags to organize listings, bookings, and guests
-- **Style Guide** — Available in development environments for design and component checks
-
-## Quick Access — Search
-
-If you know what you're looking for but can't remember where it lives, use the **Search** feature. Click the search icon (or navigate to the search page) to search across your properties, bookings, customers, and more.
-
----
-
-## Tips for Getting Around
-
-- **Feature-based visibility** — Some sections only show when they are enabled for your account.
-- **Active page highlight** — The current page is highlighted in the sidebar so you always know where you are.
-- **Settings is separate** — Think of Settings as the "behind the scenes" area. Day-to-day work happens in the main sidebar; one-time configuration starts from the top-right profile menu.
-- **Role-based visibility** — Some menu items may not appear for all team members. What you see depends on your role and permissions. Account Admins see everything; Property Owners get full visibility on their listings, with no platform admin.
-
----
+| I want to | Go to |
+|---|---|
+| Connect Airbnb or Booking.com | **Listings** → **Channel Manager** |
+| Connect WhatsApp | **Settings** → **Integrations** |
+| Connect Stripe, Razorpay or another gateway | **Settings** → **Payment Methods** |
+| Turn AI Co-Host on or off | **Messages** → **Settings** |
+| Send messages automatically | **Messages** → **Scheduled messages** |
+| Change my prices | **Calendars**, or open the property |
+| Link two calendars | **Listings** → **Linked Calendars** |
+| Archive a property | **Listings** → **Actions** next to the property |
+| See my trial end date or invoices | **Settings** → **Billing** |
 
 ## Related Articles
 
-- [Welcome to SympleHost](/getting-started/welcome-to-symplehost/)
 - [Your First 24 Hours in SympleHost](/getting-started/your-first-24-hours-in-symplehost/)
-- [Understanding the Overview Dashboard](/getting-started/understanding-the-overview-dashboard/)
+- [Understanding the Overview Page](/getting-started/understanding-the-overview-dashboard/)
+- [Set Up Your Company Profile](/getting-started/setting-up-company-profile/)
 - [How to Add Team Members & Assign Roles](/getting-started/add-team-members-and-roles/)

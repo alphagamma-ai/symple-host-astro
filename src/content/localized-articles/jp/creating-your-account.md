@@ -3,120 +3,80 @@ sourceId: creating-your-account
 locale: jp
 ---
 
-**登録、プロフィール設定、会社情報、チーム招待、メール認証までを完了すると、SympleHostのワークスペースを使い始められます。所要時間はおよそ10分です。**
-
----
-
-> **要約:** オンボーディングは6ステップです。サインアップ、プロフィール設定、会社情報、管理物件数、チーム招待、メール認証を進めます。任意項目は後からSettingsで変更できます。
-
----
+登録にかかる時間は約10分です。登録後は14日間の無料トライアルを利用できます。
 
 ## 始める前に
 
-14日間のトライアルを始めるには、次の2つが必要です。
+次の3つを用意してください。
 
-- **ビジネス用メールアドレス。** Gmail、Yahoo、Outlookなどの個人向けメールサービスは、ホストアカウントには使えません。個人のアドレスで事業を運営している場合は、[support@symplehost.ai](mailto:support@symplehost.ai)までご連絡ください。こちらで設定いたします。
-- **支払い用カード。** トライアル開始時に登録します。トライアル期間中は請求されず、終了前であればいつでもキャンセルできます。インドルピー（INR）で請求されるアカウントは、カードなしでトライアルを開始できます。
+- **ビジネス用メールアドレス。** Gmail、Yahoo、Outlookなどの個人向けメールは、ホストアカウントには使えません。個人のアドレスで事業を運営している場合は、[support@symplehost.ai](mailto:support@symplehost.ai)までご連絡ください。こちらで設定します。
+- **WhatsAppを使えるスマートフォン。** コードを使って番号を認証します。この手順は必須です。
+- **支払い用カード。** プランを選ぶときに必要になる場合があります。トライアル期間中は請求されません。終了前であればキャンセルできます。
 
----
+## Step 1: サインアップする
 
-## オンボーディングとは
+1. [サインアップページ](https://app.symplehost.ai/en/onboarding/signup)を開きます。
+2. 仕事用のGoogleアカウントを使う場合は**Continue with Google**をクリックします。使わない場合は、名前、ビジネス用メールアドレス、パスワードを入力します。
+3. **Start free trial**をクリックします。
 
-SympleHostに初めて登録すると、短いセットアップ画面が表示されます。ここでアカウントとワークスペースの基本情報を整えます。すべての項目を最初に完璧に入力しなくても構いません。
+パスワードは6文字以上で、英大文字、英小文字、数字をそれぞれ1文字以上含めてください。
 
-## アカウントを作成する
+![サインアップ画面](/uploads/getting-started/sign-up.webp)
 
-### Step 1: サインアップする
+## Step 2: メールアドレスを認証する
 
-1. SympleHostのサインアップページを開きます。
-2. **Email address**（ビジネス用メールアドレス）、**First name**、**Last name**、**Password**、**Confirm password**を入力します。
-3. **Terms & Conditions**に同意します。
-4. **Sign Up**をクリックします。
+SympleHostから届いたメールを開き、リンクをクリックします。Googleで登録した場合、この手順はありません。
 
-チームメンバーから招待リンクを受け取った場合、メールアドレスが最初から入力されていることがあります。その場合はパスワードを設定して次に進みます。
+メールが届かない場合は、まず迷惑メールフォルダを確認してください。それでも見つからなければ**Resend email**をクリックします。アドレスを間違えた場合は**Change email**をクリックします。
 
-![The signup form with all fields visible and the "Sign Up" button at the bottom](/screenshots/creating-your-account/signup-form.png)
+## Step 3: WhatsApp番号を認証する
 
-### Step 2: プロフィールを設定する
+番号を入力し、届いた6桁のコードを入力します。その後**Continue**をクリックします。
 
-1. 必要に応じて**Profile photo**をアップロードします。JPGまたはPNG、最大5MBまでです。
-2. 任意で**Gender**を選択します。
-3. **Preferred Language**を選択します。英語、インドネシア語、スペイン語、フランス語、ドイツ語、日本語などが選べます。
-4. **Continue**をクリックします。後で設定する場合は**Skip**を選択します。
+ここで使うのは、AI Co-Hostとやり取りするためのご自身の番号です。ゲストが連絡する番号ではありません。ゲスト用の番号は後で接続します。
 
-![The profile setup step showing the photo upload area and language dropdown](/screenshots/creating-your-account/profile-setup.png)
+## Step 4: ビジネスプロフィールを設定する
 
-### Step 3: 会社情報を入力する
+1. **国を選びます。** 事業を行い、銀行口座がある国を選んでください。通貨は国によって決まります。
+2. **登録方法を選びます。** 会社の場合は**Business or company**、法人がない場合は**I'm signing up as a person**を選びます。
+3. **正式名称を入力します。** 請求書に使われます。会社の場合は、ゲストに表示する名称も追加できます。
+4. **タイムゾーンを確認します。**
+5. **2つの質問に答えます。** 現在PMS（宿泊管理システム）を使っているか、物件がいくつあるかを答えます。
+6. **Continue**をクリックします。
 
-このステップでは、チームで使うワークスペースを作成します。
+⚠️ **国は正しく選んでください。** 通貨と、利用できる決済サービスに影響します。
 
-1. **Legal Name**に法人名または登録名を入力します。これは必須です。
-2. 必要に応じて**Business Name**を入力します。Legal Nameと異なる場合、ワークスペース名として使われます。
-3. **Country**を選択します。国を選ぶと**Currency**が自動設定されます。
-4. **Timezone**はブラウザから自動検出されます。必要に応じて変更できます。
-5. **Continue**をクリックします。
+## Step 5: ツアーを見てトライアルを始める
 
-[Screenshot: The company information step with Legal Name, Country dropdown, and the auto-populated Currency field]
+SympleHostの短いツアーが表示されます。最後のステップで**Connect your first property**をクリックします。**ここから14日間のトライアルが始まります。**
 
-**重要:** 通貨は国の選択に紐づきます。料金表示に影響するため、正しい国を選んでください。
+途中で**Exit tour**をクリックした場合、トライアルはまだ始まっていません。次の手順で開始してください。
 
-### Step 4: 管理規模を選択する
+1. **Settings** → **Billing**を開きます。
+2. **Start Free Trial**をクリックします。
+3. プランを選び、支払いページの案内に従います。
 
-管理している物件数を選択します。これにより、SympleHostが運営規模に合った体験を提供しやすくなります。
+トライアルの残り日数は、**Settings** → **Billing**で確認できます。
 
-1. 次のいずれかを選びます。
-   - **1-5 properties**
-   - **6-20 properties**
-   - **21-50 properties**
-   - **51+ properties**
-2. **Continue**をクリックします。
+## ロゴと写真を設定する
 
-ここで選んだ数によって、管理できる物件数が制限されるわけではありません。
+**ロゴ**
 
-### Step 5: チームメンバーを招待する
+1. 右上の名前をクリックし、**Settings** → **General**を開きます。
+2. **Workspace Branding**の**Edit Settings**をクリックします。
+3. 256×256px以上、10MB以下の正方形の画像をアップロードします。
+4. **Save Changes**をクリックします。
 
-共同ホスト、清掃担当、予約担当、運営マネージャーがいる場合は、この時点で招待できます。
+**プロフィール写真**
 
-1. メンバーの**Email address**を入力します。
-2. **Role**を選択します。
-   - **Account Admin**: すべてにアクセスできます
-   - **Account Manager**: 物件、予約、ゲストを管理できます
-   - **Booking Coordinator**: 予約とゲスト対応を担当します
-   - **Staff**: 清掃やメンテナンスなど、タスク中心の限定アクセスです
-3. **Add**をクリックして招待リストに追加します。
-4. 必要な人数分繰り返します。
-5. 完了したら**Finish onboarding**をクリックします。
+**Settings** → **Profile**を開き、写真のカメラアイコンをクリックします。
 
-後から招待する場合は、**Settings → Team → Members**から追加できます。
+## よくある問題
 
-[Screenshot: The team invitation step showing the email field, role dropdown, and the list of invited members below]
+**個人用メールアドレスだと表示される。** 会社のメールアドレスを使うか、[support@symplehost.ai](mailto:support@symplehost.ai)までご連絡ください。
 
-### Step 6: メールを認証する
+**電話番号が別のアカウントで認証済みと表示される。** 1つの番号は1回だけ使えます。別の番号を使うか、お問い合わせください。
 
-1. SympleHostから届いた認証メールを開きます。
-2. メール内の**verification link**をクリックします。
-3. 確認ページに移動すると、アカウントが有効になります。
+**途中で画面を閉じてしまった。** メール認証がまだの場合は、メールのリンクをクリックします。認証済みの場合は、同じメールアドレスで[ログイン](https://app.symplehost.ai/en/login)して続けてください。
 
-メールが見つからない場合は迷惑メールフォルダを確認してください。認証ページから**Resend**を押すと再送できます。メールアドレスを間違えた場合は**Change email**で戻って修正します。
-
-[Screenshot: The email verification page showing the "Resend" button and the masked email address]
-
-## 自社らしいワークスペースにする
-
-プロフィール写真と会社ロゴは、ワークスペースを自社運営らしく見せるための最初の設定です。ダッシュボード、チーム活動、ゲスト向け画面に反映されます。
-
-### プロフィール写真を変更する
-
-1. **Settings → Profile**に移動します。
-2. 現在の写真またはプレースホルダーをクリックします。
-3. JPGまたはPNG、最大5MBの画像を選びます。
-4. **Save**をクリックします。
-
-### ワークスペースロゴを追加・変更する
-
-1. **Settings → General**に移動します。
-2. **Workspace Branding**で**Upload Logo**をクリックします。
-3. 正方形、最低**256×256px**、最大**10MB**のJPGまたはPNGを選びます。
-4. 変更は自動保存されます。
-
-同じ画面で**Workspace Name**も更新できます。アプリ画面や送信メールに表示されるため、チームとゲストが認識しやすい名称にしておきましょう。
+**通貨が違う。** **Settings** → **General**で**Edit Settings**をクリックし、国を変更します。料金を設定する前に行ってください。

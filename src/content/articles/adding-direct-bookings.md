@@ -96,7 +96,7 @@ After saving:
 - the reservation appears in the **Reservations** module
 - recorded payments and security deposits appear in the reservation payment activity
 
-![Reservations list showing bookings, status filters, payment status, source, guest, and property information](/screenshots/viewing-your-first-reservation/reservations-list.png)
+![The Reservations list, with guest, property, source, dates and status](/screenshots/viewing-your-first-reservation/reservations-list.png)
 
 If the reservation is created but payment recording fails, the reservation still stays in SympleHost. Open the reservation detail page and record the payment from there.
 

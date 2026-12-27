@@ -8,7 +8,7 @@ tags:
   - Airbnb
   - OTA
   - Channel Manager
-date: '2026-10-20'
+date: '2026-12-27'
 draft: false
 ---
 
@@ -33,27 +33,30 @@ These sync with Airbnb:
 - Reviews
 - Guest messages
 - Cancellation policy
-- Listing descriptions
-- Amenities
+
+**Descriptions, photos and amenities** are copied into SympleHost when you import a listing. Changes you make to them later in SympleHost are not sent to Airbnb. To bring in new photos, amenities or check-in times from Airbnb, open the property and click **Manage** → **Compare with Airbnb**.
 
 ## Listing Settings for Airbnb
 
-Each listing has its own settings for Airbnb in **Channel Manager**:
+Each listing has its own settings for Airbnb, in two places:
 
-- **Listing mapping tab:** open the listing to see its **Booking window**, the **Re-sync** button, the **Syncing to Airbnb** switch, and the **Markup**, **Minimum nights**, and **Maximum nights** fields.
-- **Channels tab:** click **Edit** on the Airbnb row, then click **Settings** on the mapped listing to see its **Price**, **Availability**, and **Booking** tabs.
+- **Channel Manager → Listing mapping tab:** open the listing to see its **Booking window**, the **Re-sync** button, the **Syncing to Airbnb** switch, and the **Markup**, **Minimum nights**, and **Maximum nights** fields.
+- **The property itself:** open the property, then click **Manage** → **Airbnb settings**. The tabs are **Price**, **Availability**, **Booking**, **Checkout tasks**, **Promotions** and **Content**.
 
 See [How to Check a Listing's Settings for Each OTA](/platform-guides/check-listing-settings-per-ota/) and [How to Set Markups for All OTAs](/platform-guides/set-channel-markups/).
 
 ## Airbnb Discounts
 
-Discounts and promotions you set inside Airbnb, such as the **Top-rated guests discount**, stay managed in Airbnb. SympleHost does not change or remove them.
+Connecting to SympleHost does not remove the discounts you already set in Airbnb. You can also manage some of them in SympleHost. Open the property, then click **Manage** → **Airbnb settings**:
+
+- **Price** has length-of-stay, last-minute and early booking discounts.
+- **Promotions** turns some of Airbnb's own promotions on or off. Airbnb decides how big they are.
 
 See [How to Manage Airbnb-Specific Discounts](/platform-guides/manage-airbnb-specific-discounts/).
 
 ## Taxes
 
-**Fees & taxes** in SympleHost applies to direct bookings only. OTAs manage their own fees and taxes, so set taxes for Airbnb bookings in Airbnb.
+**Fees & taxes** in SympleHost applies to direct bookings only. For Airbnb, open **Airbnb settings** → **Price** and look for **Occupancy taxes**.
 
 See [How to Set Up Fees and Taxes for Direct Bookings](/platform-guides/set-up-fees-and-taxes/).
 
@@ -63,7 +66,7 @@ Security deposits on Airbnb bookings are supported. Set them through the Airbnb 
 
 ## Automated Messages
 
-Set up automated messages for Airbnb guests in **Messages** → **AI Co-Host** → **Automation templates**.
+Set up automated messages for Airbnb guests in **Messages** → **Scheduled messages** → **Automation templates**.
 
 If you also send automated messages from Airbnb or another tool, turn those off to avoid sending guests duplicate messages.
 
@@ -77,7 +80,7 @@ See [Why Airbnb Shows the Listing Owner's Name on Replies Sent from SympleHost](
 
 ## Airbnb Host-Only Service Fee
 
-Hosts who connect to Airbnb using software pay Airbnb's host-only service fee of 15.5%, deducted from the host payout. Airbnb is extending this fee to all hosts from **September 15, 2026** (outside the EU) and **October 13, 2026** (EU).
+Hosts who connect to Airbnb using software pay Airbnb's host-only service fee of 15.5%, deducted from the host payout. Airbnb extended this fee to all hosts from **September 15, 2026** (outside the EU) and **October 13, 2026** (EU).
 
 To offset the fee, adjust your prices or set a markup for Airbnb. See [How to Set Markups for All OTAs](/platform-guides/set-channel-markups/).
 

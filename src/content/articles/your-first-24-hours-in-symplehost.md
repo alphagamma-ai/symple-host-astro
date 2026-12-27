@@ -1,6 +1,6 @@
 ---
 title: Your First 24 Hours in SympleHost
-description: A practical day-one checklist for hosts who want to connect listings, reply to guests, coordinate work, and prepare for direct bookings quickly.
+description: A simple day-one checklist. Add one property, check its calendar and prices, connect one message channel, and leave the rest for later in your trial.
 category: getting-started
 section: Set up your account
 sectionOrder: 3
@@ -9,125 +9,121 @@ tags:
   - Checklist
   - Setup
   - First 24 Hours
-date: '2026-08-08'
+date: '2026-12-27'
 draft: false
 ---
 
-## Why This Checklist Exists
+Your first day has one goal: **one correct property, connected to one booking site, with a calendar you trust.** Everything else can wait until later in your two-week trial.
 
-The fastest way to get value from SympleHost is not to configure every feature at once. It is to make sure the basics are accurate, connect one real operating workflow, and give your team a clear place to work from.
+## Your Day-One Checklist
 
-Use this as your first-day path.
+| Step | What you do | Time |
+|---|---|---|
+| [1](#1-check-your-account-settings) | Check your account settings | 10 minutes |
+| [2](#2-add-your-first-property) | Add your first property | 15 to 30 minutes |
+| [3](#3-check-prices-and-calendar) | Check prices and calendar | 15 minutes |
+| [4](#4-connect-one-message-channel) | Connect one message channel | 15 minutes |
+| [5](#5-set-ai-co-host-to-suggestion) | Set AI Co-Host to Suggestion | 5 minutes |
+| [6](#6-invite-one-person-and-create-one-task) | Invite one person and create one task | 10 minutes |
 
----
+These times are a guide. Importing your bookings can take about 30 minutes, and you can do other steps while you wait.
 
-## Hour 1: Make the Account Correct
+**Tip:** Look for **Finish setting up** in the bottom right corner of **Overview**. It shows which setup steps you still have to do.
 
-1. Click your **profile photo or name** in the top right, then open **Settings → General**.
-2. Confirm your workspace name, country, currency, timezone, date format, and time format.
-3. Add your logo if you have one ready.
-4. Open **Settings → Company** and confirm your legal and business details.
-5. Open **Settings → Profile** and add your name, photo, and preferred language.
+## 1. Check Your Account Settings
 
-This prevents confusing currency, date, and timezone issues later.
+Click your name in the top right, then **Settings**.
 
----
+1. Open **General**. Check your workspace name, logo, country, timezone, date format and time format.
+2. Open **Company**. Add your legal name, tax details and address. They are used on invoices.
 
-## Hours 1-3: Add One Accurate Listing
+⚠️ **Check the country first.** Your currency comes from it.
 
-Start with one property before importing or connecting everything.
+Guide: [Set Up Your Company Profile](/getting-started/setting-up-company-profile/)
 
-1. Open **Listings**.
-2. Click **+ New Property**.
-3. Choose the setup path that matches how you already take bookings:
-   - **Airbnb Import** for most hosts who already have a live Airbnb listing. This is the fastest way to bring in listing details, photos, calendar information, and booking history.
-   - **Manual** only if you are starting fresh, running a fully direct-booking business, or do not have an OTA listing to import yet.
-4. Check the listing name, address, capacity, photos, amenities, and cancellation policy.
-5. Save the listing before moving to pricing.
+## 2. Add Your First Property
 
-After the listing exists in SympleHost, use **Channel Manager** to connect other OTAs such as **Booking.com**, **Expedia**, **Agoda**, **VRBO**, **MakeMyTrip**, or **Trip.com**, depending on what is enabled for your account.
+Go to **Listings** and click **New Property**.
 
-If you want to start from **Booking.com**, go to **Channel Manager**, choose **Booking.com**, then follow the setup checklist. In the Booking.com Extranet, change the connectivity provider to **Channex.io** first, then return to SympleHost to enter the Hotel ID and complete room mapping.
+| Your situation | Choose |
+|---|---|
+| You are on Airbnb | **Import from Airbnb**. Your photos, description, prices and bookings come in for you |
+| You are on Booking.com but not Airbnb | **Manual**. Then connect Booking.com in **Channel Manager** |
+| You only take direct bookings | **Manual** |
 
----
+![The New Property screen, with Use AI Co-Host, Manual and Import from Airbnb](/uploads/getting-started/new-property.webp)
 
-## Hours 3-5: Check Pricing and Calendar
+**Start with one property**, even if you have many. It is easier to spot a mistake once than to fix it ten times.
 
-1. Open the listing.
-2. Go to **Price Settings**.
-3. Set the standard nightly rate.
-4. Add any seasonal or event-based rates you already know.
-5. Open the **Pricing Calendar** and make sure the correct rates appear on the correct dates.
-6. Open **Calendars** and check that unavailable or booked nights look right.
+Before you connect Airbnb, read this 3-minute guide: [Before You Connect Airbnb](/getting-started/before-you-connect-airbnb/)
 
-Do not connect more channels until your pricing and availability are correct.
+Guides: [Import from Airbnb and Connect Other Sites](/getting-started/import-listings-from-ota/) · [Add a Property by Hand](/getting-started/adding-a-listing-manually/)
 
----
+## 3. Check Prices and Calendar
 
-## Hours 5-8: Connect Guest Messages
+1. Open **Calendars**. Compare the next 30 days with Airbnb or your old calendar. Are the same nights booked?
+2. Check a few prices, including one weekend.
+3. Open the property and check the minimum stay.
 
-1. Open **Settings → Integrations** or **Messages → Integrations**.
-2. Connect the channel your guests actually use first, usually WhatsApp, Instagram, Facebook Messenger, Gmail, or OTA messaging depending on your account setup.
-3. Send a test message from another account or phone.
-4. Open **Messages** and confirm the message appears.
-5. Reply from SympleHost so you know the full loop works.
+**Don't connect a second booking site until this looks right.** A wrong price or an open night would go to that site too.
 
-Once messages are flowing, your team has one inbox to work from instead of separate apps.
+If bookings are missing, wait 30 minutes first. **Don't disconnect while you wait.**
 
----
+Guide: [Pricing and Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/)
 
-## Hours 8-12: Set Autopilot to Suggestion Mode
+## 4. Connect One Message Channel
 
-1. Open **Messages → Autopilot**.
-2. Choose **Suggestion** first.
-3. Review a few suggested replies before using full auto-reply.
-4. Keep sensitive guests, owner contacts, complaints, and unusual requests on manual handling.
+Pick the one your guests use most, often WhatsApp. Go to **Settings**, then **Integrations**.
 
-Autopilot works best when your property information, house rules, and operating notes are clear.
+Then test it. Send a message from another phone, and reply to it from **Messages**.
 
----
+Messages from Airbnb and Booking.com come in when you connect those sites. You don't need to add them here.
 
-## Hours 12-18: Invite Your Team and Assign Work
+Guide and video: [Connect WhatsApp, Instagram, Facebook and More](/platform-guides/connecting-messaging-integrations/)
 
-1. Open **Settings → Team Members**.
-2. Invite managers, booking coordinators, cleaners, or maintenance staff.
-3. Use the narrowest role that fits the person's job.
-4. Open **Operations** and create one real task, such as a cleaning task for the next checkout.
-5. If your workflow repeats, create a reminder or automation after you confirm the manual version works.
+## 5. Set AI Co-Host to Suggestion
 
----
+Go to **Messages**, then **Settings**. The setting is called **Autopilot**. Choose **Suggestion**.
 
-## Hours 18-24: Prepare Direct Bookings
+![Autopilot settings, with Off, Suggestion and On](/uploads/getting-started/ai-co-host-mode.webp)
 
-Before you send guests to a direct booking link:
+AI Co-Host now writes a reply for each guest message, and you decide if it is sent. Keep it here for the first week. Correct the replies that aren't right, so it learns how you answer.
 
-1. Open **Settings → Payment Gateway** and connect the gateway available for your country.
-2. Review **Settings → Direct Bookings → Deposits**.
-3. Review cancellation policies, fees, taxes, and guest contact settings.
-4. If websites are enabled for your account, open **Websites** and review your direct booking site.
-5. Create a test quotation or manual reservation to check the payment and confirmation flow.
+**Don't choose On yet.** First, make sure your house rules, Wi-Fi and check-in steps are correct.
 
----
+Guide: [Off, Suggestion or On](/platform-guides/autopilot-off-suggestion-on/)
 
-## Day-One Success Looks Like This
+## 6. Invite One Person and Create One Task
 
-By the end of the first 24 hours, you should have:
+1. Go to **Settings**, then **Team Members**. Click **Invite member** and add one person, such as your cleaner.
+2. Go to **Operations** and click **New Task**. Assign them the next cleaning.
+3. Ask them to open it on their phone.
 
-- One accurate listing
-- Correct pricing and calendar availability
-- One connected guest messaging channel
-- Autopilot set to suggestion mode
-- The right team members invited
-- One real operations task created
-- Payment and direct booking settings reviewed before going live
+Guides: [Add Team Members](/getting-started/add-team-members-and-roles/) · [Create and Assign Tasks](/platform-guides/create-and-assign-tasks/)
 
----
+## Are You Done?
+
+- [ ] Your country, currency and timezone are right.
+- [ ] One property is in SympleHost, and its details are correct.
+- [ ] The next 30 days match your booking site.
+- [ ] A test message came in, and you replied to it.
+- [ ] AI Co-Host is on **Suggestion**.
+- [ ] One person has one task.
+
+## What Can Wait
+
+You don't need these on day one: payments, direct booking, scheduled messages, cleaning automations and financial reports.
+
+**One thing not to leave too late:** if you imported listings you don't need, archive them before your trial ends. They count in your subscription.
+
+Your next guide covers all of this, day by day: **[I Started My Trial and Connected My Listings. Now What?](/getting-started/started-trial-connected-listings-now-what/)**
+
+## Need Help?
+
+Click **Help** at the top of the screen, or email [support@symplehost.ai](mailto:support@symplehost.ai).
 
 ## Related Articles
 
-- [I Started My Trial and Connected My Listings. Now What?](/getting-started/started-trial-connected-listings-now-what/)
-- [Welcome to SympleHost](/getting-started/welcome-to-symplehost/)
-- [Adding a Listing Manually](/getting-started/adding-a-listing-manually/)
-- [How to Import or Connect Listings from an OTA](/getting-started/import-listings-from-ota/)
-- [Connecting Messaging Integrations](/platform-guides/connecting-messaging-integrations/)
-- [Autopilot, Automated Messages, and AI Co-Host](/platform-guides/setting-up-autopilot/)
+- [Creating Your Account](/getting-started/creating-your-account/)
+- [Finding Your Way Around SympleHost](/getting-started/navigating-symplehost/)
+- [Before You Connect Airbnb: 3 Things to Know](/getting-started/before-you-connect-airbnb/)
