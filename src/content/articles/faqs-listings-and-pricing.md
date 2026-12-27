@@ -32,8 +32,9 @@ Booking.com is connected through **Channel Manager**, not the Airbnb import flow
 ### How do I edit a listing after creating it?
 Go to **Listings**, click on the listing you want to change, then click **Edit**. You can update the name, description, photos, amenities, house rules, and other details.
 
-### How do I delete a listing?
-Open the listing and look for the delete option. If the listing has active bookings, you'll need to cancel or complete those bookings before you can delete it.
+### How do I remove a listing I don't need?
+Archive it. In **Listings**, click **Actions** next to the property, then **Archive**. It is hidden and stops counting in your subscription, and you can restore it later. Archiving does not cancel bookings, so check for upcoming guests first. It also disconnects the booking sites, where your listing stays live until you pause it there. If the property has units, email support, because the units may still count in your subscription.
+→ See: [Archive or Restore a Property](/platform-guides/archive-or-restore-a-property/)
 
 ### How do I deactivate a listing without deleting it?
 Open the listing and toggle the **Active** switch off. This hides the listing from booking channels without removing it from your account. You can reactivate it at any time.

@@ -251,6 +251,7 @@ Your role may not have permission to manage listings or channel connections. Ask
 
 ## Related Articles
 
+- [I Started My Trial and Connected My Listings. Now What?](/getting-started/started-trial-connected-listings-now-what/)
 - [How to Link Property Calendars](/platform-guides/link-property-calendars/)
 - [Adding a Listing Manually](/getting-started/adding-a-listing-manually/)
 - [Setting Up a Guesthouse or Boutique Hotel with Several Rooms](/platform-guides/set-room-quantity-for-guesthouses-and-boutique-hotels/)
