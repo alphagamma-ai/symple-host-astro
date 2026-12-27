@@ -1,6 +1,6 @@
 ---
 title: How to Create and Manage Quotes
-description: Create property or service quotes, apply discounts and add-ons, send branded proposals, and track quote status from draft to payment.
+description: Build a quote with stays, services and extras, set how the guest pays, hold the dates while they decide, and see what happens when it's paid.
 category: platform-guides
 section: Quotes & payments
 sectionOrder: 1
@@ -9,237 +9,159 @@ tags:
   - Pricing
   - Payments
   - Guests
-date: '2026-08-10'
+date: '2026-12-27'
 draft: false
 ---
 
-## What Quotes Are For
+## What a Quote Is
 
-Quotes help you turn enquiries into confirmed direct bookings. Use them when a guest asks for a price before booking, when you are arranging a group stay, or when you want to sell a service such as a transfer, tour, chef, or experience.
+A quote is one page you send to a guest. It shows what they get, what it costs, and how to pay. The guest opens it on their phone, with no app and no sign in.
 
-SympleHost supports:
-
-- **Property quotes** for accommodation stays
-- **Service quotes** for published services and experiences
-- **Multi-property quotes** when a guest group needs more than one listing
-- discounts, add-ons, custom items, fees, taxes, and payment schedules
-- customer-facing quote links
-- quote status tracking
-
-Quotes are best for conversations where the guest still needs to review the offer before paying. If the guest has already confirmed and paid, create or confirm a reservation instead.
+Use a quote when a guest asks "how much?" and wants more than a simple booking, such as a stay with an airport pickup, or two houses for one group.
 
 ---
 
-## Quote Workflow at a Glance
+## Create a Quote
 
-| Step | What Happens |
+1. Open **Quotes** in the left menu, under **Direct**.
+2. Click **New quote**.
+3. Search for your guest, or create a new customer.
+4. Click **Start quote**.
+
+Then add what the guest asked for:
+
+| Add | Use it for |
 | --- | --- |
-| **1. Open Quotes** | Go to **Quotes** from the sidebar under **Direct**. |
-| **2. Choose quote type** | Select **Property Quote** for accommodation or **Service Quote** for a published service. |
-| **3. Add customer and details** | Choose the customer, property/service, dates, guest count, add-ons, and notes. |
-| **4. Review pricing** | Check the automatic price breakdown, custom items, discounts, fees, taxes, and payment schedule. |
-| **5. Send or review** | Generate the quote, send it by email, submit it for review, or keep it as draft. |
-| **6. Follow up** | Track whether the quote is sent, viewed, approved, expired, paid, rejected, or invalid. |
+| **Property** | A stay. Set the dates and guests, then pick a place that is available. The price comes from your own rates. |
+| **Service** | Something you sell in SympleHost, such as an airport transfer. Set the date and time, and link it to the stay. |
+| **Custom line** | Anything else, such as a birthday hamper. Type what it is and the amount. Add a stay or service first, because a custom line is attached to one. |
+
+For a group, click **Property** again to add another place to the same quote.
+
+![A quote with a stay, a service, a custom line and the total](/uploads/quotes/builder.png)
+
+### Give a Discount
+
+Click **Add quote discount** and choose a percentage or an amount. The reason is only for you. The guest does not see it. The discount does not apply to custom lines.
 
 ---
 
-## Before You Start
+## Set How the Guest Pays
 
-Make sure you have:
+You need at least one way to get paid before you can send a quote.
 
-- at least one active listing if you are creating a property quote
-- at least one published service if you are creating a service quote
-- pricing, fees, taxes, and availability configured for the property or service
-- a customer record, or enough guest details to create one
-- payment schedule rules agreed internally, especially if you collect deposits
-- payment gateway setup if you want guests to pay online
+| Way to pay | How it works | Where to set it up |
+| --- | --- | --- |
+| **Online** | The guest pays on the quote. The booking confirms by itself. | **Settings → Payment Methods** |
+| **Offline** | The guest pays you by bank transfer or your own payment link. You record the payment. | **Set up offline payment**, on the quote |
 
-If Quotes are locked, connect a payment gateway first from the top-right profile menu, then **Settings → Payment Gateway**.
+For offline payments, add your bank details or payment link. Then choose how long to keep the dates while you wait for the money.
 
----
+![The offline payment settings, with bank details and how long to hold the dates](/uploads/quotes/offline-payments.png)
 
-## Open the Quotes Dashboard
+Next, click **Review & send** and choose the payment terms:
 
-Open **Quotes** from the sidebar. The dashboard shows every property and service quote in one place, including the quote number, customer, property or service, dates, total, status, and expiration.
-
-![The Quotes dashboard showing the Create Quote menu, search, filters, quote types, statuses, totals, and expiration dates](/screenshots/how-to-create-and-manage-quotations/quotes-dashboard.png)
-
-From this page you can:
-
-- search by customer, property, service, or quote number
-- filter by customer, property/service, type, status, and expiration
-- hide expired quotes from the main list
-- create a **Property Quote** or **Service Quote**
-- open an existing quote to manage actions and follow-up
-
-Use the status and expiry columns as your follow-up list. A quote that has been **Viewed** but not accepted is usually the best one to follow up before it expires.
+- **Pay in full**: the whole amount now.
+- **Deposit + balance**: part now, the rest later. The guest can still choose to pay in full.
 
 ---
 
-## Create a Property Quote
+## Choose How Long the Quote Lasts
 
-1. Click **Quotes** in the sidebar.
-2. Click **Create Quote**.
-3. Choose **Property Quote**.
-4. Select or create the customer.
-5. Select one or more properties.
-6. Choose check-in and check-out dates from the availability calendar.
-7. Add guest counts: adults, children, and infants.
-8. If quoting multiple properties, choose **Auto** or **Manual** guest distribution.
-9. Review pricing, add-ons, meals, fees, taxes, and discounts.
-10. Set quote validity and payment schedule.
-11. Add customer-visible notes or internal notes.
-12. Generate or send the quote.
+A quote has two separate times:
 
-![The Property Quote wizard showing customer, property, dates, availability calendar, and guest count steps](/screenshots/how-to-create-and-manage-quotations/property-quote-wizard.png)
+- **Quote expires** is how long the guest has to say yes.
+- **Hold dates** is how long you keep the dates for them.
 
-The quote uses your listing pricing, availability, length-of-stay rules, child/infant pricing, and configured fees where available.
+**Sending a quote does not block your calendar.** Without a hold, someone else can book those nights while your guest is thinking.
 
-### Single Property vs Multi-Property Quotes
+### Hold the Dates
 
-Use a normal property quote when the guest is enquiring about one listing. Use a multi-property quote when a group needs several listings for the same stay.
+1. On **Review & send**, tick **Hold dates**.
+2. Choose **24 hours**, **48 hours**, **3 days** or **7 days**.
+3. Send the quote.
 
-For multi-property quotes, SympleHost adds a **Guest Distribution** step. You can:
+![Hold dates ticked, with the choice of 24 hours, 48 hours, 3 days or 7 days](/uploads/quotes/hold-dates.png)
 
-- use **Auto** to distribute guests across selected properties
-- use **Manual** to control guest counts per property
-- review each property's pricing before generating the final quote
+The nights close on all your connected channels. On your calendar, the hold is a striped bar that counts down.
 
-This is useful for retreats, family groups, weddings, corporate stays, and any enquiry where one booking may involve more than one listing.
+![The calendar with a striped bar showing the held nights](/uploads/quotes/calendar-hold.png)
 
----
+A hold ends in one of three ways:
 
-## Create a Service Quote
+- **The guest pays.** It becomes their booking.
+- **The time runs out.** The nights open again by themselves.
+- **You click Release dates** on the quote, to open them early.
 
-1. Click **Quotes**.
-2. Click **Create Quote**.
-3. Choose **Service Quote**.
-4. Select or create the customer.
-5. Choose a published service.
-6. Select the date, time slot, duration, and guest count.
-7. Review service pricing and any add-ons.
-8. Add notes and quote validity.
-9. Generate or send the quote.
+Good to know:
 
-![The Service Quote wizard showing customer, service, schedule, guest count, add-ons, pricing, and quote validity](/screenshots/how-to-create-and-manage-quotations/service-quote-wizard.png)
-
-Only published services are available for service quotes. If the service is missing, open **Services**, finish the service setup, and publish it.
-
-Service quotes are useful for:
-
-- airport transfers
-- tours and experiences
-- chef, driver, instructor, therapist, or concierge services
-- paid extras that need a separate approval before payment
-- customised packages that are not part of the accommodation booking
+- A hold keeps the stay, not the services.
+- A hold can't last longer than the quote.
+- Blocks you add by hand on the calendar do not end by themselves. To keep dates for a set time, use a quote.
 
 ---
 
-## Add Discounts and Custom Items
+## Send It to the Guest
 
-During the pricing step, you can add:
+On **Review & send**, tick **Email** or **WhatsApp**, add a short message, and click **Send quote**. WhatsApp needs a phone number saved for the guest.
 
-- a fixed discount
-- a percentage discount
-- a custom item, such as airport transfer, late checkout, stocked fridge, or extra cleaning
-- add-ons or services configured for the listing
+To share it in another chat, click **Copy link only** and paste the link.
 
-Use a clear discount description such as "Returning guest" or "Long-stay offer" so the reason is easy to understand later.
+### Change a Quote You Have Sent
 
----
+Open the quote, click **Edit**, make your changes, and send it again. The guest can use the same link.
 
-## Set Quote Validity and Payment Schedule
-
-In the summary step, check the **Quote Settings** before generating the quote.
-
-Configure:
-
-- **Quote Validity** — how many days the customer has before the quote expires
-- **Customer Notes** — visible to the guest on the quote
-- **Internal Notes** — only visible to your team
-- **Payment Schedule** — full payment or deposit plus final payment, depending on your setup
-
-For high-demand dates, use a short validity period so inventory is not held mentally without a decision. For large bookings, make the deposit and final payment timing clear before sending the quote.
+Editing lets go of the hold. Check that **Hold dates** is still ticked before you send it again.
 
 ---
 
-## Understand Quote Statuses
+## What Happens When It's Paid
+
+**If the guest pays online**, the quote changes to **Paid**, the booking is created, and you get an email.
+
+**If the guest pays offline**, there is one step for you:
+
+1. The guest confirms the booking on the quote. It changes to **Accepted**, and the dates are held.
+2. When the money arrives, open the quote and click **Record payment**.
+3. Choose the deposit, the full amount or another amount, and save. The quote changes to **Paid**.
+
+Click **View order** to see the stay and services together, what has been paid, and what is still due. You can collect the balance there too.
+
+![An order showing the total, the amount paid, the amount due, and each item](/uploads/quotes/order.png)
+
+---
+
+## Quote Statuses
 
 | Status | What it means |
 | --- | --- |
-| **Draft** | Saved internally and still editable. |
-| **In Review** | Submitted for review before sending. |
-| **Sent** | Sent to the customer. |
-| **Viewed** | Customer has opened the quote. |
-| **Approved / Accepted** | Customer or team accepted the quote. |
-| **Rejected / Declined** | Customer or team declined it. |
-| **Expired** | Validity period ended. |
-| **Paid** | Payment has been received. |
-| **Invalid** | Quote has been invalidated and should not be used. |
-
-The quote list can be filtered by type, status, expiration, customer, and property/service. You can also hide expired quotes.
-
----
-
-## Manage an Existing Quote
-
-Open any quote from the Quotes table to:
-
-- review customer, property/service, dates, guests, and price breakdown
-- check the payment schedule and amount due
-- view the customer-facing quote
-- copy the public quote link
-- send the quote by email
-- print or save a PDF
-- edit the quote while it is still editable
-- submit it for review, approve it, reject it, or invalidate it
-- open the related booking details once a booking is created
-
-![The Quote Detail page showing customer information, price breakdown, payment schedule, quick actions, status, and validity](/screenshots/how-to-create-and-manage-quotations/quote-detail-actions.png)
-
-### When to Use Each Action
-
-| Action | Use It When |
-| --- | --- |
-| **View Public Quote** | You want to check exactly what the guest will see. |
-| **Copy Link** | You want to send the quote link manually in a message. |
-| **Send Email** | You want SympleHost to email the quote to the customer. |
-| **Print PDF** | You need a PDF copy for offline records or external sharing. |
-| **Edit Quote** | The guest wants different dates, guests, add-ons, or terms. |
-| **Submit for Review** | Your team reviews quotes before they are sent. |
-| **Approve / Reject** | A reviewer needs to approve or reject the quote internally. |
-| **Invalidate Quote** | The quote should no longer be usable. |
-
-If a quote is expired or invalidated, create a fresh quote rather than sending the old one again.
-
----
-
-## Good Habits
-
-- Use quotes for serious enquiries instead of sending prices manually in chat.
-- Keep internal notes private and customer notes clear.
-- Set a short validity window for high-demand dates.
-- Use discounts intentionally and label them clearly.
-- Check availability before sending a quote for busy dates.
-- Follow up on **Viewed** quotes before they expire.
-- Preview the public quote before sending high-value or multi-property proposals.
-- If your team uses approvals, do not send the quote until it has been approved.
+| **Draft** | Not sent yet. |
+| **Sent** | Sent to the guest. |
+| **Viewed** | The guest has opened it. |
+| **Accepted** | The guest confirmed and will pay offline. |
+| **Paid** | You have been paid, in full or in part. |
+| **Expired** | The time to say yes has ended. |
+| **Cancelled** | You cancelled the quote. |
 
 ---
 
 ## Troubleshooting
 
-### I cannot create a quote
-Check that you have an active listing or published service, the customer details are valid, and your payment gateway is active if Quotes are locked by your account setup.
+### I Can't Send the Quote
 
-### The property is unavailable
-Choose another date range or check the calendar for existing bookings, manual blocks, linked calendar blocks, or channel-synced blocks.
+Check that you have set up online or offline payment, and that every stay is still available for its dates.
 
-### Pricing failed to calculate
-Review the listing's pricing setup, base rate, rate plans, fees, taxes, and availability restrictions.
+### I Can't Add a Custom Line
 
-### The customer says the quote expired
-Open the quote and check the expiration date. If it has expired, duplicate or recreate the quote with a new validity period.
+Add a stay or service first.
+
+### I Can't Tick WhatsApp
+
+Add a phone number to the customer.
+
+### Someone Else Booked the Dates
+
+The quote had no hold, or the hold had ended. Edit the quote, choose other dates or another place, and tick **Hold dates**.
 
 ---
 
@@ -250,3 +172,17 @@ Open the quote and check the expiration date. If it has expired, duplicate or re
 - [How to Add a Direct Booking](/platform-guides/adding-direct-bookings/)
 - [Creating & Managing Services](/platform-guides/creating-and-managing-services/)
 - [How to Set Up Payments](/getting-started/set-up-payments-stripe/)
+
+## Watch How It Works
+
+**Quotes, from price to paid.** About 5 minutes, with sound.
+
+<video controls preload="metadata" poster="/uploads/quotes/poster.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/quotes-from-price-to-paid.mp4" type="video/mp4" />
+</video>
+
+**Just the hold.** About 1 minute, with sound.
+
+<video controls preload="metadata" poster="/uploads/quotes/poster-hold.png" style="width:100%;border-radius:8px;">
+  <source src="/videos/hold-dates-with-a-quote.mp4" type="video/mp4" />
+</video>
