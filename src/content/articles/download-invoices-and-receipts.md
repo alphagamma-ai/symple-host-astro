@@ -9,7 +9,7 @@ tags:
   - Invoices
   - Subscription
   - Settings
-date: '2026-11-23'
+date: '2026-12-27'
 draft: false
 ---
 
@@ -27,7 +27,7 @@ Scroll down to the **Payment History** card. This lists your recent invoices and
 
 Each row shows the invoice number, date, amount, and a **paid** status, with an open (external-link) icon on the right.
 
-Click the invoice, or click its open icon, to open that invoice.
+Click the open icon on the right of the invoice. It opens in a new tab.
 
 ![Settings page with Billing selected under WORKSPACE in the left menu, showing the Pro Plan card and the Payment History card with paid invoice rows and an open icon on the right](/screenshots/download-invoices-and-receipts/billing-payment-history.png)
 

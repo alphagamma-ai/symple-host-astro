@@ -14,7 +14,7 @@ tags:
   - Xendit
   - Setup
   - Integration
-date: '2026-12-07'
+date: '2026-12-27'
 draft: false
 ---
 
@@ -204,7 +204,7 @@ For **Razorpay**, **Doku**, and **Xendit**, **Set as active** stays greyed out u
 
 Each of these cards shows **Mode** (sandbox or production), **Last webhook**, and **Connected** so you can confirm webhooks are arriving after your first real payment.
 
-If you connected a gateway but haven't set any gateway as active, the page shows **"No Active Gateway Selected"** — "You have connected payment gateway(s), but none is set as active. Guests will not be able to complete payments until you select an active gateway."
+If you connected Stripe or HitPay but haven't set a gateway as active, the page shows **"No Active Gateway Selected"** — "You have connected payment gateway(s), but none is set as active. Guests will not be able to complete payments until you select an active gateway."
 
 ---
 
@@ -232,7 +232,7 @@ Offline payment details are shown to guests **only while no payment gateway is c
 - **Payment terms** — a free-form policy shown on the public quote and PDF whenever it's saved, whichever gateway you use. For example: "Payment due 7 days before check-in."
 - **Reservation hold** — how long a guest checkout holds the dates while the guest pays (1–30 minutes, default 30). A 5-minute buffer is added automatically. Some gateways need a longer checkout window: Stripe and HitPay 30 minutes, Razorpay 15, Xendit 10. A shorter value is raised to the connected gateway's minimum.
 - **Payment links** — how long payment links you send to guests stay valid, from 1 hour to 7 days (default 3 days). This doesn't change checkout on your booking website.
-- **Monthly invoices** — turn on **Bill long stays monthly** to bill direct stays of 28+ nights with one invoice per stay month, with optional email reminders to tenants.
+- **Monthly invoices** are now set for each property. Open the property and go to the **Long stays** tab.
 
 Reservation hold, payment links, and monthly invoices appear once your plan includes payment gateways.
 

@@ -8,7 +8,7 @@ tags:
   - Agoda
   - OTA
   - Channel Manager
-date: '2026-09-24'
+date: '2026-12-27'
 draft: false
 ---
 
@@ -56,23 +56,25 @@ Use the identifier issued by **Agoda** for this property. A SympleHost listing I
 
 ## Step 3: Connect the Property in SympleHost
 
-1. Open **Listings → Channel Managers**.
+1. Open **Listings → Channel Manager**.
 2. Click **Connect OTA** and choose **Agoda**.
 3. On **Connect account**, paste the value you copied into **Property ID**.
 4. Click **Request connection**.
 
 ![SympleHost Agoda Connect account screen showing the Property ID field and Request connection button](/screenshots/connect-otas/agoda-request-connection.png)
 
-SympleHost will notify you once the connection is approved. After approval, open the connection and continue to **Map rooms** (Step 4). Submitting the request does not mean your rooms are already mapped or syncing.
+You go straight to **Map rooms** (Step 4). You can map now, before Agoda approves the connection. Prices and availability start syncing once Agoda approves it.
+
+To map later, open **Channel Manager**, click **Edit** on the Agoda connection, choose **Not mapped**, then click **Map room** next to each room.
 
 ## Step 4: Map Rooms and Rate Plans
 
-Once the connection is approved, review the rooms and rate plans loaded from Agoda.
+SympleHost shows the rooms and rates it found on Agoda.
 
-1. Match each room you want to sell to the corresponding SympleHost listing.
-2. Select the appropriate SympleHost rate plan for each channel rate you are mapping.
-3. Review room names, occupancy, and rate-plan choices so each channel rate points to the intended accommodation and pricing.
-4. Save the mappings and complete the remaining setup prompts.
+1. For each room you want to sell, choose **Map** and select your property.
+2. Choose **Skip** for any room you don't want to manage in SympleHost.
+3. For each rate, select a season, or choose **Don't sync**. One rate in each mapped room must use your base season.
+4. Check the room names and the number of guests, then click **Continue**.
 
 If the flow shows occupancy-based rates, review each occupancy and the primary selection used for restrictions. Avoid mapping different room types to the same SympleHost listing unless they genuinely share the same rooms and **Number of units**.
 
@@ -118,6 +120,8 @@ A markup applies to one listing on one channel. Review each mapped room or listi
 ## Troubleshooting
 
 ### The Connection Is Pending or Cannot Be Approved
+
+If the status says **Waiting for OTA approval**, first check that your property is live on Agoda.
 
 Confirm that Channex.io is approved for the correct property in Agoda YCS. Recheck the **Property ID** and make sure any previous provider change is complete.
 

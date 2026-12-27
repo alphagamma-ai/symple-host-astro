@@ -179,7 +179,7 @@ Payment and deposit actions are mainly for direct/SympleHost reservations. OTA b
 
 For deeper reservation work, use the **Reservations** module. It is better for filtering bookings, checking guest details, reviewing the payment timeline, editing booking details, and investigating issues.
 
-![The Reservations list showing KPIs, filters, and all bookings across properties](/screenshots/viewing-your-first-reservation/reservations-list.png)
+![The Reservations list, with search, filters and all bookings](/screenshots/viewing-your-first-reservation/reservations-list.png)
 
 ## Manage Blocked Dates
 

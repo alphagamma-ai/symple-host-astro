@@ -8,7 +8,7 @@ tags:
   - MakeMyTrip
   - OTA
   - Channel Manager
-date: '2026-10-08'
+date: '2026-12-27'
 draft: false
 ---
 
@@ -53,15 +53,24 @@ Use the identifier issued by **MakeMyTrip** for this property. A SympleHost list
 On **Connect your MakeMyTrip account**, enter your MMT Connect / Extranet API credentials:
 
 1. **MakeMyTrip Hotel ID** — paste the Hotel ID you copied in Step 2.
-2. **Access token** — paste the access token for your MMT Connect / Extranet API credentials. <!-- TODO: access token source -->
+2. **Access token** — paste the access token for your MMT Connect / Extranet API credentials. You get it from MMT Connect, or from **API credentials** in your MakeMyTrip extranet.
 3. **Currency** — enter the 3-letter currency code used for this connection's rates. It defaults to **INR**.
 4. Click **Connect**.
 
 ![SympleHost Connect your MakeMyTrip account screen showing the MakeMyTrip Hotel ID, Access token, and Currency fields with Back and Connect buttons](/screenshots/connect-makemytrip/02-connect-account.png)
 
+⚠️ **Request to Book stops applying.** MakeMyTrip bookings arrive already confirmed. Guests book straight away at the prices and dates SympleHost sends, so check both before you connect.
+
 ## Step 5: Map Rooms
 
-After you click **Connect**, continue to step 3 of the wizard, **Map rooms**, and match your MakeMyTrip rooms to your SympleHost properties.
+After you click **Connect**, you go to **Map rooms**.
+
+1. For each room, choose **Map** and select your property. Choose **Skip** for rooms you don't want to manage here.
+2. Select a season for each rate. One rate in each mapped room must use your base season.
+3. Choose the **Primary occupancy**. This is how many guests your base price covers. If you pick fewer guests than the room sleeps, you can set a price for each additional guest.
+4. Click **Continue**.
+
+⚠️ **Important:** The extra guest price you set here also changes the property's price settings, for direct bookings and for every channel.
 
 ## Related Articles
 

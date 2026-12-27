@@ -1,6 +1,6 @@
 ---
-title: Understanding the Overview Dashboard
-description: Learn what each metric on your dashboard means and how to use it as your daily starting point.
+title: Understanding the Overview Page
+description: What each card and panel on the Overview page means, and a 5-minute check to do every morning.
 category: getting-started
 section: Know your workspace
 sectionOrder: 1
@@ -8,104 +8,67 @@ tags:
   - Dashboard
   - Overview
   - KPIs
-date: '2026-04-13'
+date: '2026-12-27'
 draft: false
 ---
 
-## What Is the Overview Dashboard?
+**Overview** is the first page you see when you log in. It answers one question: what needs my attention today?
 
-The Overview is the first screen you see when you log in to SympleHost. It gives you a snapshot of what needs attention today — guest messages, open tasks, arrivals, departures, reviews, and new reservations — all on one page.
+![The Overview page, with the number cards, Needs attention and today's schedule](/uploads/getting-started/overview.webp)
 
-Think of it as the control panel for your day: a quick glance tells you what needs attention right now.
+## The Cards at the Top
 
----
+| Card | What it counts |
+|---|---|
+| **Needs a reply** | Guest conversations waiting for an answer |
+| **Open tasks** | Work that isn't finished, and how much of it is overdue |
+| **Check-ins today** | Guests arriving today, and how many arrive tomorrow |
+| **Check-outs today** | Guests leaving today, and how many leave tomorrow |
+| **New reviews** | Reviews that arrived recently |
+| **New reservations today** | Bookings made today, and in the last 7 days |
 
-## How to Get to the Dashboard
+## Needs Attention
 
-Click **Overview** at the top of the sidebar. If you've just logged in, you're already here.
+This list shows problems to fix first, such as overdue tasks. If two bookings hold the same night, you also see an **Overbooking** alert. Open it straight away and move or cancel one of them.
 
----
+## The Panels Below
 
-## Understanding the Attention Cards
+- **Today's schedule:** arrivals and departures today.
+- **Upcoming arrivals:** guests arriving in the next 7 days.
+- **Needs a reply:** guests who are waiting, and questions AI Co-Host passed to you.
+- **Tasks & reminders:** overdue tasks first, then the ones due soon.
 
-At the top of the dashboard, you'll see quick cards that help you decide what to handle first:
+## Show Only What You Need
 
-### Unread messages
-Shows guest or team conversations waiting for a reply. Start here if the number is high.
+- **All Properties:** choose one property.
+- **My tasks only:** hide work given to other people.
+- **Refresh:** load the latest numbers.
 
-### Open tasks
-Shows work that still needs to be completed, such as cleaning, maintenance, guest requests, or internal follow-up.
+## New to SympleHost?
 
-### Check-ins today
-Shows arrivals due today, with tomorrow's count shown underneath when relevant.
+You may see **Finish setting up** in the bottom right corner. It lists the setup steps you still have to do: connect a property, set up a service, connect WhatsApp, set up payments and add a team member. Do the ones you need, and hide it when you are done.
 
-### Check-outs today
-Shows departures due today, with tomorrow's count shown underneath when relevant.
+## A 5-Minute Morning Check
 
-### New reviews
-Shows reviews that have recently arrived and may need a response.
+1. Look at **Needs attention**.
+2. Answer the guests in **Needs a reply**.
+3. Check today's arrivals. Is each place cleaned and ready?
+4. Give any open task to someone.
 
-### New reservations
-Shows new bookings that have entered the account and may need review, guest communication, or payment follow-up.
+**Tip:** You can also click **Ask AI Co-Host** and ask "What do I need to do today?"
 
-![The current Overview dashboard showing unread messages, open tasks, check-ins, check-outs, new reviews, new reservations, and operating panels](/screenshots/welcome-to-symplehost/overview-dashboard.png)
+## Common Problems
 
----
+**Everything shows zero.** That is normal on a new account. The numbers fill in once you have a property and bookings.
 
-## Filtering Your Dashboard
+**The numbers look wrong.** Check that you haven't chosen one property or **My tasks only**. Then check your timezone in **Settings** → **General**.
 
-You can narrow the dashboard to focus on the work you need:
+**I don't see Overview.** Your role may not include it. Ask your account owner or admin.
 
-### By Property
-Use the **All Properties** dropdown to focus on one listing, or keep it on **All Properties** for the full workspace view.
-
-### By Ownership
-Use **My tasks only** when you want to focus on work assigned to you instead of the whole team.
-
-### Refreshing the dashboard
-Click **Refresh** after making changes elsewhere, such as creating tasks or updating reservations, to reload the latest state.
-
----
-
-## Timeline Sections
-
-Below the attention cards, you'll find practical operating panels:
-
-### Today's schedule
-Shows arrivals and departures for today. Use this to confirm what needs to happen before guests arrive or after they leave.
-
-### Upcoming arrivals
-Shows guests arriving over the next few days, including the property and arrival timing, so you can prepare ahead.
-
-### Needs a reply
-Highlights conversations that need attention, so guest communication does not depend on memory.
-
-### Tasks & reminders
-Shows overdue and upcoming work for your team, helping you keep cleaning, maintenance, and guest follow-up moving.
-
----
-
-## When to Use the Dashboard
-
-- **Every morning** — Check unread messages, arrivals, departures, and overdue tasks.
-- **Before check-in time** — Review today's schedule and upcoming arrivals.
-- **After a new booking** — Confirm guest details, payment status, and any prep tasks.
-- **Per property** — Filter to a single listing when you want to focus on one property's work.
-
----
-
-## Troubleshooting
-
-### The dashboard shows all zeros
-If you've just created your account, the dashboard won't have data until you've added listings and bookings. Add your first listing and create a test booking to see the dashboard come to life.
-
-### Numbers don't match what I expect
-Check the property filter and whether **My tasks only** is enabled. Also verify your timezone in **Settings → General**, as this affects which day bookings fall into.
-
----
+**I want to see money, not tasks.** Go to **Financial Reports**. See [Read Your Financial Reports](/platform-guides/financial-reports-and-ai-reports/).
 
 ## Related Articles
 
-- [Welcome to SympleHost](/getting-started/welcome-to-symplehost/)
+- [Finding Your Way Around SympleHost](/getting-started/navigating-symplehost/)
+- [Viewing Your First Reservation](/getting-started/viewing-your-first-reservation/)
 - [How to Manage Bookings & Your Calendar](/platform-guides/manage-bookings-and-calendar/)
-- [How to Set Up Your Pricing & Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/)

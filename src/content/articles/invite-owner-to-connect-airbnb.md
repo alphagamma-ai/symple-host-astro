@@ -10,7 +10,7 @@ tags:
   - Channel Manager
   - OTA
   - Troubleshooting
-date: '2026-11-27'
+date: '2026-12-27'
 draft: false
 ---
 
@@ -44,7 +44,7 @@ If the Airbnb account is yours, you don't need an invite. Connect it yourself fr
 
 1. Go to **Channel Manager** and click **Connect OTA**.
 2. Select **Airbnb**.
-3. On the connect screen, find the card **Not the account owner?** and click **Create invite link**.
+3. On the connect screen, find the card **Not the account owner?** and click **Create invite link**. If you see **Choose an Airbnb account** instead, click **Not your Airbnb account? Invite the owner** at the bottom.
 4. In **Who is this for?**, type a name you'll recognise later, for example *Maria — Bali villas*.
 5. Click **Generate link**.
 6. Click **Copy** and send the link to the owner by WhatsApp or email.

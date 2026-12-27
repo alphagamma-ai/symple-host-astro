@@ -1,6 +1,6 @@
 ---
 title: Creating Your Account & Workspace
-description: Sign up for SympleHost and set up your profile, workspace, company details, and team in a few minutes.
+description: Sign up for SympleHost, verify your email and WhatsApp number, set up your business profile, and start your 14-day free trial.
 category: getting-started
 section: Start here
 sectionOrder: 2
@@ -8,161 +8,95 @@ tags:
   - Onboarding
   - Account
   - Setup
-date: '2026-04-13'
+date: '2026-12-27'
 draft: false
 ---
 
-**Sign up, set up your profile and workspace, invite your team, and verify your email — six steps, around ten minutes, and SympleHost is yours.**
-
----
-
-> **TL;DR:** Onboarding is a six-step wizard — sign up, set up your profile, enter company info, tell us your scale, invite your team (optional), and verify your email. Anything you skip you can come back to from Settings later. Once you're in, swap in your profile photo (Settings → Profile) and workspace logo (Settings → General → Workspace Branding) — that's what makes the platform feel branded as *your* business, not generic software.
-
----
+Signing up takes about 10 minutes. You then have a 14-day free trial.
 
 ## Before You Start
 
-You need two things to start your 14-day trial:
+Have these ready:
 
-- **A business email address.** Personal email providers such as Gmail, Yahoo or Outlook can't be used for a host account. If you run your business from a personal address, email [support@symplehost.ai](mailto:support@symplehost.ai) and we'll set you up.
-- **A payment card.** You add it when you start your trial. It isn't charged during the trial, and you can cancel anytime before the trial ends. Accounts billed in Indian rupees (INR) can start the trial without a card.
+- **A business email address.** Personal addresses such as Gmail, Yahoo or Outlook can't be used for a host account. If you run your business from a personal address, email [support@symplehost.ai](mailto:support@symplehost.ai) and we'll set you up.
+- **A phone with WhatsApp.** You verify your number with a code. This step is required.
+- **A payment card.** You may be asked for it when you choose a plan. It isn't charged during the trial, and you can cancel before the trial ends.
 
----
+## Step 1: Sign Up
 
-## What Is the Onboarding Flow?
+1. Go to the [sign-up page](https://app.symplehost.ai/en/onboarding/signup).
+2. Click **Continue with Google** to use your Google work account. Or enter your name, business email and a password.
+3. Click **Start free trial**.
 
-When you first sign up for SympleHost, you'll walk through a short setup wizard — six steps that get your account ready to use. You only do this once, and you can skip optional steps and come back to them later.
+Your password needs at least 6 characters, with one capital letter, one small letter and one number.
 
----
+![The sign-up form, with Continue with Google and the email form](/uploads/getting-started/sign-up.webp)
 
-## How to Create Your Account
+## Step 2: Verify Your Email
 
-### Step 1: Sign Up
+Open the email from SympleHost and click the link. If you signed up with Google, you skip this step.
 
-1. Go to the SympleHost signup page.
-2. Enter your **Email address** (use your business email), **First name**, **Last name**, **Password**, and **Confirm password**.
-3. Check the box to accept the **Terms & Conditions**.
-4. Click **Sign Up**.
+No email? Check your spam folder first. Then click **Resend email**, or **Change email** if you typed it wrong.
 
-💡 **Tip:** If you received an invitation link from a team member, your email may already be filled in. Just set your password and continue.
+## Step 3: Verify Your WhatsApp Number
 
-![The signup form with all fields visible and the "Sign Up" button at the bottom](/screenshots/creating-your-account/signup-form.png)
+Enter your number, then type the 6-digit code we send you. Click **Continue**.
 
----
+This is your own number, so you can talk to AI Co-Host on WhatsApp. It isn't the number your guests write to. You connect that one later.
 
-### Step 2: Set Up Your Profile
+## Step 4: Set Up Your Business Profile
 
-1. Optionally upload a **Profile photo** (JPG or PNG, up to 5MB).
-2. Select your **Gender** if you'd like (this is optional).
-3. Choose your **Preferred Language** from the dropdown — options include English, Indonesian, Spanish, French, German, and Japanese.
-4. Click **Continue** — or click **Skip** to do this later.
+1. **Choose your country.** Pick where your business works and where its bank account is. Your currency comes from this.
+2. **Choose how you are signing up:** **Business or company**, or **I'm signing up as a person** if you don't have a registered company.
+3. **Enter your legal name.** It is used on invoices. A business can also add a trading name, which is the name guests see.
+4. **Check the timezone.**
+5. **Answer two short questions:** whether you use property management software today, and how many listings you have.
+6. Click **Continue**.
 
-![The profile setup step showing the photo upload area and language dropdown](/screenshots/creating-your-account/profile-setup.png)
+⚠️ **Take care with the country.** It sets your currency and which payment gateways you can use.
 
----
+## Step 5: Take the Tour and Start Your Trial
 
-### Step 3: Enter Company Information
+You now see a short tour of SympleHost. On the last step, click **Connect your first property**. **This starts your 14-day trial.**
 
-This step sets up your workspace — the account where you and your team will manage everything.
+If you click **Exit tour** before the last step, your trial hasn't started yet. To start it:
 
-1. Enter your **Legal Name** (your business or registered name). This is required.
-2. Optionally enter a **Business Name** if it's different from your legal name. This will be used as your workspace name.
-3. Select your **Country** from the dropdown. This automatically sets your **Currency** (you'll see it fill in once you pick a country).
-4. Your **Timezone** is detected automatically from your browser, but you can change it if needed.
-5. Click **Continue**.
+1. Go to **Settings** → **Billing**.
+2. Click **Start Free Trial**.
+3. Choose a plan and follow the steps on the payment page.
 
-⚠️ **Important:** Your currency is tied to your country selection. Make sure you choose the right country, as this affects how prices are displayed across your account.
+**Not sure if your trial is running?** **Settings** → **Billing** shows how many days are left.
 
----
+## Make It Yours
 
-### Step 4: Tell Us About Your Scale
+**Add your logo**
 
-SympleHost asks how many properties you manage so it can tailor the experience for you.
+1. Click your name in the top right, then **Settings** → **General**.
+2. In **Workspace Branding**, click **Edit Settings**.
+3. Upload a square image, at least 256 × 256 pixels and up to 10 MB.
+4. Click **Save Changes**.
 
-1. Choose one of the four options:
-   - **1–5 properties**
-   - **6–20 properties**
-   - **21–50 properties**
-   - **51+ properties**
-2. Click **Continue**.
+**Add your photo**
 
-Don't worry — this is just informational. You can manage any number of properties regardless of what you select here.
+Go to **Settings** → **Profile** and click the camera icon on your picture.
 
----
+## Common Problems
 
-### Step 5: Invite Team Members (Optional)
+**It says my email is a personal address.** Use your company email, or write to [support@symplehost.ai](mailto:support@symplehost.ai) and we'll set you up.
 
-If you work with co-hosts, cleaners, or managers, you can invite them now.
+**It says my phone number is already verified by another account.** Each number can be used once. Use a different number, or contact us if you don't know which account has it.
 
-1. Enter a team member's **Email address**.
-2. Select their **Role** from the dropdown:
-   - **Account Admin** — full access to everything
-   - **Account Manager** — manages listings, bookings, and guests
-   - **Booking Coordinator** — handles reservations and guest communication
-   - **Staff** — limited access for task-based work (cleaning, maintenance)
-3. Click **Add** to add them to the invite list.
-4. Repeat for additional team members.
-5. Click **Finish onboarding** when done — or skip this step entirely.
+**I left before I finished.** If you haven't verified your email yet, click the link in the email. If you have, [log in](https://app.symplehost.ai/en/login) with the same email to continue.
 
-💡 **Tip:** You can always invite team members later from **Settings → Team Members**.
+**My currency is wrong.** Go to **Settings** → **General**, click **Edit Settings** and change your country. Do this before you set your prices.
 
-### Step 6: Verify Your Email
+## What to Do Next
 
-1. Check your inbox for a verification email from SympleHost.
-2. Click the **verification link** in the email.
-3. You'll be redirected to a confirmation page — your account is now active.
-
-If you don't see the email, check your spam folder. You can also click **Resend** on the verification page (there's a 60-second cooldown between sends). If you entered the wrong email, click **Change email** to go back and correct it.
-
-## Make SympleHost Feel Like Yours
-
-Your profile photo and your company logo are the two fastest wins for branding your workspace. They show up across the dashboard, team activity, and guest-facing pages — so the platform stops feeling like generic software and starts feeling like *your* business.
-
-### Change your profile photo
-
-Your profile photo appears next to your name in messages, comments, and activity feeds, so teammates and guests can put a face to your name.
-
-1. Go to **Settings → Profile**.
-2. Click your current photo (or the placeholder avatar) to upload a new one.
-3. Choose a JPG or PNG up to 5MB.
-4. Click **Save**.
-
-### Add or change your workspace logo
-
-Your workspace logo appears in the app header, the sidebar, and across guest-facing surfaces like your direct booking website and guest emails — making everything feel branded as yours, not SympleHost.
-
-1. Go to **Settings → General**.
-2. In the **Workspace Branding** section, click **Upload Logo**.
-3. Choose a square image, at least **256×256 pixels**, max **10MB** (JPG or PNG).
-4. Your changes save automatically.
-
-While you're there, you can also update your **Workspace Name** — it's what shows up in the app header and outgoing emails, so use what your team and guests will recognise.
-
-![The Workspace Branding section in Settings → General, with the Workspace Name field and the Upload Logo button](/screenshots/creating-your-account/workspace-branding.png)
-
-💡 **Tip:** Use a clean, square logo with a transparent background where possible — it'll render crisply in the rounded slots used across the app.
-
----
-
-## Troubleshooting
-
-### I didn't receive the verification email
-Check your spam or junk folder first. If it's not there, go back to the verification page and click **Resend**. Make sure the email address shown (partially masked for privacy) is correct. If it's wrong, click **Change email** to fix it.
-
-### It says my email is a personal email provider
-Sign up with your company email address instead. If you run your business from a personal address, email [support@symplehost.ai](mailto:support@symplehost.ai) and we'll set you up.
-
-### I accidentally skipped a step during onboarding
-No problem. You can update your profile anytime from **Settings → Profile**, and your company details from **Settings → General** and **Settings → Company**.
-
-### My currency is wrong
-Currency is automatically set based on your country selection. To change it, go to **Settings → General** and update your country — the currency will update to match.
-
----
+Follow the [day-one checklist](/getting-started/your-first-24-hours-in-symplehost/). It starts with your first property.
 
 ## Related Articles
 
-- [I Started My Trial and Connected My Listings. Now What?](/getting-started/started-trial-connected-listings-now-what/)
-- [Setting Up Your Company Profile](/getting-started/setting-up-company-profile/)
-- [Welcome to SympleHost](/getting-started/welcome-to-symplehost/)
+- [Your First 24 Hours in SympleHost](/getting-started/your-first-24-hours-in-symplehost/)
+- [Set Up Your Company Profile](/getting-started/setting-up-company-profile/)
+- [Before You Connect Airbnb: 3 Things to Know](/getting-started/before-you-connect-airbnb/)
 - [How to Add Team Members & Assign Roles](/getting-started/add-team-members-and-roles/)

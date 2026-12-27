@@ -11,7 +11,7 @@ tags:
   - Import
   - OTA
   - Channel Manager
-date: '2026-09-17'
+date: '2026-12-27'
 draft: false
 ---
 
@@ -45,7 +45,7 @@ After connecting, use [How to Set Markups for All OTAs](/platform-guides/set-cha
 ## Open Channel Manager
 
 1. Click **Listings** in the sidebar.
-2. Open **Channel Managers** above the property list.
+2. Open **Channel Manager** above the property list.
 3. Review existing channel accounts, the properties and rooms they cover, and their sync status.
 4. Click **Connect OTA**.
 
@@ -69,7 +69,7 @@ The connection wizard shows each supported platform and the type of information 
 
 ### Step 1: Choose Airbnb
 
-1. Open **Listings → Channel Managers**.
+1. Open **Listings → Channel Manager**.
 2. Click **Connect OTA**.
 3. Select **Airbnb**.
 
@@ -77,7 +77,11 @@ Airbnb is the recommended first connection because SympleHost can use it to crea
 
 ### Step 2: Connect or Choose an Airbnb Account
 
-SympleHost shows Airbnb accounts already connected to the workspace.
+First, turn off **Smart Pricing** in Airbnb. SympleHost sends your prices from now on.
+
+If this is your first Airbnb account, click **Continue with Airbnb** and approve the request in the popup.
+
+If an account is already connected, you can choose:
 
 - Choose **Use this account** when the correct Airbnb account is already present.
 - Choose **Connect another account** to sign in to a different Airbnb account.
@@ -95,11 +99,13 @@ SympleHost fetches the listings available in the connected Airbnb account. This 
 | --- | --- |
 | **Import** | The Airbnb listing does not exist in SympleHost. A new SympleHost property will be created. |
 | **Map** | The same property already exists in SympleHost. Link Airbnb to the existing property instead of creating a duplicate. |
-| **Skip** | You do not want to connect this Airbnb listing now, or it is already linked. |
+| **Skip** | You do not want to connect this Airbnb listing now. |
 
 ![Airbnb listing selection showing Import, Map, Skip, and an already-linked property](/screenshots/connect-otas/airbnb-choose-listings.png)
 
-Review the totals for **Import**, **Map**, and **Skip**, then click **Continue**. Keep the tab open while SympleHost completes the setup.
+Listings that are already linked show the property name. You don't need to do anything with them.
+
+Tick the box to confirm that prices and availability will now come from SympleHost. Then click the button at the bottom. It shows what you chose, for example **Import 3**.
 
 ### Step 4: Follow the Import Progress
 
@@ -112,7 +118,8 @@ During setup, progress can appear in several places:
 | **Importing X/Y** in the top bar | SympleHost is still creating or linking listings. | Let the import continue. Click the indicator to open the affected properties. |
 | **Setting up** on a property | That listing is moving through its setup steps. | Open the property to see its current step and progress. |
 | **Setting up X listings** in Channel Manager | One or more listings under that channel connection are still being prepared. | You can continue working elsewhere and return later. |
-| **Import finished** | Every listing in that import completed successfully. | Review the new properties, then dismiss the message when ready. |
+| **3 listings imported** | Every listing in that import is done. | Review the new properties, then dismiss the message. |
+| **Reservations syncing** | Your existing bookings are still arriving. | Wait. You don't need to do anything. |
 | **Needs attention** or a red count | One or more listings stopped before setup completed. | Open the indicator or channel connection, select the affected listing, and review the failed step. |
 
 These messages are temporary and only appear while a real import is running or needs attention, so your screen may move directly to the completed connection view.
@@ -120,6 +127,10 @@ These messages are temporary and only appear while a real import is running or n
 Do not start the same import again just because setup is still in progress. Larger listings, or properties with several rooms, can take several minutes while SympleHost creates rooms, rate plans, availability, pricing, and channel mappings.
 
 > **Give the first sync time to finish.** SympleHost shows the setup status while it sends availability, rates, reservations, and restrictions between systems. During this initial sync, an OTA calendar may temporarily appear blocked or not yet show the latest availability. This is a protective state while the calendars reconcile, not necessarily a problem with the connection. Owner blocks can also take a little time to reach every connected channel. Wait until the listing changes from **Setting up** to **Live / In sync**, then refresh the OTA calendar and check again before changing mappings or reconnecting the account.
+
+### Draft or Published?
+
+Imported properties start as **drafts**. A property with a nightly rate is published for you, about an hour after its existing bookings are requested. If yours stays a draft, open it and check what is missing in the **Finish setting up** card.
 
 ### Step 5: Verify the Airbnb Connection
 
@@ -158,7 +169,7 @@ Booking.com allows one connectivity provider at a time.
 
 ### Step 2: Request the Connection in SympleHost
 
-1. Open **Listings → Channel Managers**.
+1. Open **Listings → Channel Manager**.
 2. Click **Connect OTA**.
 3. Choose **Booking.com**.
 4. Enter the numeric **Hotel ID** from the Booking.com Extranet.
@@ -170,13 +181,11 @@ SympleHost will notify you when the connection is approved.
 
 ### Step 3: Map Rooms and Rates
 
-After approval:
+You can map your rooms straight away. Syncing starts after Booking.com approves the connection.
 
-1. Open the Booking.com connection in Channel Manager.
-2. Match each Booking.com room or room type to the correct SympleHost listing.
-3. Match the correct rate plans.
-4. Review availability and pricing before starting sync.
-5. Save the mappings and complete the sync step.
+1. For each Booking.com room, choose **Map** and select your property, or choose **Skip**.
+2. For each rate, select a season, or choose **Don't sync**. One rate in each mapped room must use your base season.
+3. Click **Continue**.
 
 Do not map different room types to the same SympleHost listing unless they genuinely share the same rooms and **Number of units**.
 
@@ -185,7 +194,7 @@ Do not map different room types to the same SympleHost listing unless they genui
 For VRBO, Expedia, Agoda, MakeMyTrip, and Trip.com:
 
 1. Create or import the property in SympleHost first.
-2. Open **Listings → Channel Managers → Connect OTA**.
+2. Open **Listings → Channel Manager → Connect OTA**.
 3. Choose the platform.
 4. Enter the requested login, verification code, Extranet ID, Hotel ID, hotel code, or API credentials.
 5. Complete any connectivity-provider approval required in the OTA portal.
@@ -223,7 +232,7 @@ Importing a property and connecting a channel are related but different actions.
 
 ### Airbnb shows the property as already linked
 
-Choose **Skip** unless you intentionally need to change the existing mapping. Do not import it again, because that can create a duplicate property.
+Leave it as it is. It is already connected to the property shown. To link it to a different listing, see [How to Replace an Old Airbnb Listing](/getting-started/replace-airbnb-listing-on-a-property/).
 
 ### The correct Airbnb account is not listed
 

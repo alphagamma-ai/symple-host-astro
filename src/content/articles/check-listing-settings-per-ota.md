@@ -10,18 +10,18 @@ tags:
   - Pricing
   - Airbnb
   - Markups
-date: '2026-10-07'
+date: '2026-12-27'
 draft: false
 ---
 
 ## Where to Find a Listing's OTA Settings
 
-Each listing has settings that apply to one OTA (online travel agency) at a time, such as its markup or minimum nights on that OTA. You can check them in two places in **Channel Manager**:
+Each listing has settings that apply to one OTA (online travel agency) at a time, such as its markup or minimum nights on that OTA. You can check them in two places:
 
-- **Listing mapping tab:** one panel per listing, with a card for each OTA the listing is mapped to.
-- **Channels tab:** one panel per OTA connection, with a **Settings** view for each mapped listing.
+- **Channel Manager → Listing mapping tab:** one panel per listing, with a card for each OTA the listing is mapped to.
+- **The property itself:** more detailed settings for Airbnb.
 
-This guide uses Airbnb as the example. Use the same steps for the other OTAs your listing is mapped to.
+This guide uses Airbnb as the example. Option 1 works the same way for your other OTAs.
 
 ## Open Channel Manager
 
@@ -86,35 +86,16 @@ If the listing is not mapped to an OTA, the panel shows a line such as **Not on 
 
 Click **Save changes** to save, or **Close** to leave the panel.
 
-## Option 2: Check Settings from the Channels Tab
+## Option 2: Check Airbnb Settings from the Property
 
-### Open the OTA Connection
+1. Go to **Listings** and open the property.
+2. Click **Manage**, then **Airbnb settings**. You only see this if the property is connected to Airbnb.
 
-1. Click the **Channels** tab.
-2. Find the OTA in the Channels table and click **Edit** on its row. The connection panel opens on the right.
+There are six tabs: **Price**, **Availability**, **Booking**, **Checkout tasks**, **Promotions** and **Content**.
 
-![Channel Manager Channels tab with the summary bar, Connect OTA button, and the Channels table listing two Airbnb connections and a Booking.com connection with their Structure, Covers, and Sync status, and an arrow pointing to the Listing mapping tab](/screenshots/check-listing-settings-per-ota/04-channels-tab.png)
-
-The table shows each connection's **OTA account**, **Structure** (for example **UNIT** or **HOTEL**), what it **Covers**, and its **Sync** status, such as **Live**, **Not connected**, or **Mapping**. The bar above the table shows an overall summary, such as **Connected**, the number of properties, rooms, and rate plans, when it last synced, and **All in sync**.
-
-### Open the Listing's Settings
-
-The connection panel shows the OTA's status, for example **Live via channex**. Use **Mapped**, **Not mapped**, **Ignored**, and **All** to filter the listings, or **Search listings**.
-
-Each row under **Mapped listings** shows the listing name, its listing ID on the OTA, its sync status (such as **In sync**), and its markup (such as **+130.0%**).
-
-1. Find the listing under **Mapped listings**.
-2. Click **Settings** on that row.
-
-![Airbnb connection panel showing Live via channex, the Mapped, Not mapped, Ignored, and All filters, and the mapped listing Airbnb flat with a +130.0% markup and Pricing, Settings, and Disconnect buttons, with an arrow pointing to Settings](/screenshots/check-listing-settings-per-ota/05-connection-panel-settings.png)
+The same **Manage** menu also has the settings from Option 1, for every OTA.
 
 ### Check the Price Tab
-
-The Settings view shows the listing name, its listing ID and sync status, and three tabs: **Price**, **Availability**, and **Booking**. Click **Back to listings** to return to the list.
-
-![Airbnb listing Settings view showing Back to listings, the Price, Availability, and Booking tabs with an arrow pointing to them, the CURRENCY & BASE PRICES fields, and the LENGTH-OF-STAY DISCOUNTS section with Add discount rule](/screenshots/check-listing-settings-per-ota/06-listing-settings-price-tab.png)
-
-The **Price** tab has these sections:
 
 **CURRENCY & BASE PRICES**
 
@@ -130,11 +111,11 @@ The **Price** tab has these sections:
 
 A **STANDARD FEES** section follows below.
 
-The **Availability** and **Booking** tabs hold more settings for the listing on this OTA. They are not covered in this guide yet.
+The **Price** tab also has **Occupancy taxes**. The **Promotions** tab turns some of Airbnb's own promotions on or off.
 
 ## Discounts You Set in Airbnb
 
-Discounts and promotions you set up inside Airbnb itself, such as Airbnb's **Top-rated guests discount**, are not affected by SympleHost. Keep managing them in Airbnb. See [How to Manage Airbnb-Specific Discounts](/platform-guides/manage-airbnb-specific-discounts/).
+Discounts and promotions you set up inside Airbnb itself, such as Airbnb's **Top-rated guests discount**, are not removed when you connect. You can manage some of them in the **Promotions** tab. See [How to Manage Airbnb-Specific Discounts](/platform-guides/manage-airbnb-specific-discounts/).
 
 ## Related Articles
 
