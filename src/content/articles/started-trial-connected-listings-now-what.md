@@ -12,60 +12,45 @@ date: '2026-12-27'
 draft: false
 ---
 
-Your listings are in. You now have two weeks to see SympleHost work on real bookings. Start with the first two steps, because they affect your bill and your calendar.
+Your listings are in. You now have two weeks to see SympleHost work on real bookings. Start with your calendar, then your payments and messages. The rest builds on those.
 
 ## Your Two-Week Plan
 
 | When | Do this | Why |
 |---|---|---|
-| **Day 1** | [1. Archive listings you don't need](#1-archive-listings-you-dont-need) | You only pay for the ones you use |
-| **Day 1** | [2. Check prices and link calendars](#2-check-prices-and-link-calendars) | Avoid double bookings |
-| **Days 2 to 3** | [3. Connect your payment gateway](#3-connect-your-payment-gateway) | Guests can pay you directly |
-| **Days 2 to 3** | [4. Connect WhatsApp, Instagram and Facebook](#4-connect-whatsapp-instagram-and-facebook) | All messages in one inbox |
-| **Days 4 to 5** | [5. Set up direct booking](#5-set-up-direct-booking) | Take bookings without a booking site |
-| **Days 5 to 7** | [6. Teach your AI Co-Host](#6-teach-your-ai-co-host) | It needs a few days of your corrections |
-| **Week 2** | [7. Set up operations](#7-set-up-operations) | Cleaning is planned from your bookings |
-| **Week 2** | [8. Read your financial reports](#8-read-your-financial-reports) | See what each property earns |
+| **Day 1** | [1. Check your listings and calendars](#1-check-your-listings-and-calendars) | Right prices, no double bookings |
+| **Days 2 to 3** | [2. Connect your payment gateway](#2-connect-your-payment-gateway) | Guests can pay you directly |
+| **Days 2 to 3** | [3. Connect WhatsApp, Instagram and Facebook](#3-connect-whatsapp-instagram-and-facebook) | All messages in one inbox |
+| **Days 4 to 5** | [4. Set up direct booking](#4-set-up-direct-booking) | Take bookings without a booking site |
+| **Days 5 to 7** | [5. Teach your AI Co-Host](#5-teach-your-ai-co-host) | It needs a few days of your corrections |
+| **Week 2** | [6. Set up operations](#6-set-up-operations) | Cleaning is planned from your bookings |
+| **Week 2** | [7. Read your financial reports](#7-read-your-financial-reports) | See what each property earns |
 | **2 days before it ends** | [Check your bill](#before-your-trial-ends) | No surprises on your first invoice |
 
-Short on time? Do steps 1, 2, 4 and 6 first.
+Short on time? Do steps 1, 3 and 5 first.
 
-## 1. Archive Listings You Don't Need
-
-When you connect Airbnb, old or unused listings can come in too. Each one counts in your subscription, even if it isn't published.
-
-Go to **Listings**, click **Actions** next to the property, then **Archive**.
-
-- **It disconnects the booking sites.** Your listing stays live on Airbnb or Booking.com, but SympleHost no longer updates its calendar. If you don't want bookings there, pause it on that site too.
-- **It doesn't cancel bookings.** Check for upcoming guests first.
-- **You can restore it later.** You then need to publish it and connect its channels again.
-- **Does the property have units?** They may still count in your subscription. Email [support@symplehost.ai](mailto:support@symplehost.ai) before your trial ends and we'll check.
-
-**Do this at least a day before your trial ends.** If an invoice has already been created, archiving won't change it, and that invoice still needs to be paid.
-
-Guide and video: [Archive or Restore a Property](/platform-guides/archive-or-restore-a-property/)
-
-## 2. Check Prices and Link Calendars
+## 1. Check Your Listings and Calendars
 
 1. Open **Calendars** and check that your prices and booked nights look right.
 2. Do you sell the same place in two ways, such as a whole villa and its rooms? Link those calendars, so a booking on one closes the other.
 3. Connect your other booking sites in **Channel Manager**.
+4. Did any old listings come in that you don't use? [Archive them](/platform-guides/archive-or-restore-a-property/), so you don't pay for them.
 
 Guides: [Link Property Calendars](/platform-guides/link-property-calendars/) · [Pricing and Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/) · [Connect Other Channels](/getting-started/import-listings-from-ota/)
 
-## 3. Connect Your Payment Gateway
+## 2. Connect Your Payment Gateway
 
 You need this before you can take payment for a direct booking. Some gateways take a few days to approve an account, so start early.
 
 Guides: [Stripe](/getting-started/set-up-payments-stripe/) · [Razorpay, with video](/getting-started/connect-razorpay/) · [Xendit](/getting-started/connect-xendit/) · [DOKU](/getting-started/connect-doku/)
 
-## 4. Connect WhatsApp, Instagram and Facebook
+## 3. Connect WhatsApp, Instagram and Facebook
 
 Guests write to you in many places. Connect them, and every message comes to one inbox. Then send yourself a test message from another phone and reply to it from SympleHost.
 
 Guide and video: [Connect WhatsApp, Instagram, Facebook and More](/platform-guides/connecting-messaging-integrations/)
 
-## 5. Set Up Direct Booking
+## 4. Set Up Direct Booking
 
 There are two ways, and you can use both:
 
@@ -74,7 +59,7 @@ There are two ways, and you can use both:
 
 Guides and video: [Checkout Pages](/platform-guides/set-up-checkout-pages-and-direct-booking-links/) · [Direct Booking Website](/platform-guides/create-and-publish-a-direct-booking-website/)
 
-## 6. Teach Your AI Co-Host
+## 5. Teach Your AI Co-Host
 
 1. Add what guests ask about most: Wi-Fi, parking, check-in and house rules.
 2. Keep it on **Suggestion** at first. It writes the reply, and you decide if it is sent.
@@ -84,13 +69,13 @@ Start this in your first week. You then have real guest questions to teach it wi
 
 Guides and videos: [Set Up Your AI Co-Host](/platform-guides/organise-ai-co-host-knowledge/) · [Off, Suggestion or On](/platform-guides/autopilot-off-suggestion-on/) · [Scheduled Messages](/platform-guides/set-up-automated-messages/)
 
-## 7. Set Up Operations
+## 6. Set Up Operations
 
 Add your cleaners, and set up cleaning tasks that follow your check-outs. Try it with one property first.
 
 Guide and video: [Set Up Housekeeping from Start to Finish](/platform-guides/set-up-housekeeping/) · [Add Team Members](/getting-started/add-team-members-and-roles/)
 
-## 8. Read Your Financial Reports
+## 7. Read Your Financial Reports
 
 By week 2 you have real bookings to look at. See what each property earns, who hasn't paid, and how full you are. You can also ask for a report in your own words.
 
@@ -101,7 +86,7 @@ Guide and videos: [Read Your Financial Reports](/platform-guides/financial-repor
 Two days before the end, go to **Settings**, then **Billing**, and check:
 
 - [ ] **The end date** of your trial.
-- [ ] **What you will pay for.** Every property that isn't archived counts. Each published service counts too.
+- [ ] **What you will pay for.** Every property that isn't [archived](/platform-guides/archive-or-restore-a-property/) counts, even if it isn't published. Each published service counts too.
 - [ ] **Your payment method.**
 
 | If | Then |
@@ -117,5 +102,4 @@ Email [support@symplehost.ai](mailto:support@symplehost.ai) and tell us which st
 ## Related Articles
 
 - [Your First 24 Hours in SympleHost](/getting-started/your-first-24-hours-in-symplehost/)
-- [Archive or Restore a Property](/platform-guides/archive-or-restore-a-property/)
 - [How to Download Your Invoices and Receipts](/getting-started/download-invoices-and-receipts/)
