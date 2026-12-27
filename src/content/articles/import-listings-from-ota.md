@@ -182,6 +182,8 @@ Do not map different room types to the same SympleHost listing unless they genui
 
 ## Connect Other Booking Platforms
 
+⚠️ **Important:** Agoda, VRBO, Tiket.com, and Traveloka only send bookings made after you connect. Before you go live, add your upcoming stays from these channels by hand, nearest check-in first. See [Add a Stay Booked on Another Channel](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel) for the steps, including how to avoid asking a guest to pay twice.
+
 For VRBO, Expedia, Agoda, MakeMyTrip, and Trip.com:
 
 1. Create or import the property in SympleHost first.

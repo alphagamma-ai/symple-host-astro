@@ -23,6 +23,7 @@ Create one when:
 - a guest pays by bank transfer, cash, or another offline method
 - you need to hold dates while payment is being arranged
 - you want the stay to appear on the calendar and in reports
+- a guest booked on Agoda, VRBO, Tiket.com, or Traveloka before you connected that channel (see [Add a Stay Booked on Another Channel](#add-a-stay-booked-on-another-channel))
 
 Use **Block day** instead of a reservation when the dates are unavailable for maintenance, owner use, or an internal hold with no guest attached.
 
@@ -78,6 +79,19 @@ You can record:
 If you leave **Money received** off, SympleHost creates the reservation without recording payment. Use this when you want to send/manage a payment link or when the team needs to hold the dates while payment is still being arranged.
 
 If the reservation saves but the payment record fails, open the reservation detail page and record the payment from there. The booking itself is still created.
+
+---
+
+## Add a Stay Booked on Another Channel
+
+Agoda, VRBO, Tiket.com, and Traveloka only send bookings made after you connect them. Add earlier upcoming stays yourself, nearest check-in first.
+
+⚠️ **Don't ask the guest to pay twice:** If you save a guest email with money still owing, SympleHost emails the guest about 15 minutes later asking for payment. If the guest already paid the channel, do one of these:
+
+- Leave the guest's email blank and use their phone number with country code.
+- Choose **Record money received** and enter the full amount before you save.
+
+The stay shows as a direct booking. Put the channel's booking number in the notes, and update the stay yourself if the guest changes or cancels on the channel.
 
 ---
 

@@ -54,6 +54,14 @@ On **Connect your VRBO account**:
 
 After you sign in, VRBO sends a code to your device. Enter that code in SympleHost to verify your account.
 
+## Before You Choose Listings: Add Your Upcoming VRBO Bookings
+
+VRBO only sends SympleHost bookings made **after** you connect. Disconnecting and reconnecting won't bring in older ones.
+
+Before you link your listings in Step 4, list your upcoming VRBO stays and add each one as a manual reservation, nearest check-in first. Otherwise those dates can look free on your other channels. See [Creating a Reservation Manually](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), including how to avoid emailing a payment request to a guest who already paid VRBO.
+
+Stays you add this way show as direct bookings. If the guest changes or cancels on VRBO, check the stay in SympleHost and update it yourself.
+
 ## Step 4: Choose Listings
 
 Continue to **Choose listings** and pick which VRBO listings to link.

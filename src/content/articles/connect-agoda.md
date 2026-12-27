@@ -21,6 +21,7 @@ Have the following ready:
 - Access to the property in **Agoda YCS**, with permission to manage its connectivity provider.
 - The matching property in SympleHost, with its Number of units and pricing set up.
 - The Agoda rooms and rate plans you want to connect.
+- A list of your upcoming Agoda stays. Agoda doesn't send bookings made before you connect, so you add these yourself in [Step 4](#step-4-add-your-upcoming-agoda-bookings-by-hand).
 
 If the property does not exist in SympleHost yet, [add it manually](/getting-started/adding-a-listing-manually/) or [import it from Airbnb](/getting-started/import-listings-from-ota/). For a guesthouse or boutique hotel that is one standalone property with several rooms, set the Number of units when you create the listing — the calendar handles that inventory. See [Setting Up a Guesthouse or Boutique Hotel with Several Rooms](/platform-guides/set-room-quantity-for-guesthouses-and-boutique-hotels/).
 
@@ -62,9 +63,31 @@ Use the identifier issued by **Agoda** for this property. A SympleHost listing I
 
 ![SympleHost Agoda Connect account screen showing the Property ID field and Request connection button](/screenshots/connect-otas/agoda-request-connection.png)
 
-SympleHost will notify you once the connection is approved. After approval, open the connection and continue to **Map rooms**. Submitting the request does not mean your rooms are already mapped or syncing.
+SympleHost will notify you once the connection is approved. After approval, add your upcoming Agoda stays (Step 4), then open the connection and continue to **Map rooms** (Step 5). Submitting the request does not mean your rooms are already mapped or syncing.
 
-## Step 4: Map Rooms and Rate Plans
+## Step 4: Add Your Upcoming Agoda Bookings by Hand
+
+Agoda only sends SympleHost bookings made **after** you connect. Stays booked before that won't appear on your SympleHost calendar, and those dates can look free on your other channels. Add them before you map your rooms and go live.
+
+1. In Agoda Partner Portal, list every upcoming stay, including guests who are staying now.
+2. Start with the nearest check-in. In SympleHost, click **Calendars** and open the **Properties** tab.
+3. Click the check-in date on the matching listing and choose **New reservation**.
+4. Enter the check-out date and guest details. Use the guest's phone number with country code and leave the email blank (see the warning below). Put the Agoda booking number in the notes so you can match the two later.
+5. Save, then repeat for the next stay.
+
+For every field, see [Creating a Reservation Manually](/platform-guides/creating-a-reservation-manually/).
+
+⚠️ **Don't ask the guest to pay twice:** If you save a guest email with money still owing, SympleHost emails the guest about 15 minutes later asking for payment. For a guest who already paid Agoda, leave the email blank. If you need the email on file, choose **Record money received** and enter the full amount before you save.
+
+⚠️ **Important:** Once the connection is live, compare the two calendars again. A booking made while you were setting up may also need adding by hand.
+
+Good to know about stays you add this way:
+
+- They show as direct bookings in SympleHost, not as Agoda bookings.
+- If the guest changes or cancels on Agoda, check the stay in SympleHost and update it yourself.
+- If the guest's email is on file, **Confirm Reservation** sends them a confirmation email from SympleHost.
+
+## Step 5: Map Rooms and Rate Plans
 
 Once the connection is approved, review the rooms and rate plans loaded from Agoda.
 
@@ -75,7 +98,7 @@ Once the connection is approved, review the rooms and rate plans loaded from Ago
 
 If the flow shows occupancy-based rates, review each occupancy and the primary selection used for restrictions. Avoid mapping different room types to the same SympleHost listing unless they genuinely share the same rooms and **Number of units**.
 
-## Step 5: Complete Sync and Check the Connection
+## Step 6: Complete Sync and Check the Connection
 
 1. Complete the remaining sync setup for the mapped inventory.
 2. Return to **Channel Manager** and open the Agoda connection.
@@ -100,6 +123,10 @@ Confirm that Channex.io is approved for the correct property in Agoda YCS. Reche
 
 Confirm that the identifier belongs to the intended property and that its rooms and rate plans exist in Agoda. Check provider approval, then retry loading the connection.
 
+### Bookings Made Before I Connected Are Missing
+
+This is expected: Agoda doesn't send them. Disconnecting and reconnecting won't bring them in. Add each one by hand, nearest check-in first, as shown in [Step 4](#step-4-add-your-upcoming-agoda-bookings-by-hand).
+
 ### I Cannot Find the Matching SympleHost Listing
 
 Check that the property has been created in SympleHost with the correct Number of units. Finish its pricing setup before returning to the mapping step.
@@ -110,6 +137,7 @@ Check room and rate-plan mappings, the applicable calendar pricing, channel mark
 
 ## Related Articles
 
+- [Creating a Reservation Manually](/platform-guides/creating-a-reservation-manually/)
 - [How to Import Airbnb and Connect OTA Channels](/getting-started/import-listings-from-ota/)
 - [How to Set Up Your Pricing & Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/)
 - [How to Set Markups for All OTAs](/platform-guides/set-channel-markups/)
