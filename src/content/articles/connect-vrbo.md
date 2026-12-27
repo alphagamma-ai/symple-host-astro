@@ -54,19 +54,21 @@ On **Connect your VRBO account**:
 
 After you sign in, VRBO sends a code to your device. Enter that code in SympleHost to verify your account.
 
-## Before You Choose Listings: Add Your Upcoming VRBO Bookings
-
-VRBO only sends SympleHost bookings made **after** you connect. Disconnecting and reconnecting won't bring in older ones.
-
-Before you link your listings in Step 4, list your upcoming VRBO stays and add each one as a manual reservation, nearest check-in first. Otherwise those dates can look free on your other channels. See [Creating a Reservation Manually](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), including how to avoid emailing a payment request to a guest who already paid VRBO.
-
-Stays you add this way show as direct bookings. If the guest changes or cancels on VRBO, check the stay in SympleHost and update it yourself.
-
 ## Step 4: Choose Listings
 
 Continue to **Choose listings** and pick which VRBO listings to link.
 
 SympleHost then sets up each linked listing. If setup stops at going live on VRBO, retry it. If it fails again, check the listing's status on VRBO (see below) and try once more.
+
+## After You Connect: Add Your Earlier VRBO Bookings
+
+Finish Steps 1 to 4 first. You don't need to do this to complete the connection.
+
+VRBO only sends SympleHost bookings made **after** you connect. Disconnecting and reconnecting won't bring in older ones.
+
+As soon as your listings are live, ideally the same day, list your upcoming VRBO stays and add each one as a manual reservation, nearest check-in first. Until you add them, those dates can look free on your channels. See [Creating a Reservation Manually](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), including how to avoid emailing a payment request to a guest who already paid VRBO.
+
+Stays you add this way show as direct bookings. If the guest changes or cancels on VRBO, check the stay in SympleHost and update it yourself.
 
 ## If Your Listings Show as Inactive
 
