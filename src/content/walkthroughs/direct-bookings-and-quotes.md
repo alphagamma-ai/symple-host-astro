@@ -1,23 +1,22 @@
 ---
-title: "Quotes"
-description: "Create property or service quotes, review the price, send them to guests, and track their status."
-videoFile: "/videos/symplehost-walkthrough-quotes.mp4"
-poster: "/screenshots/videos/walkthrough-quotes.png"
-duration: "1 min 28 sec"
+title: "Quotes: From Price to Paid"
+description: "Build a quote, set how the guest pays, hold the dates, share it, and see what happens when it's paid."
+videoFile: "/videos/quotes-from-price-to-paid.mp4"
+poster: "/uploads/quotes/poster.png"
+duration: "4 min 57 sec"
 section: direct-bookings
 order: 65
 draft: false
 ---
 
-See how to turn a guest enquiry into a clear, professional quote.
-
-## Recording Flow
-
-1. Open Quotes from the sidebar.
-2. Choose a property or service quote.
-3. Add the guest, dates, pricing, and relevant services.
-4. Review the quote before sending it and track its status afterwards.
+Follow one guest from "how much?" to a paid booking.
 
 ## Steps Shown
 
-Create a property or service quote, review the details, send it to the guest, and follow its progress.
+1. Create a quote and add a stay, a service, a custom line and a discount.
+2. Set up online or offline payments, and ask for full payment or a deposit.
+3. Choose when the quote expires, and hold the dates.
+4. Share it by email, WhatsApp or link, and see what the guest sees.
+5. Record an offline payment, then open the order.
+
+For the steps in writing, see [How to Create and Manage Quotes](/platform-guides/how-to-create-and-manage-quotations/).
