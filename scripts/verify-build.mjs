@@ -160,7 +160,7 @@ await check("reviews guide is built, indexed, localized and has a markdown twin"
 });
 
 await check("retired video pages are off the Videos listings", async () => {
-  const retired = ["team-ops", "financial-report", "customers-and-reviews", "settings-and-integrations", "services"];
+  const retired = ["team-ops", "financial-report", "customers-and-reviews", "settings-and-integrations", "services", "getting-started"];
   const listing = await readFile(resolve(DIST, "videos/index.html"), "utf8");
   for (const slug of retired) {
     if (listing.includes(`/videos/${slug}/`)) throw new Error(`/videos/ still links to ${slug}`);
