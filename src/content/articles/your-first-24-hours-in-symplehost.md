@@ -125,6 +125,7 @@ By the end of the first 24 hours, you should have:
 
 ## Related Articles
 
+- [I Started My Trial and Connected My Listings. Now What?](/getting-started/started-trial-connected-listings-now-what/)
 - [Welcome to SympleHost](/getting-started/welcome-to-symplehost/)
 - [Adding a Listing Manually](/getting-started/adding-a-listing-manually/)
 - [How to Import or Connect Listings from an OTA](/getting-started/import-listings-from-ota/)

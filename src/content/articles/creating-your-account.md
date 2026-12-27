@@ -162,6 +162,7 @@ Currency is automatically set based on your country selection. To change it, go 
 
 ## Related Articles
 
+- [I Started My Trial and Connected My Listings. Now What?](/getting-started/started-trial-connected-listings-now-what/)
 - [Setting Up Your Company Profile](/getting-started/setting-up-company-profile/)
 - [Welcome to SympleHost](/getting-started/welcome-to-symplehost/)
 - [How to Add Team Members & Assign Roles](/getting-started/add-team-members-and-roles/)
