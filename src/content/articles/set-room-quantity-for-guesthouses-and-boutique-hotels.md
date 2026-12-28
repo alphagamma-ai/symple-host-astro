@@ -27,7 +27,7 @@ In SympleHost, each group of **identical** rooms is one property with a **Number
 Set up a property with several room types and units in this order:
 
 1. **Create the properties in SympleHost first.** Add one manual property for each room type, and set its **Number of units**. Don't import room types from an OTA: an imported property starts with **Number of units** set to 1. Importing is only fine for an Airbnb or VRBO listing that sells one room or a whole home and isn't in SympleHost yet (see [Connect your channels](#connect-bookingcom-expedia-agoda-tripcom-makemytrip-airbnb-or-vrbo)).
-2. **Connect your first OTA.** In **Channel Manager**, connect the channel and map each of its room types to the matching SympleHost property.
+2. **Connect your first OTA.** If you're on Booking.com, start there. In **Channel Manager**, connect the channel and map each of its room types to the matching SympleHost property.
 3. **Connect the next OTA the same way.** Map its room types to the same SympleHost properties. Repeat for each channel, one at a time.
 
 Every channel then reads from the same SympleHost properties, so a booking on one channel updates availability on all the others.
@@ -238,9 +238,24 @@ You now have Room 1, Room 2 and Room 3. You can rename them to match your real d
 
 ![The Rooms section with Place bookings in named rooms turned on, showing Room 1, Room 2 and Room 3](/uploads/airbnb-rooms-booking-hotel/rooms-on.png)
 
-### Step 3: Map each Airbnb listing to a room
+### Step 3: Map the Booking.com room types
 
-1. Go to **Listings → Properties**, click **Channel Manager**, then **+ Connect OTA**.
+Connect Booking.com before Airbnb. It makes sure your room types and room counts are set up correctly first.
+
+1. In your **Booking.com Extranet**, choose **Channex.io** as your connectivity provider.
+2. In SympleHost, go to **Listings → Properties**, click **Channel Manager**, then **+ Connect OTA**. Choose **Booking.com**, enter your **Hotel ID** and click **Request connection**. See [How to Connect Booking.com to SympleHost](/getting-started/connect-booking-com/) for the details.
+3. When the connection is ready, click **Map** on **Deluxe Double Room** and pick the **Deluxe Room** property. Then choose its rate. You can leave **Rooms and their Airbnb property** as it is: you connect Airbnb in the next step.
+4. Do the same for **Family Suite**, then click **Continue**.
+
+⚠️ **Already have bookings on Airbnb?** Only click **Continue** when you have time to do Step 4 straight after. Until your Airbnb listings are mapped, SympleHost doesn't know about those bookings, and Booking.com can sell the same nights. Airbnb bookings can take about 30 minutes to arrive, so check they're on your calendar.
+
+On Booking.com you map the room type to the **property**, not to one room. Booking.com gets the number of rooms from **Number of units**.
+
+### Step 4: Map each Airbnb listing to a room
+
+Do this right after Booking.com, so both channels share the same calendar.
+
+1. In **Channel Manager**, click **+ Connect OTA** again.
 2. Choose **Airbnb** and sign in. New to this? Read [Before You Connect Airbnb](/getting-started/before-you-connect-airbnb/) first.
 3. On the first listing, click **Map** and pick **Deluxe Room · Room 1**.
 4. Map the second listing to **Room 2** and the third to **Room 3**.
@@ -250,15 +265,6 @@ You now have Room 1, Room 2 and Room 3. You can rename them to match your real d
 ![Four Airbnb listings, three mapped to Deluxe Room rooms 1 to 3 and one to Family Suite](/uploads/airbnb-rooms-booking-hotel/airbnb-mapped.png)
 
 ⚠️ **Don't pick "Whole property"** for a listing that sells one room. It links that one listing to all three rooms, and the other two listings then can't be linked.
-
-### Step 4: Map the Booking.com room types
-
-1. In your **Booking.com Extranet**, choose **Channex.io** as your connectivity provider.
-2. In SympleHost, click **+ Connect OTA**, choose **Booking.com**, enter your **Hotel ID** and click **Request connection**. See [How to Connect Booking.com to SympleHost](/getting-started/connect-booking-com/) for the details.
-3. When the connection is ready, click **Map** on **Deluxe Double Room** and pick the **Deluxe Room** property. Then choose its rate.
-4. Do the same for **Family Suite**, then click **Continue**.
-
-On Booking.com you map the room type to the **property**, not to one room. Booking.com gets the number of rooms from **Number of units**.
 
 ### Step 5: Check it works
 
@@ -350,7 +356,7 @@ Open the Booking.com Extranet and change the connectivity provider to **Channex.
 How to connect one Airbnb listing per room and one Booking.com hotel, step by step.
 
 <video controls preload="metadata" poster="/uploads/airbnb-rooms-booking-hotel/poster.png" style="width:100%;border-radius:8px;">
-  <source src="/videos/airbnb-rooms-booking-hotel.mp4" type="video/mp4" />
+  <source src="/videos/airbnb-rooms-booking-hotel-v2.mp4" type="video/mp4" />
 </video>
 
 ---
