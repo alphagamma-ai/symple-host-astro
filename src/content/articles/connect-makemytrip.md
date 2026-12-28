@@ -74,6 +74,7 @@ After you click **Connect**, you go to **Map rooms**.
 
 ## Related Articles
 
+- [How to Connect Airbnb, Booking.com and MakeMyTrip, Step by Step](/getting-started/connect-airbnb-booking-com-makemytrip/)
 - [How to Import Airbnb and Connect OTA Channels](/getting-started/import-listings-from-ota/)
 - [How to Connect Booking.com to SympleHost](/getting-started/connect-booking-com/)
 - [How to Connect Trip.com to SympleHost](/getting-started/connect-trip-com/)
