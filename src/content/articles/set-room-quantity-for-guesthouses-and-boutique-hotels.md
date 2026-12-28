@@ -356,7 +356,7 @@ Open the Booking.com Extranet and change the connectivity provider to **Channex.
 How to connect one Airbnb listing per room and one Booking.com hotel, step by step.
 
 <video controls preload="metadata" poster="/uploads/airbnb-rooms-booking-hotel/poster.png" style="width:100%;border-radius:8px;">
-  <source src="/videos/airbnb-rooms-booking-hotel-v2.mp4" type="video/mp4" />
+  <source src="/videos/airbnb-rooms-booking-hotel-v3.mp4" type="video/mp4" />
 </video>
 
 ---

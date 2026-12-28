@@ -1,7 +1,7 @@
 ---
 title: "One Airbnb Listing per Room, One Hotel on Booking.com"
 description: "Connect a guesthouse where each room is its own Airbnb listing and Booking.com has one Hotel ID, so both share one calendar."
-videoFile: "/videos/airbnb-rooms-booking-hotel-v2.mp4"
+videoFile: "/videos/airbnb-rooms-booking-hotel-v3.mp4"
 poster: "/uploads/airbnb-rooms-booking-hotel/poster.png"
 duration: "3 min 59 sec"
 section: listings-and-calendar
