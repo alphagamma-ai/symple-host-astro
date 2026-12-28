@@ -260,6 +260,7 @@ Your role may not have permission to manage listings or channel connections. Ask
 
 ## Related Articles
 
+- [How to Connect Airbnb, Booking.com and MakeMyTrip, Step by Step](/getting-started/connect-airbnb-booking-com-makemytrip/)
 - [I Started My Trial and Connected My Listings. Now What?](/getting-started/started-trial-connected-listings-now-what/)
 - [How to Link Property Calendars](/platform-guides/link-property-calendars/)
 - [Adding a Listing Manually](/getting-started/adding-a-listing-manually/)

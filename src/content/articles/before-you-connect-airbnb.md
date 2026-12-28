@@ -94,6 +94,7 @@ Most first-week disconnects happen because bookings hadn't arrived yet (section 
 
 ## Related Articles
 
+- [How to Connect Airbnb, Booking.com and MakeMyTrip, Step by Step](/getting-started/connect-airbnb-booking-com-makemytrip/)
 - [How to Import Airbnb and Connect OTA Channels](/getting-started/import-listings-from-ota/)
 - [How to Set Markups for All OTAs](/platform-guides/set-channel-markups/)
 - [How to Check a Listing's Settings for Each OTA](/platform-guides/check-listing-settings-per-ota/)

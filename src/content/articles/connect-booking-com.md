@@ -108,6 +108,7 @@ Check room and rate-plan mappings, the applicable calendar pricing, channel mark
 
 ## Related Articles
 
+- [How to Connect Airbnb, Booking.com and MakeMyTrip, Step by Step](/getting-started/connect-airbnb-booking-com-makemytrip/)
 - [How to Import Airbnb and Connect OTA Channels](/getting-started/import-listings-from-ota/)
 - [How to Set Up Your Pricing & Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/)
 - [How to Set Markups for All OTAs](/platform-guides/set-channel-markups/)

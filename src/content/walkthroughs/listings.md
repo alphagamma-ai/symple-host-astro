@@ -1,22 +1,22 @@
 ---
-title: "Listings"
-description: "Create and manage properties, sync rates and availability, and keep every channel up to date from one place."
-youtubeId: "E1lHAZR-15c"
-duration: "1 min"
+title: "Connect Airbnb, Booking.com and MakeMyTrip"
+description: "Connect your first three channels step by step: import from Airbnb, then map Booking.com and MakeMyTrip to the same property."
+videoFile: "/videos/connect-airbnb-booking-makemytrip.mp4"
+poster: "/uploads/connect-airbnb-booking-makemytrip/poster.png"
+duration: "3 min 31 sec"
 section: listings-and-calendar
 order: 20
 draft: false
 ---
 
-Walk through how to add a listing, configure rates and rules, and connect Airbnb and Booking.com through Channex so inventory stays in sync.
+For hosts connecting their channels for the first time, so a booking on one channel closes the dates on the others.
 
-## Recording Flow
+## Steps Shown
 
-1. Open Listings and show the property list.
-2. Open one listing and scan details, photos, policies, units, pricing, and channel status.
-3. Explain Airbnb import as the recommended route for most hosts.
-4. Mention Booking.com setup through Channel Manager and Channex where relevant.
+1. Choose a plan first if your free trial has ended.
+2. Connect Airbnb and import your listing.
+3. Wait for your Airbnb bookings to arrive, and check your base price and Airbnb markup.
+4. Connect Booking.com with your Hotel ID, map the room and set its markup.
+5. Connect MakeMyTrip with your Hotel ID and access token, map the room and set its markup.
 
-## 1-Minute Voiceover
-
-"Listings is where your properties live in SympleHost. Each listing holds the information guests and channels rely on: property details, units, photos, amenities, policies, pricing, availability, and channel connections. For most hosts, the easiest starting point is importing from Airbnb, then connecting other channels after the listing is inside SympleHost. If you want to start with Booking.com, use Channel Manager and connect through Channex. Once the listing is set up properly, the rest of the platform becomes much easier: calendar, reservations, guest messages, guide books, and reports all depend on clean listing data."
+For the steps in writing, see [How to Connect Airbnb, Booking.com and MakeMyTrip](/getting-started/connect-airbnb-booking-com-makemytrip/).
