@@ -111,7 +111,7 @@ Go to **Messages → AI Co-Host → AI Co-Host voice** to control how replies so
 
 ![The AI Co-Host voice page with Speak as, Tone, Enthusiasm, Says it is AI, Hand-off message, Let finished conversations end and Written voice](/screenshots/autopilot-off-suggestion-on/co-host-voice.png)
 
-💡 **Tip:** For anything more specific, like "never use emojis" or "sign off as The Ocean Stays Team", add a **Writing style** rule. It gives you the most control over how replies start, sound and end. See [Set Up Your AI Co-Host](/platform-guides/organise-ai-co-host-knowledge/#see-the-difference-a-style-rule-makes).
+💡 **Tip:** For anything more specific, like "never use emojis" or "sign off as The Ocean Stays Team", add a **Writing style** rule. It gives you the most control over how replies start, sound and end. See [Make AI Co-Host Sound Like You](/platform-guides/make-ai-co-host-sound-like-you/).
 
 ---
 
@@ -163,6 +163,7 @@ Fix the knowledge, not just the draft. Check the listing's document, your Genera
 
 ## Related Articles
 
+- [Make AI Co-Host Sound Like You](/platform-guides/make-ai-co-host-sound-like-you/)
 - [Set Up Your AI Co-Host: Knowledge Base, Documents, Rules and Testing](/platform-guides/organise-ai-co-host-knowledge/)
 - [Autopilot, Automated Messages, and AI Co-Host: What Each One Does](/platform-guides/setting-up-autopilot/)
 - [Using Messages: the unified guest inbox](/platform-guides/inbox-communicate-with-guests/)

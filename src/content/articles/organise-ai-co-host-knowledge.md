@@ -220,7 +220,7 @@ These are real answers from the **Test** tab to the same question: "Hi! What tim
 | **Friendly:** Start every reply with "Hey there!" Sound warm and cheerful. Use one emoji. End with "Team Coastline". | Hey there! Check-in at Bondi Beach Apartment is 15:00. 🌊 Team Coastline |
 | **Formal:** Start every reply with "Dear guest,". Be formal and polite. No emojis. End with "Kind regards, Coastline Stays". | Dear guest, Check-in at Bondi Beach Apartment is from 15:00. Kind regards, Coastline Stays |
 
-Be exact about how a reply should start, how it should sound, and how it should end.
+Be exact about how a reply should start, how it should sound, and how it should end. To build this rule from your own past messages, see [Make AI Co-Host Sound Like You](/platform-guides/make-ai-co-host-sound-like-you/).
 
 ### Example rules you can copy
 
@@ -357,6 +357,7 @@ Both apply in that listing's conversations, and neither automatically wins. Keep
 
 ## Related Articles
 
+- [Make AI Co-Host Sound Like You](/platform-guides/make-ai-co-host-sound-like-you/)
 - [Set Up AI Co-Host for Guest Questions](/platform-guides/set-up-ai-co-host-for-guest-questions/)
 - [How to Set Up a Guidebook for Your Guests](/platform-guides/set-up-guidebooks/)
 - [Autopilot, Automated Messages, and AI Co-Host: What Each One Does](/platform-guides/setting-up-autopilot/)
