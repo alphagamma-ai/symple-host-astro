@@ -199,6 +199,7 @@ Check **before** vs **after** in the **When** step. "24 hours before check-in" a
 - [Set Up Your AI Co-Host: Knowledge Base, Documents, Rules and Testing](/platform-guides/organise-ai-co-host-knowledge/)
 - [Autopilot, Automated Messages, and AI Co-Host: What Each One Does](/platform-guides/setting-up-autopilot/)
 - [Connecting Messaging Integrations](/platform-guides/connecting-messaging-integrations/)
+- [How to Set Up a Guidebook for Your Guests](/platform-guides/set-up-guidebooks/)
 - [Why Airbnb Shows the Listing Owner's Name on Replies Sent from SympleHost](/platform-guides/airbnb-replies-show-listing-owner-name/)
 
 ## Watch How It Works

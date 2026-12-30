@@ -358,6 +358,7 @@ Both apply in that listing's conversations, and neither automatically wins. Keep
 ## Related Articles
 
 - [Set Up AI Co-Host for Guest Questions](/platform-guides/set-up-ai-co-host-for-guest-questions/)
+- [How to Set Up a Guidebook for Your Guests](/platform-guides/set-up-guidebooks/)
 - [Autopilot, Automated Messages, and AI Co-Host: What Each One Does](/platform-guides/setting-up-autopilot/)
 - [Using Messages: the unified guest inbox](/platform-guides/inbox-communicate-with-guests/)
 
