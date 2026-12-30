@@ -94,5 +94,6 @@ Soon you won't need to do this by hand. See [Scheduled Messages](/platform-guide
 ## Related Articles
 
 - [Creating a Reservation Manually](/platform-guides/creating-a-reservation-manually/)
+- [How to Set Up a Guidebook for Your Guests](/platform-guides/set-up-guidebooks/)
 - [How to Manage Bookings & Your Calendar](/platform-guides/manage-bookings-and-calendar/)
 - [Managing Partial Payments and Deposits](/platform-guides/partial-payments-and-deposits/)

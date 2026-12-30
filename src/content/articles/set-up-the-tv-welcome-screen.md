@@ -133,5 +133,6 @@ To open the settings on the TV, hold **OK** on the remote for 2 seconds.
 
 ## Related Articles
 
+- [How to Set Up a Guidebook for Your Guests](/platform-guides/set-up-guidebooks/)
 - [Create and Publish a Direct Booking Website](/platform-guides/create-and-publish-a-direct-booking-website/)
 - [Set Up Automated Messages](/platform-guides/set-up-automated-messages/)
