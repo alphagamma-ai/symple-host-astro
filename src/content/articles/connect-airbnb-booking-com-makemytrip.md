@@ -131,6 +131,7 @@ All three connections, start to finish.
 
 ## Related Articles
 
+- [How to Go Live with SympleHost, Step by Step](/getting-started/how-to-go-live/)
 - [How to Import Airbnb and Connect OTA Channels](/getting-started/import-listings-from-ota/)
 - [I Started My Trial and Connected My Listings. Now What?](/getting-started/started-trial-connected-listings-now-what/)
 - [MakeMyTrip Shows the Wrong Max Guests?](/getting-started/change-makemytrip-max-occupancy/)
