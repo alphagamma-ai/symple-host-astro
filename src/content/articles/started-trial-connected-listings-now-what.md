@@ -101,5 +101,6 @@ Email [support@symplehost.ai](mailto:support@symplehost.ai) and tell us which st
 
 ## Related Articles
 
+- [How to Go Live with SympleHost, Step by Step](/getting-started/how-to-go-live/)
 - [Your First 24 Hours in SympleHost](/getting-started/your-first-24-hours-in-symplehost/)
 - [How to Download Your Invoices and Receipts](/getting-started/download-invoices-and-receipts/)
