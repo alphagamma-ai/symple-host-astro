@@ -194,6 +194,7 @@ Check **Messages → Autopilot**. AI Co-Host's knowledge can be ready, but Autop
 
 ## Related Articles
 
+- [Make AI Co-Host Sound Like You](/platform-guides/make-ai-co-host-sound-like-you/)
 - [Autopilot, Automated Messages, and AI Co-Host: What Each One Does](/platform-guides/setting-up-autopilot/)
 - [Set Up Automated Messages](/platform-guides/set-up-automated-messages/)
 - [Using Messages: the unified guest inbox](/platform-guides/inbox-communicate-with-guests/)
