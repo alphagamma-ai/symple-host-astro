@@ -26,6 +26,8 @@ Common uses include:
 
 > **Webhooks require a receiving system.** You need an HTTPS endpoint built by your developer, integration partner, or automation platform. If you do not have one yet, use [webhook.site](https://webhook.site) temporarily to inspect test payloads. Do not use a temporary inspection URL as your permanent production endpoint.
 
+> **Just want bookings in a spreadsheet?** You don't need a developer. Follow [Send New Reservations to a Google Sheet Automatically](/platform-guides/send-reservations-to-google-sheets/).
+
 ## Do You Need Webhooks?
 
 You probably need webhooks when information from SympleHost must trigger something in another system immediately. A webhook is the notification that starts the workflow; the receiving system decides what happens next.
@@ -229,7 +231,7 @@ SympleHost retries temporary failures with exponential backoff. Retries cover se
 
 Important behavior:
 
-- A non-`429` response in the `4xx` range is treated as a permanent request problem and is not repeatedly retried.
+- A `400`, `410`, `413` or `422` response means your receiver rejected the data, so SympleHost does not retry it. Every other failed response, including `401`, `403` and `404`, is retried and counts toward automatic protection.
 - Deliveries are **at least once**. Your receiver must de-duplicate using `X-SH-Event-Id`.
 - **Replay** sends the delivery again with the same event ID. This lets you recover after fixing your receiver without processing the event twice.
 - After eight consecutive failures, SympleHost disables the endpoint and emails the team.
@@ -265,6 +267,7 @@ Confirm the endpoint is active and subscribed to that event type. Events generat
 
 ## Related Articles
 
+- [Send New Reservations to a Google Sheet Automatically](/platform-guides/send-reservations-to-google-sheets/)
 - [SympleHost Partner API Reference](/platform-guides/symplehost-partner-api-reference/)
 - [Connect SympleHost to Claude & Other AI Assistants](/platform-guides/connect-symplehost-to-ai-assistants/)
 - [How to Import Airbnb and Connect OTA Channels](/getting-started/import-listings-from-ota/)

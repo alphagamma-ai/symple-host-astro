@@ -133,6 +133,7 @@ The fee is in your library but is not applied to any property yet.
 
 ## Related Articles
 
+- [How to Add a Guest's GST Details to an Invoice](/platform-guides/add-guest-gst-details-to-an-invoice/)
 - [How to Set Up Payments](/getting-started/set-up-payments-stripe/)
 - [How to Set Up Your Pricing & Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/)
 - [How to Check a Listing's Settings for Each OTA](/platform-guides/check-listing-settings-per-ota/)

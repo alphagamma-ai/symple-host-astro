@@ -74,6 +74,7 @@ You don't need these on your first day, but it helps to know they are here:
 
 ## Related Articles
 
+- [How to Add a Guest's GST Details to an Invoice](/platform-guides/add-guest-gst-details-to-an-invoice/)
 - [Creating Your Account & Workspace](/getting-started/creating-your-account/)
 - [Your First 24 Hours in SympleHost](/getting-started/your-first-24-hours-in-symplehost/)
 - [How to Download Your Invoices and Receipts](/getting-started/download-invoices-and-receipts/)
