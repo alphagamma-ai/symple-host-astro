@@ -49,21 +49,26 @@ The details now show on the invoice, on the guest's copy and in the PDF. To chan
 
 - **There are no GST fields on the booking form.** Add the details to the invoice right after you create the booking, so you don't forget.
 - **Each invoice has its own details.** If a booking has more than one invoice, for example a separate one for extra services, add the details to each.
+- **Monthly invoices for long stays work differently.** You can't add these details to them yet. Email [support@symplehost.ai](mailto:support@symplehost.ai) if a guest needs their GSTIN on one.
 - **The name under Bill To doesn't change.** It stays as the guest's name. The company name shows under **Additional Information**.
 - **Add the details before you send the invoice.** If you already sent a PDF, download it again and send the new one.
 
 ## Show Your Own GSTIN on Invoices
 
-You do this once, and it shows on every guest invoice.
+You do this once, and it shows at the bottom of every invoice PDF.
 
 1. Click your name in the top right, then **Settings**.
 2. Click **Company**, then **Edit Details**.
-3. Enter your GSTIN in **Tax ID / EIN**.
-4. Fill in the other fields marked * and save your changes.
+3. Enter your full GSTIN in **Tax ID / EIN**.
+4. If **VAT Number** already has a number, type that one again in full too.
+5. Fill in the other fields marked * and save your changes.
+6. Open any guest invoice, click **Download PDF**, and check the **Tax Number** at the bottom.
 
 ![Company Details in Settings, with the Tax ID / EIN and VAT Number fields side by side](/uploads/add-guest-gst-details-to-an-invoice/company-tax-id.png)
 
-⚠️ **Use Tax ID / EIN, not VAT Number.** Guest invoices show one number, labelled **Tax Number**, and it comes from **Tax ID / EIN**. If you put your PAN there and your GSTIN in **VAT Number**, guests see your PAN.
+⚠️ **Use Tax ID / EIN, not VAT Number.** The PDF shows one number, labelled **Tax Number**, and it comes from **Tax ID / EIN**. If you put your PAN there and your GSTIN in **VAT Number**, guests see your PAN.
+
+⚠️ **Type your tax numbers in full every time you edit this page.** Saved numbers appear with some characters hidden as `*`. If you save the page like that, the `*` characters replace your real number, even if you only changed your address.
 
 Only an Account Owner or Account Admin can change company details.
 
@@ -71,7 +76,11 @@ Only an Account Owner or Account Admin can change company details.
 
 **I can't see Edit next to Additional Information.** Your account may not be allowed to change reservations. Ask your Account Owner or an Account Admin.
 
-**My invoice shows my PAN, not my GSTIN.** Put your GSTIN in **Tax ID / EIN**, as shown above. Then open the invoice again.
+**My invoice shows my PAN, not my GSTIN.** Put your GSTIN in **Tax ID / EIN**, as shown above. Then download the PDF again.
+
+**My invoice shows `*` in the tax number.** The page was saved with the number hidden. Type the full number in **Tax ID / EIN** again and save.
+
+**I can't see my GSTIN on the invoice page.** It only appears in the PDF. Click **Download PDF** to check it.
 
 **The GST amount is missing or wrong.** That comes from your tax settings, not from these details. See [How to Set Up Fees and Taxes for Direct Bookings](/platform-guides/set-up-fees-and-taxes/).
 

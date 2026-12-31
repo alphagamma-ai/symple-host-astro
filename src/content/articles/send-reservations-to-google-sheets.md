@@ -61,10 +61,11 @@ function doPost(e) {
     const a = record.attributes;
     const guest = a.guest || {};
     const row = [
-      record.id, text(a.reservation_number), a.status, text(a.listing_name), a.start_date, a.end_date,
-      a.nights_count, a.guest_count, text(guest.name), text(guest.email), text(guest.phone), a.total_amount,
-      a.amount_paid, a.amount_due, a.currency, a.payment_status, a.source_platform, a.created_at,
-      new Date(), event.sequence
+      text(record.id), text(a.reservation_number), text(a.status), text(propertyNames(a)),
+      date(a.start_date), date(a.end_date), number(a.nights_count), number(a.guest_count),
+      text(guest.name), text(guest.email), text(guest.phone), number(a.total_amount),
+      number(a.amount_paid), number(a.amount_due), text(a.currency), text(a.payment_status),
+      text(a.source_platform), text(a.created_at), new Date(), number(event.sequence)
     ];
 
     const existing = findRow(sheet, record.id);
@@ -74,7 +75,9 @@ function doPost(e) {
       if (event.sequence < saved) return ok();
       sheet.getRange(existing, 1, 1, row.length).setValues([row]);
     } else {
-      sheet.getRange(sheet.getLastRow() + 1, 1, 1, row.length).setValues([row]);
+      const next = nextRow(sheet);
+      if (next > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 100);
+      sheet.getRange(next, 1, 1, row.length).setValues([row]);
     }
     SpreadsheetApp.flush();
     return ok();
@@ -86,6 +89,28 @@ function doPost(e) {
 // Keeps the + in phone numbers, and stops typed text from running as a formula.
 function text(value) {
   return value ? "'" + value : '';
+}
+
+function number(value) {
+  return value === null || value === undefined || isNaN(value) ? '' : Number(value);
+}
+
+function date(value) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : text(value);
+}
+
+// A booking can cover more than one property.
+function propertyNames(a) {
+  const names = (a.bookings || []).map(function (b) { return b.listing_name; }).filter(Boolean);
+  return names.length ? Array.from(new Set(names)).join(', ') : a.listing_name;
+}
+
+// The first free row, going by Reservation ID, so your own columns don't matter.
+function nextRow(sheet) {
+  const ids = sheet.getRange(1, 1, sheet.getLastRow(), 1).getValues();
+  let row = ids.length;
+  while (row > 1 && ids[row - 1][0] === '') row--;
+  return row + 1;
 }
 
 function getSheet() {
@@ -131,7 +156,7 @@ function ok() {
 5. Google may say **Google hasn't verified this app**. You see this because the script is your own and isn't a published app. Click **Advanced**, then **Go to (your project name)**, then **Allow**.
 6. Copy the **Web app URL**. It ends in `/exec`.
 
-⚠️ **Keep this link private, like a password.** Anyone who has it can add rows to your sheet. They can't open or read the sheet with it.
+⚠️ **Keep this link private, like a password.** Anyone who has it can add or change rows in your sheet.
 
 ## Step 3: Connect It to SympleHost
 
