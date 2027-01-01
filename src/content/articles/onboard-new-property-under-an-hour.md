@@ -54,6 +54,7 @@ Prepare:
 - Access instructions
 - Emergency contact
 - Cleaning team or assigned staff
+- Upcoming bookings, because [some booking sites don't send them](/getting-started/how-to-go-live/#your-upcoming-bookings-list)
 
 If you have to stop and search for these while onboarding, the one-hour workflow breaks.
 

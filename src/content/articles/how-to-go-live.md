@@ -36,14 +36,31 @@ Prefer to watch? [Go to the video](#watch-the-video).
 
 Get these ready:
 
+- [ ] **Your upcoming bookings list.** See [what to put in it](#your-upcoming-bookings-list). Have it ready before the day you connect.
 - [ ] The logins for your booking channels.
 - [ ] Your **MakeMyTrip access token**, if you use MakeMyTrip. You have to ask their team for it, so do this first.
 - [ ] A list of the rates you sell for each room, such as room only, with breakfast or non-refundable.
 - [ ] Your weekend and seasonal prices.
 - [ ] Screenshots of your calendar for the next three months, to compare later.
-- [ ] A list of your upcoming bookings from **MakeMyTrip, Agoda, VRBO, Tiket.com and Traveloka**, and your **direct bookings** (phone, WhatsApp or your own website). Most of these don't come in by themselves, so you add them yourself: direct bookings in Step 1, the others in Step 2. Note the property, guest name, contact, dates, amount and what's already paid. If you use another system today, export the list before you leave it.
 - [ ] The phone number you want to use for WhatsApp.
 - [ ] A Razorpay account, if you're in India. Approval can take a few days.
+
+### Your Upcoming Bookings List
+
+Some booking sites don't send the bookings you already have. Until you add them, those nights look free and can be sold twice.
+
+**Always list your upcoming bookings from:**
+
+- MakeMyTrip or Goibibo, Agoda, Traveloka and Tiket.com
+- VRBO and Trip.com, to check that nothing is missing
+- Any site you can't connect to SympleHost, such as Cleartrip
+- Direct bookings: phone, WhatsApp, walk-in or your own website
+
+**For each booking, note:** the booking number, property or room, guest name, contact, check-in and check-out dates, amount, and what's already paid.
+
+Include every future stay, not only the next month. If you use another system today, export the list before you leave it.
+
+You add direct bookings, and bookings from sites you can't connect, in Step 1. The others come in Step 2.
 
 ## Step 1: Connect Airbnb
 
@@ -54,7 +71,10 @@ Get these ready:
 
 ⚠️ **Wait for your bookings before Step 2.** They can take about 30 minutes to arrive. Until they're on your calendar, another channel can sell the same nights.
 
-**Add your direct bookings now.** Phone, WhatsApp and website bookings don't come in by themselves. [Add each one to your calendar](/platform-guides/adding-direct-bookings/) before you connect another channel, or that channel can sell the same nights.
+**Add these bookings now**, before you connect another channel. They don't come in by themselves, and another channel can sell the same nights.
+
+- **Phone, WhatsApp, walk-in and website bookings:** [add a direct booking](/platform-guides/adding-direct-bookings/).
+- **Sites you can't connect, such as Cleartrip:** [add a stay booked on another channel](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel). That guide shows how to avoid asking a guest to pay twice.
 
 Then check your prices and your **Instant Book** setting.
 
@@ -141,14 +161,23 @@ Three rules to remember:
 
 ### Add the bookings that don't come in by themselves
 
-| Where the guest booked | Bookings made before you connected |
-| --- | --- |
-| Airbnb, Booking.com, Expedia, Trip.com | Come in by themselves, once the channel is approved and live |
-| MakeMyTrip, Agoda, Tiket.com, Traveloka | You add them |
-| VRBO | Often come in by themselves. Wait 30 minutes, then add any that are missing |
-| Direct: phone, WhatsApp, your own website | You added them in Step 1 |
+| Booking site | Sends existing bookings? | What to do |
+| --- | --- | --- |
+| MakeMyTrip / Goibibo | ❌ No | Add by hand |
+| Agoda | ❌ No | Add by hand |
+| Traveloka | ❌ No | Add by hand |
+| Tiket.com | ❌ No | Add by hand |
+| VRBO | ⚠️ Often, not always | Wait 30 minutes, then add only what's missing |
+| Trip.com | ✅ Yes, but some can be missing | Wait 30 minutes, then compare with your list |
+| Airbnb | ✅ Yes | Quick check |
+| Booking.com | ✅ Yes | Quick check |
+| Expedia | ✅ Yes | Quick check |
 
-1. Take your list of MakeMyTrip, Agoda, Tiket.com and Traveloka bookings. For VRBO, wait 30 minutes after it goes live, then keep only the bookings that aren't on your calendar.
+"Existing bookings" are the ones made before you connected. New bookings from a connected site come in by themselves.
+
+**Sites you can't connect**, such as Cleartrip, send nothing. You added your existing bookings in Step 1. [Add each new one](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel) the day it arrives.
+
+1. Take your list of MakeMyTrip, Agoda, Tiket.com and Traveloka bookings. For VRBO and Trip.com, wait 30 minutes after they go live, then keep only the bookings that aren't on your calendar.
 2. [Add each booking to your calendar](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), nearest check-in first. Do it the same day you connect. That guide also shows how to avoid asking a guest to pay twice.
 3. Count them. The number on your calendar should match your list.
 4. Check the other channels too. If one is still **waiting for approval**, its bookings haven't come in yet, so wait. Don't add those by hand, or you can end up with the same stay twice.
