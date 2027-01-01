@@ -89,7 +89,7 @@ Soon you won't need to do this by hand. See [Scheduled Messages](/platform-guide
 
 **The guest paid me outside SympleHost.** Click **Actions**, then **Record payment…**.
 
-**A booking from my booking site isn't here.** Bookings can take about 30 minutes to arrive after you connect. Agoda, VRBO, Tiket.com and Traveloka only send bookings made after you connect. See [Add a Stay Booked on Another Channel](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel).
+**A booking from my booking site isn't here.** Bookings can take about 30 minutes to arrive after you connect. MakeMyTrip, Agoda, Tiket.com and Traveloka only send bookings made after you connect, and VRBO can miss earlier ones. See [Add a Stay Booked on Another Channel](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel).
 
 ## Related Articles
 

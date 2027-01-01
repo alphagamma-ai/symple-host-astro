@@ -41,7 +41,7 @@ Get these ready:
 - [ ] A list of the rates you sell for each room, such as room only, with breakfast or non-refundable.
 - [ ] Your weekend and seasonal prices.
 - [ ] Screenshots of your calendar for the next three months, to compare later.
-- [ ] A list of your upcoming bookings from **Agoda, VRBO, Tiket.com and Traveloka**, and your **direct bookings** (phone, WhatsApp or your own website). These don't come in by themselves, so you add them yourself: direct bookings in Step 1, the others in Step 2. Note the property, guest name, contact, dates, amount and what's already paid. If you use another system today, export the list before you leave it.
+- [ ] A list of your upcoming bookings from **MakeMyTrip, Agoda, VRBO, Tiket.com and Traveloka**, and your **direct bookings** (phone, WhatsApp or your own website). Most of these don't come in by themselves, so you add them yourself: direct bookings in Step 1, the others in Step 2. Note the property, guest name, contact, dates, amount and what's already paid. If you use another system today, export the list before you leave it.
 - [ ] The phone number you want to use for WhatsApp.
 - [ ] A Razorpay account, if you're in India. Approval can take a few days.
 
@@ -143,11 +143,12 @@ Three rules to remember:
 
 | Where the guest booked | Bookings made before you connected |
 | --- | --- |
-| Airbnb, Booking.com, Expedia, Trip.com, MakeMyTrip | Come in by themselves, once the channel is approved and live |
-| Agoda, VRBO, Tiket.com, Traveloka | You add them |
+| Airbnb, Booking.com, Expedia, Trip.com | Come in by themselves, once the channel is approved and live |
+| MakeMyTrip, Agoda, Tiket.com, Traveloka | You add them |
+| VRBO | Often come in by themselves. Wait 30 minutes, then add any that are missing |
 | Direct: phone, WhatsApp, your own website | You added them in Step 1 |
 
-1. Take your list of Agoda, VRBO, Tiket.com and Traveloka bookings.
+1. Take your list of MakeMyTrip, Agoda, Tiket.com and Traveloka bookings. For VRBO, wait 30 minutes after it goes live, then keep only the bookings that aren't on your calendar.
 2. [Add each booking to your calendar](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), nearest check-in first. Do it the same day you connect. That guide also shows how to avoid asking a guest to pay twice.
 3. Count them. The number on your calendar should match your list.
 4. Check the other channels too. If one is still **waiting for approval**, its bookings haven't come in yet, so wait. Don't add those by hand, or you can end up with the same stay twice.
