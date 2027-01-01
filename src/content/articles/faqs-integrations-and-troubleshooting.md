@@ -27,6 +27,11 @@ Open **Channel Manager**, choose **Booking.com**, and follow the Booking.com con
 ### Will bookings from Airbnb and Booking.com show up automatically?
 Yes. Once an OTA is connected, new bookings sync into SympleHost automatically. They'll appear in your **Reservations** and on your calendar.
 
+### Will bookings made before I connected show up too?
+It depends on the channel. **Airbnb**, **Booking.com**, **Expedia**, **Trip.com**, and **MakeMyTrip** send your earlier upcoming bookings. They can take about 30 minutes to arrive once the channel is approved and live. If it's still waiting for approval, wait before you add anything by hand, or you can end up with the same stay twice.
+
+**Agoda**, **VRBO**, **Tiket.com**, and **Traveloka** only send bookings made after you connect. Add earlier ones yourself the same day, or those nights can be sold twice. Add your direct bookings before you connect a second channel. See [Add a Stay Booked on Another Channel](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel).
+
 ### Can SympleHost prevent double bookings across platforms?
 Yes. When your calendar is synced across connected OTAs, SympleHost updates availability in real time. If a guest books on Airbnb, those dates are blocked on Booking.com and vice versa.
 
