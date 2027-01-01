@@ -41,6 +41,7 @@ Get these ready:
 - [ ] A list of the rates you sell for each room, such as room only, with breakfast or non-refundable.
 - [ ] Your weekend and seasonal prices.
 - [ ] Screenshots of your calendar for the next three months, to compare later.
+- [ ] A list of your upcoming bookings from **Agoda, VRBO, Tiket.com and Traveloka**, and your **direct bookings** (phone, WhatsApp or your own website). These don't come in by themselves, so you add them yourself: direct bookings in Step 1, the others in Step 2. Note the property, guest name, contact, dates, amount and what's already paid. If you use another system today, export the list before you leave it.
 - [ ] The phone number you want to use for WhatsApp.
 - [ ] A Razorpay account, if you're in India. Approval can take a few days.
 
@@ -52,6 +53,8 @@ Get these ready:
 4. Click **Import**. Your photos, details and calendar come in.
 
 ⚠️ **Wait for your bookings before Step 2.** They can take about 30 minutes to arrive. Until they're on your calendar, another channel can sell the same nights.
+
+**Add your direct bookings now.** Phone, WhatsApp and website bookings don't come in by themselves. [Add each one to your calendar](/platform-guides/adding-direct-bookings/) before you connect another channel, or that channel can sell the same nights.
 
 Then check your prices and your **Instant Book** setting.
 
@@ -134,10 +137,22 @@ Three rules to remember:
 1. In **Channel Manager**, open the **Listing mapping** tab, click your listing and enter the **Markup** for that channel. Do this straight away, before your prices go out. See [How to Set Markups for All OTAs](/platform-guides/set-channel-markups/).
 2. Compare SympleHost with each channel on a weekday, a weekend and a holiday. If a special price is missing, add it in SympleHost.
 
-Two things to know:
+**MakeMyTrip** bookings arrive already confirmed.
 
-- **MakeMyTrip** bookings arrive already confirmed.
-- **Agoda and VRBO** don't send bookings made before you connected. [Add those to your calendar yourself](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), or the same nights can be sold twice.
+### Add the bookings that don't come in by themselves
+
+| Where the guest booked | Bookings made before you connected |
+| --- | --- |
+| Airbnb, Booking.com, Expedia, Trip.com, MakeMyTrip | Come in by themselves, once the channel is approved and live |
+| Agoda, VRBO, Tiket.com, Traveloka | You add them |
+| Direct: phone, WhatsApp, your own website | You added them in Step 1 |
+
+1. Take your list of Agoda, VRBO, Tiket.com and Traveloka bookings.
+2. [Add each booking to your calendar](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), nearest check-in first. Do it the same day you connect. That guide also shows how to avoid asking a guest to pay twice.
+3. Count them. The number on your calendar should match your list.
+4. Check the other channels too. If one is still **waiting for approval**, its bookings haven't come in yet, so wait. Don't add those by hand, or you can end up with the same stay twice.
+
+⚠️ **Don't skip this.** Until a booking is on your calendar, those nights look free and can be sold twice.
 
 ## Step 3: Connect WhatsApp
 

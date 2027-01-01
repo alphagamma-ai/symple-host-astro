@@ -73,6 +73,7 @@ If the flow shows occupancy-based rates, review each occupancy and the primary s
 2. Return to **Channel Manager** and open the Trip.com connection.
 3. Check its status and resolve any sync errors.
 4. Compare availability and rates for a sample date and room in SympleHost and Trip.com, using the same guest count and rate plan.
+5. Once Trip.com has approved the connection, wait about 30 minutes, then compare your upcoming Trip.com bookings with your SympleHost calendar. Trip.com sends bookings made before you connected, but some can be missing. [Add any missing ones yourself](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), so those nights aren't sold twice.
 
 An approved connection still needs correct mappings and a successful sync. Check all three before relying on the channel's availability and prices.
 

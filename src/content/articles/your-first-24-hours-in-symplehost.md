@@ -69,6 +69,8 @@ Guides: [Import from Airbnb and Connect Other Sites](/getting-started/import-lis
 
 If bookings are missing, wait 30 minutes first. **Don't disconnect while you wait.**
 
+**Add your direct bookings now.** Phone, WhatsApp and website bookings don't come in by themselves. Neither do older bookings from Agoda, VRBO, Tiket.com or Traveloka. [Add them by hand](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel).
+
 Guide: [Pricing and Rate Rules](/platform-guides/set-up-pricing-and-rate-rules/)
 
 ## 4. Connect One Message Channel
