@@ -3,7 +3,7 @@ title: "How to Go Live, Step by Step"
 description: "The seven steps to go live, from connecting Airbnb to a final test. Shows how to match rooms with several rates, such as breakfast."
 videoFile: "/videos/how-to-go-live.mp4"
 poster: "/uploads/how-to-go-live/poster.png"
-duration: "6 min 39 sec"
+duration: "6 min 37 sec"
 section: getting-started
 order: 16
 draft: false
