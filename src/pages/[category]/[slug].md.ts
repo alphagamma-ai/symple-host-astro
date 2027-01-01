@@ -10,7 +10,7 @@
 
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
-import { localizeArticleData } from "../../lib/content-localization";
+import { articleMarkdown } from "../../lib/article-markdown";
 
 export const prerender = true;
 
@@ -25,16 +25,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
 export const GET: APIRoute = ({ props }) => {
   const { article } = props as { article: Awaited<ReturnType<typeof getCollection<"articles">>>[number] };
 
-  // `entry.body` contains the post-frontmatter markdown body for content-collection
-  // md entries. If Astro ever changes this, the smoke check in scripts/verify-build.mjs
-  // will catch frontmatter leakage.
-  const rawBody = (article.body ?? "").trimStart();
-  const data = localizeArticleData(article, "en");
-  const titleLine = `# ${data.title}\n`;
-  const body = `${titleLine}\n${rawBody}${rawBody.endsWith("\n") ? "" : "\n"}`;
-
   // With prerender=true, Astro writes only the body to a static .md file. Response
   // headers are discarded — Render serves the file and derives Content-Type from the
   // .md extension. Cache-Control is set in Render dashboard / render.yaml, not here.
-  return new Response(body);
+  return new Response(articleMarkdown(article));
 };
