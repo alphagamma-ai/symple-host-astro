@@ -5,7 +5,8 @@
 //
 // Exits non-zero and logs every failing check.
 
-import { readFile, stat } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readdir, readFile, stat } from "node:fs/promises";
 import { resolve } from "node:path";
 import process from "node:process";
 
@@ -166,6 +167,26 @@ await check("retired video pages are off the Videos listings", async () => {
     if (listing.includes(`/videos/${slug}/`)) throw new Error(`/videos/ still links to ${slug}`);
   }
   if (!listing.includes("/videos/set-up-housekeeping/")) throw new Error("/videos/ lists no walkthroughs");
+});
+
+// The Co-Host's help index (apps/agents-python, tools/help_docs.py) re-reads the guides when this changes.
+await check("content-version.json is a hash of every published article", async () => {
+  const published = JSON.parse(await readFile(resolve(DIST, "content-version.json"), "utf8"));
+  const categories = (await readdir(resolve(process.cwd(), "src/content/categories"))).map((f) => f.replace(/\.ya?ml$/, ""));
+  const articles = [];
+  for (const name of categories) {
+    for (const file of await readdir(resolve(DIST, name))) {
+      if (file.endsWith(".md")) articles.push(`${name}/${file}`);
+    }
+  }
+  const hash = createHash("sha256");
+  for (const path of articles.sort()) {
+    hash.update(`${path}\0${await readFile(resolve(DIST, path), "utf8")}\0`);
+  }
+  if (published.articles !== articles.length || articles.length < 50) {
+    throw new Error(`says ${published.articles} articles, dist has ${articles.length}`);
+  }
+  if (published.version !== hash.digest("hex")) throw new Error("version does not match the built articles");
 });
 
 if (failures.length > 0) {

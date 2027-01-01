@@ -82,6 +82,10 @@ When adding a page type, decide deliberately:
 
 Use `data-pagefind-ignore` for in-content chrome that pollutes excerpts (breadcrumbs, tag chips). `pnpm run verify:build` asserts all of the above after a build.
 
+## Content version
+
+`/content-version.json` (`src/pages/content-version.json.ts`) is `{ version, articles }`: one hash over every published English article's path and markdown. The AI Co-Host (`apps/agents-python` in symple-host-platform, `tools/help_docs.py`) reads it every 5 minutes and re-reads the guides when it changes. Styling-only changes keep the same version. `pnpm run verify:build` recomputes the hash from `dist/`.
+
 ## Styling
 
 - **Fonts**: Merriweather (headings), Inter (body text)
