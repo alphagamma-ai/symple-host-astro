@@ -84,7 +84,9 @@ If the reservation saves but the payment record fails, open the reservation deta
 
 ## Add a Stay Booked on Another Channel
 
-Agoda, VRBO, Tiket.com, and Traveloka only send bookings made after you connect them. Add earlier upcoming stays yourself, nearest check-in first.
+MakeMyTrip, Agoda, Tiket.com, and Traveloka only send bookings made after you connect them. Add earlier upcoming stays yourself, nearest check-in first.
+
+VRBO often sends earlier bookings, but not always. Wait 30 minutes after it goes live, then add only the stays that aren't on your calendar. Adding one that also comes in by itself gives you the same stay twice.
 
 ⚠️ **Don't ask the guest to pay twice:** If you save a guest email with money still owing, SympleHost emails the guest about 15 minutes later asking for payment. If the guest already paid the channel, do one of these:
 

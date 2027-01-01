@@ -67,13 +67,17 @@ On **Choose listings**, every listing starts on **Skip**.
 
 SympleHost then sets up each linked listing. If setup stops at going live on VRBO, retry it. If it fails again, check the listing's status on VRBO (see below) and try once more.
 
-## After You Connect: Add Your Earlier VRBO Bookings
+## After You Connect: Check Your Earlier VRBO Bookings
 
 Finish Steps 1 to 4 first. You don't need to do this to complete the connection.
 
-VRBO only sends SympleHost bookings made **after** you connect. Disconnecting and reconnecting won't bring in older ones.
+VRBO often sends the bookings you got **before** you connected, but not always, so check them the same day:
 
-As soon as your listings are live, ideally the same day, list your upcoming VRBO stays and add each one as a manual reservation, nearest check-in first. Until you add them, those dates can look free on your channels. See [Creating a Reservation Manually](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), including how to avoid emailing a payment request to a guest who already paid VRBO.
+1. Wait 30 minutes after your listings go live.
+2. Compare your upcoming stays on VRBO with your SympleHost calendar.
+3. Add only the missing ones as manual reservations, nearest check-in first.
+
+Don't add them before the 30 minutes are up, or you can end up with the same stay twice. Until a missing stay is added, its dates can look free on your channels. See [Creating a Reservation Manually](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), including how to avoid emailing a payment request to a guest who already paid VRBO.
 
 Stays you add this way show as direct bookings. If the guest changes or cancels on VRBO, check the stay in SympleHost and update it yourself.
 

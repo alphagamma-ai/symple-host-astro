@@ -201,7 +201,7 @@ For VRBO, Expedia, Agoda, MakeMyTrip, and Trip.com:
 6. Map the OTA listing, rooms, and rate plans to the correct SympleHost listing.
 7. Start the sync and confirm the connection becomes live.
 
-⚠️ **Important:** Agoda, VRBO, Tiket.com, and Traveloka only send bookings made after you connect. Once the connection is live, add your earlier upcoming stays from these channels by hand, nearest check-in first. Do it the same day if you can, because those dates can look free until you add them. See [Add a Stay Booked on Another Channel](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel) for the steps, including how to avoid asking a guest to pay twice.
+⚠️ **Important:** MakeMyTrip, Agoda, Tiket.com, and Traveloka only send bookings made after you connect. Once the connection is live, add your earlier upcoming stays from these channels by hand, nearest check-in first. Do it the same day if you can, because those dates can look free until you add them. VRBO often sends earlier bookings, so wait 30 minutes and add only the ones that are missing. See [Add a Stay Booked on Another Channel](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel) for the steps, including how to avoid asking a guest to pay twice.
 
 The screens vary by platform, but the operating rule is the same: **connect the account, map the correct inventory, then verify sync health**.
 

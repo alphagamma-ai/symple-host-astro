@@ -111,6 +111,8 @@ More detail: [How to Connect Booking.com to SympleHost](/getting-started/connect
 
 Then set your MakeMyTrip **Markup** in the **Listing mapping** tab straight away. Guests can book as soon as the channel is live.
 
+⚠️ **Add your earlier MakeMyTrip bookings the same day.** MakeMyTrip doesn't send bookings made before you connected, so those nights can be sold twice until you [add them by hand](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel).
+
 More detail: [How to Connect MakeMyTrip to SympleHost](/getting-started/connect-makemytrip/)
 
 ## Check It Works

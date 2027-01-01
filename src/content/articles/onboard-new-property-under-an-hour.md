@@ -131,7 +131,7 @@ Check:
 
 If you are importing from an OTA, confirm the imported calendar is accurate before connecting additional channels.
 
-Agoda, VRBO, Tiket.com, and Traveloka don't send bookings made before you connected. [Add those yourself](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel) the same day.
+MakeMyTrip, Agoda, Tiket.com, and Traveloka don't send bookings made before you connected. [Add those yourself](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel) the same day. VRBO often sends them: wait 30 minutes, then add only the ones that are missing.
 
 This is the moment to be careful. A wrong photo can be fixed later. A wrong calendar can create a double-booking.
 

@@ -24,6 +24,7 @@ Have the following ready:
 - Your **MakeMyTrip Hotel ID**.
 - The **access token** for your MMT Connect / Extranet API credentials.
 - The matching property in SympleHost.
+- A list of your upcoming MakeMyTrip stays. MakeMyTrip doesn't send bookings made before you connect, so you add these yourself once the connection is live. See [After You Connect](#after-you-connect-add-your-earlier-makemytrip-bookings).
 
 In Channel Manager, MakeMyTrip is listed under **Hotels** — one property with room types. Channels that import bring your listings in as new properties; the others, including MakeMyTrip, connect their rooms and rates to properties you already have in SympleHost.
 
@@ -71,6 +72,14 @@ After you click **Connect**, you go to **Map rooms**.
 4. Click **Continue**.
 
 ⚠️ **Important:** The extra guest price you set here also changes the property's price settings, for direct bookings and for every channel.
+
+## After You Connect: Add Your Earlier MakeMyTrip Bookings
+
+MakeMyTrip only sends SympleHost bookings made **after** you connect. This includes bookings from Goibibo. Disconnecting and reconnecting won't bring in older ones.
+
+As soon as the connection is live, ideally the same day, add each upcoming stay as a manual reservation, nearest check-in first. Until you add them, those dates can look free and be sold twice. See [Add a Stay Booked on Another Channel](/platform-guides/creating-a-reservation-manually/#add-a-stay-booked-on-another-channel), including how to avoid asking a guest to pay twice.
+
+Stays you add this way show as direct bookings. If the guest changes or cancels on MakeMyTrip, update the stay in SympleHost yourself.
 
 ## Related Articles
 
