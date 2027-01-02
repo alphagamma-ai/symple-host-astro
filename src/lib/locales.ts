@@ -739,6 +739,10 @@ export const articleCopy: Record<Locale, Record<string, ArticleText>> = {
       title: 'Melihat Reservasi Pertama Anda',
       description: 'Buka detail reservasi, pahami setiap bagian, dan tentukan langkah berikutnya.',
     },
+    'pricing-markup-and-taxes-indonesia': {
+      title: 'Harga Berapa yang Harus Saya Pasang? Markup, Komisi OTA, dan Pajak di Indonesia',
+      description: 'Cara harga di SympleHost menjadi harga tamu dan pendapatan Anda. Hitung markup untuk menutup komisi OTA dan periksa PBJT, dengan contoh dalam Rupiah.',
+    },
     'welcome-to-symplehost': {
       title: 'Selamat Datang di SympleHost: 15 Menit Pertama',
       description: 'Pelajari apa yang bisa dilakukan SympleHost, lokasi fitur utama, dan setup pertama.',
